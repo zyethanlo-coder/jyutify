@@ -518,6 +518,9 @@ let quizXP = 0;
 let selectedSegmentIndex = 0;
 let popupWord = null;
 
+let listeningEnabled = true;
+let speakingEnabled = true;
+
 /* BROWSER BACK BUTTON */
 
 history.pushState({ jyutifyLesson: true }, "", location.href);
@@ -1036,12 +1039,6 @@ function startQuiz() {
     questionIndex = 0;
     reviewQueue = [];
     quizXP = 0;
-
-    const listeningEnabled =
-        document.getElementById("listeningToggle")?.checked ?? true;
-
-    const speakingEnabled =
-        document.getElementById("speakingToggle")?.checked ?? true;
 
     const plan = lessonData.questionPlan || makeDefaultPlan();
 
