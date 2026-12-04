@@ -137,6 +137,11 @@ header {
     white-space: nowrap;
 }
 
+.topic-number.locked {
+    color: #89948c;
+    background: #e5eae6;
+}
+
 .topic-content { display: block; }
 .topic-content.collapsed { display: none; }
 
@@ -152,6 +157,10 @@ header {
     box-shadow: 0 2px 9px rgba(0,0,0,0.04);
 }
 
+.unit.locked {
+    opacity: 0.72;
+}
+
 .unit-info { flex: 1; }
 .unit-info h4 { font-size: 17px; margin-bottom: 6px; }
 .unit-info p { color: #718076; font-size: 13px; line-height: 1.4; }
@@ -161,6 +170,10 @@ header {
     color: #16834a;
     font-weight: bold;
     margin-top: 8px;
+}
+
+.unit-status.locked-status {
+    color: #89948c;
 }
 
 .unit-button {
@@ -326,6 +339,7 @@ header {
 }
 
 .hidden { display: none !important; }
+
 .search-container {
     display: flex;
     flex-wrap: wrap;
@@ -358,6 +372,7 @@ header {
     color: #16834a;
     margin-top: 3px;
 }
+
 footer {
     text-align: center;
     color: #91a096;
@@ -395,7 +410,7 @@ footer {
         <h2>Welcome back! 👋</h2>
         <p>Keep building your Cantonese, one lesson at a time.</p>
     </div>
-    
+
     <div class="search-container">
         <input
             type="text"
@@ -503,48 +518,12 @@ footer {
 <script>
 
 const STORAGE_KEY = "jyutify_progress_v1";
-
 const TESTER_MODE_KEY = "jyutify_tester_mode";
 
 let testerMode = localStorage.getItem(TESTER_MODE_KEY) === "true";
 
-    
-function runSearchCommand() {
-    const input = document.getElementById("siteSearch");
-    const message = document.getElementById("searchMessage");
 
-    const command = input.value.trim().toUpperCase();
-
-    if (command === "JYUTIFY-TESTER") {
-        testerMode = true;
-        localStorage.setItem(TESTER_MODE_KEY, "true");
-        message.textContent = "✓ Tester mode activated!";
-
-    } else if (command === "JYUTIFY-LOCK") {
-        testerMode = false;
-        localStorage.removeItem(TESTER_MODE_KEY);
-        message.textContent = "🔒 Tester mode locked again!";
-
-    } else {
-        message.textContent = "Command not recognised: " + command;
-    }
-
-    input.value = "";
-
-    updateHomepage();
-
-    if (!document.getElementById("revisionTab").classList.contains("hidden")) {
-    renderRevision();
-    }
-}
-
-/*
-    COURSE CONTENT
-
-
-    Add future lessons here.
-    The homepage automatically creates the lesson cards.
-*/
+/* COURSE CONTENT */
 
 const topics = [
     {
@@ -662,6 +641,23 @@ function isCompleted(id) {
 }
 
 
+/* TOPIC UNLOCKING */
+
+function isTopicUnlocked(topicIndex) {
+    // Tester mode unlocks every topic.
+    if (testerMode || topicIndex === 0) {
+        return true;
+    }
+
+    // A topic unlocks when every lesson in the previous topic is complete.
+    const previousTopic = topics[topicIndex - 1];
+
+    return previousTopic.lessons.every(lesson =>
+        isCompleted(lesson.id)
+    );
+}
+
+
 /* COURSE DATA */
 
 const units = topics.flatMap(topic =>
@@ -681,6 +677,9 @@ const checkpoints = topics.flatMap(topic =>
 
 const totalUnits = units.length;
 
+
+/* CHECKPOINT UNLOCKING */
+
 function isCheckpointUnlocked(checkpoint) {
     return testerMode ||
         checkpoint.requiredLessons.every(id => isCompleted(id));
@@ -697,11 +696,57 @@ function getNextCheckpoint() {
 /* NAVIGATION */
 
 function openLesson(id) {
+    // Check whether this is a checkpoint.
+    const checkpoint = checkpoints.find(item => item.id === id);
+
+    if (checkpoint) {
+        if (!isCheckpointUnlocked(checkpoint)) {
+            alert("Complete the required lessons before starting this revision checkpoint.");
+            return;
+        }
+
+        window.location.href = "lesson.html?lesson=" + encodeURIComponent(id);
+        return;
+    }
+
+    // Check which topic contains this lesson.
+    const topicIndex = topics.findIndex(topic =>
+        topic.lessons.some(lesson => lesson.id === id)
+    );
+
+    if (topicIndex === -1) {
+        alert("This lesson could not be found.");
+        return;
+    }
+
+    if (!isTopicUnlocked(topicIndex)) {
+        alert("🔒 Complete Topic " + topics[topicIndex - 1].number +
+            " before unlocking this topic.");
+        return;
+    }
+
     window.location.href = "lesson.html?lesson=" + encodeURIComponent(id);
 }
 
 function getNextLesson() {
-    return units.find(unit => !isCompleted(unit.id));
+    for (let i = 0; i < topics.length; i++) {
+        if (!isTopicUnlocked(i)) {
+            continue;
+        }
+
+        const lesson = topics[i].lessons.find(
+            lesson => !isCompleted(lesson.id)
+        );
+
+        if (lesson) {
+            return {
+                ...lesson,
+                topic: "Topic " + topics[i].number + ": " + topics[i].title
+            };
+        }
+    }
+
+    return null;
 }
 
 
@@ -710,25 +755,42 @@ function getNextLesson() {
 function renderTopics() {
     const container = document.getElementById("courseTopics");
 
-    container.innerHTML = topics.map(topic => {
+    container.innerHTML = topics.map((topic, topicIndex) => {
+
+        const topicUnlocked = isTopicUnlocked(topicIndex);
 
         const lessonCards = topic.lessons.map(lesson => {
             const completed = isCompleted(lesson.id);
+            const locked = !topicUnlocked;
 
             return `
-                <div class="unit">
+                <div class="unit ${locked ? "locked" : ""}">
                     <div class="unit-info">
                         <h4>${lesson.title}</h4>
                         <p>${lesson.description}</p>
-                        <div class="unit-status">
-                            ${completed ? "✓ Completed" : "Not started"}
+
+                        <div class="unit-status ${locked ? "locked-status" : ""}">
+                            ${
+                                locked
+                                    ? "🔒 Complete the previous topic to unlock"
+                                    : completed
+                                        ? "✓ Completed"
+                                        : "Not started"
+                            }
                         </div>
                     </div>
 
                     <button
-                        class="unit-button ${completed ? "completed" : ""}"
-                        onclick="openLesson('${lesson.id}')">
-                        ${completed ? "Practise again" : "Start →"}
+                        class="unit-button ${completed && !locked ? "completed" : ""}"
+                        onclick="openLesson('${lesson.id}')"
+                        ${locked ? "disabled" : ""}>
+                        ${
+                            locked
+                                ? "🔒 Locked"
+                                : completed
+                                    ? "Practise again"
+                                    : "Start →"
+                        }
                     </button>
                 </div>
             `;
@@ -738,7 +800,7 @@ function renderTopics() {
             const unlocked = isCheckpointUnlocked(checkpoint);
             const completed = isCompleted(checkpoint.id);
 
-            let status = "🔒 Complete all five units to unlock";
+            let status = "🔒 Complete all seven Topic 2 lessons to unlock";
 
             if (completed) {
                 status = "✓ Revision completed";
@@ -773,13 +835,25 @@ function renderTopics() {
 
                     <span class="topic-heading-left">
                         <span class="topic-arrow">▼</span>
-                        <h3>Topic ${topic.number}: ${topic.title}</h3>
+                        <h3>
+                            ${topicUnlocked ? "" : "🔒 "}
+                            Topic ${topic.number}: ${topic.title}
+                        </h3>
                     </span>
 
-                    <span class="topic-number">TOPIC ${topic.number}</span>
+                    <span class="topic-number ${topicUnlocked ? "" : "locked"}">
+                        ${topicUnlocked ? "UNLOCKED" : "LOCKED"}
+                    </span>
                 </button>
 
                 <div class="topic-content" id="${topic.id}">
+                    ${!topicUnlocked ? `
+                        <div class="panel">
+                            <h3>🔒 Topic locked</h3>
+                            <p>Complete every lesson in the previous topic to unlock this section.</p>
+                        </div>
+                    ` : ""}
+
                     ${lessonCards}
                     ${checkpointCards}
                 </div>
@@ -916,7 +990,7 @@ function renderRevision() {
             <div class="empty">
                 <div class="empty-icon">🔒</div>
                 <h3>No checkpoints unlocked yet</h3>
-                <p>Complete five numbered units to unlock your first mixed revision checkpoint.</p>
+                <p>Complete the required lessons to unlock your revision checkpoints.</p>
             </div>
         `;
     } else {
@@ -978,6 +1052,39 @@ function updateHomepage() {
     renderTopics();
     renderRecommendation();
     renderProgress();
+}
+
+
+/* SEARCH COMMANDS */
+
+function runSearchCommand() {
+    const input = document.getElementById("siteSearch");
+    const message = document.getElementById("searchMessage");
+
+    const command = input.value.trim().toUpperCase();
+
+    if (command === "JYUTIFY-TESTER") {
+        testerMode = true;
+        localStorage.setItem(TESTER_MODE_KEY, "true");
+        message.textContent = "✓ Tester mode activated! All topics unlocked.";
+
+    } else if (command === "JYUTIFY-LOCK") {
+        testerMode = false;
+        localStorage.removeItem(TESTER_MODE_KEY);
+        message.textContent = "🔒 Tester mode disabled. Normal topic locks restored.";
+
+    } else {
+        message.textContent = "Command not recognised: " + command;
+        return;
+    }
+
+    input.value = "";
+
+    updateHomepage();
+
+    if (!document.getElementById("revisionTab").classList.contains("hidden")) {
+        renderRevision();
+    }
 }
 
 
