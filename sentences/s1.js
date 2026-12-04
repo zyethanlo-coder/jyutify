@@ -78,154 +78,255 @@ window.sentenceData = {
         { chinese: "人", jyutping: "jan4", english: "Person" }
     ],
 
-    questionPlan: [
-        {
-            question: "What does this sentence mean?",
-            prompt: "我去。",
-            type: "meaning",
-            options: ["I go.", "I eat.", "You go.", "I drink."],
-            answer: "I go."
-        },
-        {
-            question: "Choose the correct Cantonese translation.",
-            prompt: "You eat.",
-            type: "translation",
-            options: ["我食。", "你食。", "佢食。", "你去。"],
-            answer: "你食。"
-        },
-        {
-            question: "What does 係 mean in a sentence?",
-            prompt: "係",
-            type: "meaning",
-            options: ["To be", "To go", "To eat", "To drink"],
-            answer: "To be"
-        },
-        {
-            question: "Which word means 'I'?",
-            prompt: "I",
-            type: "translation",
-            options: ["你", "佢", "我", "係"],
-            answer: "我"
-        },
-        {
-            question: "What does this sentence mean?",
-            prompt: "我係學生。",
-            type: "meaning",
-            options: ["I am a student.", "I am a teacher.", "You are a student.", "I go to school."],
-            answer: "I am a student."
-        },
-        {
-            question: "Listen and choose the sentence you hear.",
-            prompt: "我飲水。",
-            type: "listening",
-            options: ["我飲水。", "我食飯。", "你飲水。", "佢去。"],
-            answer: "我飲水。"
-        },
-        {
-            question: "Complete the sentence: 我好____。",
-            prompt: "I am busy.",
-            type: "translation",
-            options: ["忙", "高", "熱", "學生"],
-            answer: "忙"
-        },
-        {
-            question: "Which sentence means 'He/She is happy'?",
-            prompt: "He/She is happy.",
-            type: "translation",
-            options: ["佢好開心。", "佢好忙。", "你好高。", "我好熱。"],
-            answer: "佢好開心。"
-        },
-        {
-            question: "What does 好 mean in 我好忙?",
-            prompt: "好",
-            type: "meaning",
-            options: ["Very", "Tomorrow", "Home", "Friend"],
-            answer: "Very"
-        },
-        {
-            question: "Choose the correct sentence for 'I am a teacher'.",
-            prompt: "I am a teacher.",
-            type: "translation",
-            options: ["我係老師。", "我係學生。", "你係老師。", "佢好老師。"],
-            answer: "我係老師。"
-        },
-        {
-            question: "Listen and choose what you hear.",
-            prompt: "佢返學。",
-            type: "listening",
-            options: ["佢返學。", "佢去香港。", "我返學。", "你食飯。"],
-            answer: "佢返學。"
-        },
-        {
-            question: "Which word means 'tomorrow'?",
-            prompt: "Tomorrow",
-            type: "translation",
-            options: ["今日", "聽日", "屋企", "朋友"],
-            answer: "聽日"
-        },
-        {
-            question: "Complete the sentence: 我____屋企食飯。",
-            prompt: "I eat at home.",
-            type: "translation",
-            options: ["喺", "係", "好", "去"],
-            answer: "喺"
-        },
-        {
-            question: "What does 同 mean in 我同朋友飲茶?",
-            prompt: "同",
-            type: "meaning",
-            options: ["With", "At", "Tomorrow", "Student"],
-            answer: "With"
-        },
-        {
-            question: "Which sentence means 'I go to school today'?",
-            prompt: "I go to school today.",
-            type: "translation",
-            options: ["我今日返學。", "我聽日返學。", "我今日飲水。", "佢今日返學。"],
-            answer: "我今日返學。"
-        },
-        {
-            question: "Listen and choose the sentence you hear.",
-            prompt: "我喺屋企食飯。",
-            type: "listening",
-            options: ["我喺屋企食飯。", "我喺學校食飯。", "我去香港。", "佢飲水。"],
-            answer: "我喺屋企食飯。"
-        },
-        {
-            question: "Which sentence means 'You are tall'?",
-            prompt: "You are tall.",
-            type: "translation",
-            options: ["你好高。", "你好忙。", "我好高。", "佢好熱。"],
-            answer: "你好高。"
-        },
-        {
-            question: "What does this sentence mean?",
-            prompt: "我同朋友飲茶。",
-            type: "meaning",
-            options: ["I have dim sum with friends.", "I drink water at home.", "I go to school.", "I am a student."],
-            answer: "I have dim sum with friends."
-        },
-        {
-            question: "Say this sentence in Cantonese: 'I am a student.'",
-            prompt: "I am a student.",
-            type: "speaking",
-            options: [],
-            answer: {
-                chinese: "我係學生。",
-                jyutping: "ngo5 hai6 hok6 saang1.",
-                english: "I am a student."
-            }
-        },
-        {
-            question: "Say this sentence in Cantonese: 'I drink water.'",
-            prompt: "I drink water.",
-            type: "speaking",
-            options: [],
-            answer: {
-                chinese: "我飲水。",
-                jyutping: "ngo5 jam2 seoi2.",
-                english: "I drink water."
-            }
+   
+questionPlan: [
+
+    // MULTIPLE CHOICE
+
+    {
+        question: "What does this sentence mean?",
+        prompt: "我去。",
+        type: "meaning",
+        options: ["I go.", "I eat.", "You go.", "I drink."],
+        answer: "I go."
+    },
+    {
+        question: "Choose the correct Cantonese translation.",
+        prompt: "You eat.",
+        type: "translation",
+        options: ["我食。", "你食。", "佢食。", "你去。"],
+        answer: "你食。"
+    },
+    {
+        question: "What does 係 mean in a sentence?",
+        prompt: "係",
+        type: "meaning",
+        options: ["To be", "To go", "To eat", "To drink"],
+        answer: "To be"
+    },
+    {
+        question: "Which word means 'I'?",
+        prompt: "I",
+        type: "translation",
+        options: ["你", "佢", "我", "係"],
+        answer: "我"
+    },
+    {
+        question: "What does this sentence mean?",
+        prompt: "我係學生。",
+        type: "meaning",
+        options: [
+            "I am a student.",
+            "I am a teacher.",
+            "You are a student.",
+            "I go to school."
+        ],
+        answer: "I am a student."
+    },
+
+    // LISTENING
+
+    {
+        question: "What is the audio saying?",
+        prompt: "Listen carefully and choose the correct meaning.",
+        type: "listening",
+        audio: "我飲水。",
+        options: [
+            "I drink water.",
+            "I eat rice.",
+            "You drink water.",
+            "He goes to school."
+        ],
+        answer: "I drink water."
+    },
+
+    // MULTIPLE CHOICE
+
+    {
+        question: "Complete the sentence: 我好____。",
+        prompt: "I am busy.",
+        type: "translation",
+        options: ["忙", "高", "熱", "學生"],
+        answer: "忙"
+    },
+    {
+        question: "Which sentence means 'He/She is happy'?",
+        prompt: "He/She is happy.",
+        type: "translation",
+        options: [
+            "佢好開心。",
+            "佢好忙。",
+            "你好高。",
+            "我好熱。"
+        ],
+        answer: "佢好開心。"
+    },
+    {
+        question: "What does 好 mean in 我好忙?",
+        prompt: "好",
+        type: "meaning",
+        options: ["Very", "Tomorrow", "Home", "Friend"],
+        answer: "Very"
+    },
+    {
+        question: "Choose the correct sentence for 'I am a teacher'.",
+        prompt: "I am a teacher.",
+        type: "translation",
+        options: [
+            "我係老師。",
+            "我係學生。",
+            "你係老師。",
+            "佢好老師。"
+        ],
+        answer: "我係老師。"
+    },
+
+    // LISTENING
+
+    {
+        question: "What is the audio saying?",
+        prompt: "Listen carefully and choose the correct meaning.",
+        type: "listening",
+        audio: "佢返學。",
+        options: [
+            "He/She goes to school.",
+            "He/She goes to Hong Kong.",
+            "I go to school.",
+            "You eat a meal."
+        ],
+        answer: "He/She goes to school."
+    },
+
+    // MULTIPLE CHOICE
+
+    {
+        question: "Which word means 'tomorrow'?",
+        prompt: "Tomorrow",
+        type: "translation",
+        options: ["今日", "聽日", "屋企", "朋友"],
+        answer: "聽日"
+    },
+    {
+        question: "Complete the sentence: 我____屋企食飯。",
+        prompt: "I eat at home.",
+        type: "translation",
+        options: ["喺", "係", "好", "去"],
+        answer: "喺"
+    },
+    {
+        question: "What does 同 mean in 我同朋友飲茶?",
+        prompt: "同",
+        type: "meaning",
+        options: ["With", "At", "Tomorrow", "Student"],
+        answer: "With"
+    },
+
+    // LISTENING
+
+    {
+        question: "What is the audio saying?",
+        prompt: "Listen carefully and choose the correct meaning.",
+        type: "listening",
+        audio: "我喺屋企食飯。",
+        options: [
+            "I eat at home.",
+            "I eat at school.",
+            "I go to Hong Kong.",
+            "He/She drinks water."
+        ],
+        answer: "I eat at home."
+    },
+
+    // MULTIPLE CHOICE
+
+    {
+        question: "Which sentence means 'You are tall'?",
+        prompt: "You are tall.",
+        type: "translation",
+        options: [
+            "你好高。",
+            "你好忙。",
+            "我好高。",
+            "佢好熱。"
+        ],
+        answer: "你好高。"
+    },
+    {
+        question: "What does this sentence mean?",
+        prompt: "我同朋友飲茶。",
+        type: "meaning",
+        options: [
+            "I have dim sum with friends.",
+            "I drink water at home.",
+            "I go to school.",
+            "I am a student."
+        ],
+        answer: "I have dim sum with friends."
+    },
+
+    // WORD ORDER
+
+    {
+        question: "Put the words in the correct order.",
+        prompt: "I go.",
+        type: "ordering",
+        words: ["去。", "我"],
+        answer: ["我", "去。"]
+    },
+    {
+        question: "Put the words in the correct order.",
+        prompt: "I drink water.",
+        type: "ordering",
+        words: ["水。", "飲", "我"],
+        answer: ["我", "飲", "水。"]
+    },
+    {
+        question: "Put the words in the correct order.",
+        prompt: "I am a student.",
+        type: "ordering",
+        words: ["學生。", "我", "係"],
+        answer: ["我", "係", "學生。"]
+    },
+    {
+        question: "Put the words in the correct order.",
+        prompt: "I am going to school today.",
+        type: "ordering",
+        words: ["返學。", "今日", "我"],
+        answer: ["我", "今日", "返學。"]
+    },
+    {
+        question: "Put the words in the correct order.",
+        prompt: "I eat at home.",
+        type: "ordering",
+        words: ["食飯。", "我", "屋企", "喺"],
+        answer: ["我", "喺", "屋企", "食飯。"]
+    },
+
+    // SPEAKING
+
+    {
+        question: "Say this sentence in Cantonese: 'I am a student.'",
+        prompt: "I am a student.",
+        type: "speaking",
+        options: [],
+        answer: {
+            chinese: "我係學生。",
+            jyutping: "ngo5 hai6 hok6 saang1.",
+            english: "I am a student."
         }
-    ]
+    },
+    {
+        question: "Say this sentence in Cantonese: 'I drink water.'",
+        prompt: "I drink water.",
+        type: "speaking",
+        options: [],
+        answer: {
+            chinese: "我飲水。",
+            jyutping: "ngo5 jam2 seoi2.",
+            english: "I drink water."
+        }
+    }
+
+]
+
 };
