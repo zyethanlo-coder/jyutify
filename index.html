@@ -137,13 +137,8 @@ header {
     white-space: nowrap;
 }
 
-.topic-content {
-    display: block;
-}
-
-.topic-content.collapsed {
-    display: none;
-}
+.topic-content { display: block; }
+.topic-content.collapsed { display: none; }
 
 .unit {
     background: white;
@@ -184,6 +179,12 @@ header {
     color: #16834a;
 }
 
+.unit-button:disabled {
+    background: #e5eae6;
+    color: #89948c;
+    cursor: not-allowed;
+}
+
 .recommendation {
     background: white;
     border: 1px solid #dcebe0;
@@ -203,10 +204,7 @@ header {
     margin-bottom: 10px;
 }
 
-.recommendation h3 {
-    font-size: 19px;
-    margin-bottom: 7px;
-}
+.recommendation h3 { font-size: 19px; margin-bottom: 7px; }
 
 .recommendation p {
     color: #718076;
@@ -218,6 +216,33 @@ header {
 .recommendation .unit-button {
     width: 100%;
     padding: 14px;
+}
+
+.checkpoint {
+    background: #f0f7f2;
+    border: 1px solid #cfe4d4;
+    border-radius: 15px;
+    padding: 19px;
+    margin: 16px 0 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.checkpoint-info { flex: 1; }
+.checkpoint h4 { margin-bottom: 6px; }
+.checkpoint p {
+    color: #718076;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.checkpoint-status {
+    color: #16834a;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 8px;
 }
 
 .panel {
@@ -318,6 +343,8 @@ footer {
     .unit-button { padding: 11px; font-size: 12px; }
     .topic-heading h3 { font-size: 16px; }
     .topic-number { font-size: 10px; padding: 5px 8px; }
+    .checkpoint { padding: 15px; }
+    .checkpoint .unit-button { padding: 10px; }
 }
 </style>
 </head>
@@ -370,99 +397,7 @@ footer {
 
         <div class="recommendation" id="recommendation"></div>
 
-        <!-- TOPIC 1 -->
-        <div class="topic">
-
-            <button class="topic-heading"
-                    onclick="toggleTopic('topic1', this)"
-                    aria-expanded="true">
-
-                <span class="topic-heading-left">
-                    <span class="topic-arrow">▼</span>
-                    <h3>Topic 1: Basic Words</h3>
-                </span>
-
-                <span class="topic-number">TOPIC 1</span>
-            </button>
-
-            <div class="topic-content" id="topic1">
-
-                <div class="unit">
-                    <div class="unit-info">
-                        <h4>Unit 1: Basic Words</h4>
-                        <p>Learn essential greetings and everyday expressions.</p>
-                        <div class="unit-status" id="status-t1u1">Not started</div>
-                    </div>
-                    <button class="unit-button" onclick="openLesson('t1u1')">Start →</button>
-                </div>
-
-            </div>
-        </div>
-
-        <!-- TOPIC 2 -->
-        <div class="topic">
-
-            <button class="topic-heading"
-                    onclick="toggleTopic('topic2', this)"
-                    aria-expanded="true">
-
-                <span class="topic-heading-left">
-                    <span class="topic-arrow">▼</span>
-                    <h3>Topic 2: Basic Sentences and Phrases</h3>
-                </span>
-
-                <span class="topic-number">TOPIC 2</span>
-            </button>
-
-            <div class="topic-content" id="topic2">
-
-                <div class="unit">
-                    <div class="unit-info">
-                        <h4>Unit 1: Introductions</h4>
-                        <p>Introduce yourself, ask someone's name and say goodbye.</p>
-                        <div class="unit-status" id="status-t2u1">Not started</div>
-                    </div>
-                    <button class="unit-button" onclick="openLesson('t2u1')">Start →</button>
-                </div>
-
-                <div class="unit">
-                    <div class="unit-info">
-                        <h4>Unit 2: Getting to Know Someone</h4>
-                        <p>Talk about where you're from, where you live and your school.</p>
-                        <div class="unit-status" id="status-t2u2">Not started</div>
-                    </div>
-                    <button class="unit-button" onclick="openLesson('t2u2')">Start →</button>
-                </div>
-
-                <div class="unit">
-                    <div class="unit-info">
-                        <h4>Unit 3: Family and Friends</h4>
-                        <p>Talk about your mum, dad, siblings and friends. Learn how to introduce people.</p>
-                        <div class="unit-status" id="status-t2u3">Not started</div>
-                    </div>
-                    <button class="unit-button" onclick="openLesson('t2u3')">Start →</button>
-                </div>
-
-                <div class="unit">
-                    <div class="unit-info">
-                        <h4>Unit 4: Jobs and Occupations – Part 1</h4>
-                        <p>Learn education vocabulary, different jobs and how to describe what you do.</p>
-                        <div class="unit-status" id="status-t2u4">Not started</div>
-                    </div>
-                    <button class="unit-button" onclick="openLesson('t2u4')">Start →</button>
-                </div>
-
-                <div class="unit">
-                    <div class="unit-info">
-                        <h4>Unit 4: Jobs and Occupations – Part 2</h4>
-                        <p>Practise the vocabulary and sentence patterns from Part 1.</p>
-                        <div class="unit-status" id="status-t2u4p2">Not started</div>
-                    </div>
-                    <button class="unit-button" onclick="openLesson('t2u4p2')">Start →</button>
-                </div>
-
-            </div>
-        </div>
+        <div id="courseTopics"></div>
 
         <div class="panel">
             <h3>Overall course progress</h3>
@@ -472,7 +407,7 @@ footer {
             </div>
             <div class="progress-label">
                 <span id="progressPercent">0% complete</span>
-                <span>6 lessons available</span>
+                <span id="availableLessons">0 lessons available</span>
             </div>
         </div>
 
@@ -483,10 +418,14 @@ footer {
 
         <div class="panel">
             <h3>Keep everything fresh!</h3>
-            <p>Revisit any lessons you've completed. Mixed revision questions covering multiple lessons will be added next.</p>
+            <p>Revisit completed lessons or complete special revision checkpoints after every five units.</p>
         </div>
 
+        <h3 class="section-title">Completed lessons</h3>
         <div id="revisionList"></div>
+
+        <h3 class="section-title">Revision checkpoints</h3>
+        <div id="checkpointRevisionList"></div>
     </div>
 
     <div id="progressTab" class="hidden">
@@ -504,7 +443,7 @@ footer {
             </div>
             <div class="progress-label">
                 <span id="progressTabPercent">0%</span>
-                <span>6 available lessons</span>
+                <span id="progressTabAvailable">0 available lessons</span>
             </div>
         </div>
 
@@ -522,46 +461,91 @@ footer {
 <script>
 
 const STORAGE_KEY = "jyutify_progress_v1";
-const totalUnits = 6;
 
-const units = [
+/*
+    COURSE CONTENT
+
+    Add future lessons here.
+    The homepage automatically creates the lesson cards.
+*/
+
+const topics = [
     {
-        id: "t1u1",
-        title: "Unit 1: Basic Words",
-        topic: "Topic 1: Basic Words",
-        description: "Learn essential greetings and everyday expressions."
+        id: "topic1",
+        number: 1,
+        title: "Basic Words",
+        lessons: [
+            {
+                id: "t1u1",
+                title: "Unit 1: Basic Words",
+                description: "Learn essential greetings and everyday expressions."
+            }
+        ]
     },
+
     {
-        id: "t2u1",
-        title: "Unit 1: Introductions",
-        topic: "Topic 2: Basic Sentences and Phrases",
-        description: "Introduce yourself, ask someone's name and say goodbye."
-    },
-    {
-        id: "t2u2",
-        title: "Unit 2: Getting to Know Someone",
-        topic: "Topic 2: Basic Sentences and Phrases",
-        description: "Talk about where you're from, where you live and your school."
-    },
-    {
-        id: "t2u3",
-        title: "Unit 3: Family and Friends",
-        topic: "Topic 2: Basic Sentences and Phrases",
-        description: "Talk about your family and friends and learn how to introduce people."
-    },
-    {
-        id: "t2u4",
-        title: "Unit 4: Jobs and Occupations - Part 1",
-        topic: "Topic 2: Basic Sentences and Phrases",
-        description: "Learn vocabulary for education and different jobs."
-    },
-    {
-        id: "t2u4p2",
-        title: "Unit 4: Jobs and Occupations - Part 2",
-        topic: "Topic 2: Basic Sentences and Phrases",
-        description: "Practise the vocabulary and sentence patterns from Part 1."
+        id: "topic2",
+        number: 2,
+        title: "Basic Sentences and Phrases",
+        lessons: [
+            {
+                id: "t2u1",
+                title: "Unit 1: Introductions",
+                description: "Introduce yourself, ask someone's name and say goodbye."
+            },
+            {
+                id: "t2u2",
+                title: "Unit 2: Getting to Know Someone",
+                description: "Talk about where you're from, where you live and your school."
+            },
+            {
+                id: "t2u3",
+                title: "Unit 3: Family and Friends",
+                description: "Talk about your family and friends and learn how to introduce people."
+            },
+            {
+                id: "t2u4",
+                title: "Unit 4: Jobs and Occupations – Part 1",
+                description: "Learn vocabulary for education, different jobs and what you do."
+            },
+            {
+                id: "t2u4p2",
+                title: "Unit 4: Jobs and Occupations – Part 2",
+                description: "Practise the vocabulary and sentence patterns from Part 1."
+            },
+            {
+                id: "t2u5",
+                title: "Unit 5: Hobbies and Interests – Part 1",
+                description: "Learn how to talk about hobbies and things you enjoy."
+            },
+            {
+                id: "t2u5p2",
+                title: "Unit 5: Hobbies and Interests – Part 2",
+                description: "Practise talking about your interests in Cantonese."
+            }
+        ],
+
+        checkpoints: [
+            {
+                id: "t2r1",
+                title: "Topic 2 Revision 1",
+                description: "Review Units 1–5: introductions, family, jobs and hobbies.",
+                requiredLessons: [
+                    "t2u1",
+                    "t2u2",
+                    "t2u3",
+                    "t2u4",
+                    "t2u4p2",
+                    "t2u5",
+                    "t2u5p2"
+                ]
+            }
+        ]
     }
 ];
+
+
+/* PROGRESS */
 
 function getProgress() {
     try {
@@ -600,6 +584,40 @@ function isCompleted(id) {
     return progress.completedLessons.includes(id);
 }
 
+
+/* COURSE DATA */
+
+const units = topics.flatMap(topic =>
+    topic.lessons.map(lesson => ({
+        ...lesson,
+        topic: "Topic " + topic.number + ": " + topic.title
+    }))
+);
+
+const checkpoints = topics.flatMap(topic =>
+    (topic.checkpoints || []).map(checkpoint => ({
+        ...checkpoint,
+        topicId: topic.id,
+        topic: "Topic " + topic.number + ": " + topic.title
+    }))
+);
+
+const totalUnits = units.length;
+
+function isCheckpointUnlocked(checkpoint) {
+    return checkpoint.requiredLessons.every(id => isCompleted(id));
+}
+
+function getNextCheckpoint() {
+    return checkpoints.find(checkpoint =>
+        isCheckpointUnlocked(checkpoint) &&
+        !isCompleted(checkpoint.id)
+    );
+}
+
+
+/* NAVIGATION */
+
 function openLesson(id) {
     window.location.href = "lesson.html?lesson=" + encodeURIComponent(id);
 }
@@ -608,9 +626,110 @@ function getNextLesson() {
     return units.find(unit => !isCompleted(unit.id));
 }
 
+
+/* TOPIC GENERATION */
+
+function renderTopics() {
+    const container = document.getElementById("courseTopics");
+
+    container.innerHTML = topics.map(topic => {
+
+        const lessonCards = topic.lessons.map(lesson => {
+            const completed = isCompleted(lesson.id);
+
+            return `
+                <div class="unit">
+                    <div class="unit-info">
+                        <h4>${lesson.title}</h4>
+                        <p>${lesson.description}</p>
+                        <div class="unit-status">
+                            ${completed ? "✓ Completed" : "Not started"}
+                        </div>
+                    </div>
+
+                    <button
+                        class="unit-button ${completed ? "completed" : ""}"
+                        onclick="openLesson('${lesson.id}')">
+                        ${completed ? "Practise again" : "Start →"}
+                    </button>
+                </div>
+            `;
+        }).join("");
+
+        const checkpointCards = (topic.checkpoints || []).map(checkpoint => {
+            const unlocked = isCheckpointUnlocked(checkpoint);
+            const completed = isCompleted(checkpoint.id);
+
+            let status = "🔒 Complete all five units to unlock";
+
+            if (completed) {
+                status = "✓ Revision completed";
+            } else if (unlocked) {
+                status = "⭐ Ready to start";
+            }
+
+            return `
+                <div class="checkpoint">
+                    <div class="checkpoint-info">
+                        <h4>🔄 ${checkpoint.title}</h4>
+                        <p>${checkpoint.description}</p>
+                        <div class="checkpoint-status">${status}</div>
+                    </div>
+
+                    <button
+                        class="unit-button ${completed ? "completed" : ""}"
+                        onclick="openLesson('${checkpoint.id}')"
+                        ${!unlocked ? "disabled" : ""}>
+                        ${completed ? "Practise again" : unlocked ? "Start revision →" : "Locked"}
+                    </button>
+                </div>
+            `;
+        }).join("");
+
+        return `
+            <div class="topic">
+                <button
+                    class="topic-heading"
+                    onclick="toggleTopic('${topic.id}', this)"
+                    aria-expanded="true">
+
+                    <span class="topic-heading-left">
+                        <span class="topic-arrow">▼</span>
+                        <h3>Topic ${topic.number}: ${topic.title}</h3>
+                    </span>
+
+                    <span class="topic-number">TOPIC ${topic.number}</span>
+                </button>
+
+                <div class="topic-content" id="${topic.id}">
+                    ${lessonCards}
+                    ${checkpointCards}
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+
+/* RECOMMENDATION */
+
 function renderRecommendation() {
     const container = document.getElementById("recommendation");
+
+    const nextCheckpoint = getNextCheckpoint();
     const nextLesson = getNextLesson();
+
+    if (nextCheckpoint) {
+        container.innerHTML = `
+            <div class="recommendation-label">🔄 Revision checkpoint unlocked!</div>
+            <h3>${nextCheckpoint.title}</h3>
+            <p>You've completed the required lessons. Test what you've learned before moving on.</p>
+            <button class="unit-button" onclick="openLesson('${nextCheckpoint.id}')">
+                Start revision →
+            </button>
+        `;
+        return;
+    }
 
     if (!nextLesson) {
         container.innerHTML = `
@@ -642,6 +761,9 @@ function renderRecommendation() {
     `;
 }
 
+
+/* TOPIC COLLAPSING */
+
 function toggleTopic(topicId, button) {
     const content = document.getElementById(topicId);
     const isExpanded = button.getAttribute("aria-expanded") === "true";
@@ -654,6 +776,9 @@ function toggleTopic(topicId, button) {
         button.setAttribute("aria-expanded", "true");
     }
 }
+
+
+/* TABS */
 
 function showTab(tab, button) {
     document.getElementById("learnTab").classList.add("hidden");
@@ -672,8 +797,12 @@ function showTab(tab, button) {
     if (tab === "progress") renderProgress();
 }
 
+
+/* REVISION CENTRE */
+
 function renderRevision() {
     const list = document.getElementById("revisionList");
+    const checkpointList = document.getElementById("checkpointRevisionList");
 
     const completedUnits = units.filter(unit => isCompleted(unit.id));
 
@@ -686,26 +815,54 @@ function renderRevision() {
                 <button class="secondary-button" onclick="showLearnFromRevision()">Start learning</button>
             </div>
         `;
-        return;
+    } else {
+        list.innerHTML = completedUnits.map(unit => `
+            <div class="revision-card">
+                <div>
+                    <h4>${unit.title}</h4>
+                    <p>${unit.topic}</p>
+                </div>
+                <button class="unit-button completed" onclick="openLesson('${unit.id}')">
+                    Practise again
+                </button>
+            </div>
+        `).join("");
     }
 
-    list.innerHTML = completedUnits.map(unit => `
-        <div class="revision-card">
-            <div>
-                <h4>${unit.title}</h4>
-                <p>${unit.topic}</p>
+    const availableCheckpoints = checkpoints.filter(checkpoint =>
+        isCheckpointUnlocked(checkpoint) || isCompleted(checkpoint.id)
+    );
+
+    if (availableCheckpoints.length === 0) {
+        checkpointList.innerHTML = `
+            <div class="empty">
+                <div class="empty-icon">🔒</div>
+                <h3>No checkpoints unlocked yet</h3>
+                <p>Complete five numbered units to unlock your first mixed revision checkpoint.</p>
             </div>
-            <button class="unit-button completed" onclick="openLesson('${unit.id}')">
-                Practise again
-            </button>
-        </div>
-    `).join("");
+        `;
+    } else {
+        checkpointList.innerHTML = availableCheckpoints.map(checkpoint => `
+            <div class="revision-card">
+                <div>
+                    <h4>🔄 ${checkpoint.title}</h4>
+                    <p>${checkpoint.description}</p>
+                </div>
+                <button class="unit-button completed" onclick="openLesson('${checkpoint.id}')">
+                    Practise again
+                </button>
+            </div>
+        `).join("");
+    }
 }
 
 function showLearnFromRevision() {
     const buttons = document.querySelectorAll(".tab");
     showTab("learn", buttons[0]);
 }
+
+
+/* PROGRESS */
 
 function renderProgress() {
     const completedCount = units.filter(unit => isCompleted(unit.id)).length;
@@ -717,7 +874,12 @@ function renderProgress() {
 
     document.getElementById("progressTabFill").style.width = percentage + "%";
     document.getElementById("progressTabPercent").textContent = percentage + "% complete";
+    document.getElementById("progressTabAvailable").textContent =
+        totalUnits + " available lessons";
 }
+
+
+/* HOMEPAGE UPDATE */
 
 function updateHomepage() {
     const completedCount = units.filter(unit => isCompleted(unit.id)).length;
@@ -732,27 +894,16 @@ function updateHomepage() {
 
     document.getElementById("overallFill").style.width = percentage + "%";
     document.getElementById("progressPercent").textContent = percentage + "% complete";
+    document.getElementById("availableLessons").textContent =
+        totalUnits + " lessons available";
 
-    units.forEach(unit => {
-        const status = document.getElementById("status-" + unit.id);
-        if (!status) return;
-
-        const button = status.closest(".unit").querySelector("button");
-
-        if (isCompleted(unit.id)) {
-            status.textContent = "✓ Completed";
-            button.textContent = "Practise again";
-            button.classList.add("completed");
-        } else {
-            status.textContent = "Not started";
-            button.textContent = "Start →";
-            button.classList.remove("completed");
-        }
-    });
-
+    renderTopics();
     renderRecommendation();
     renderProgress();
 }
+
+
+/* RESET */
 
 function resetProgress() {
     const confirmed = confirm(
@@ -773,6 +924,9 @@ function resetProgress() {
 
     alert("Your progress has been reset!");
 }
+
+
+/* START */
 
 updateHomepage();
 
