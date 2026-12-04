@@ -822,7 +822,7 @@ function startLesson() {
     updateXP();
 
     // Revision checkpoints skip learning and setup.
-    if (lessonId === "t2r1" || lessonId === "t3r1") {
+    if (lessonId === "t2r1" || lessonId === "t3r1" || lessonId === "t4r1") {
         document.getElementById("progressText").textContent = "Revision";
         startQuiz();
         return;
@@ -1050,7 +1050,7 @@ function startQuiz() {
     const plan = lessonData.questionPlan || makeDefaultPlan();
 
     // Revision checkpoints always include every question.
-    if (lessonId === "t2r1" || lessonId === "t3r1") {
+    if (lessonId === "t2r1" || lessonId === "t3r1" || lessonId === "t4r1") {
         questions = [...plan];
     } else {
         questions = plan.filter(item => {
