@@ -93,16 +93,40 @@ header {
 }
 
 .section-title { font-size: 21px; margin-bottom: 15px; }
-.topic { margin-bottom: 25px; }
+.topic { margin-bottom: 22px; }
 
 .topic-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    width: 100%;
+    background: transparent;
+    border: none;
+    text-align: left;
+    cursor: pointer;
     margin-bottom: 12px;
+    padding: 8px 2px;
+    color: #24352a;
+    gap: 10px;
 }
 
 .topic-heading h3 { font-size: 18px; }
+
+.topic-heading-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.topic-arrow {
+    color: #16834a;
+    font-size: 15px;
+    transition: transform 0.2s;
+}
+
+.topic-heading[aria-expanded="false"] .topic-arrow {
+    transform: rotate(-90deg);
+}
 
 .topic-number {
     font-size: 12px;
@@ -110,6 +134,15 @@ header {
     background: #e4f4e9;
     padding: 6px 10px;
     border-radius: 20px;
+    white-space: nowrap;
+}
+
+.topic-content {
+    display: block;
+}
+
+.topic-content.collapsed {
+    display: none;
 }
 
 .unit {
@@ -247,6 +280,8 @@ footer {
     .tab { font-size: 12px; }
     .unit { padding: 15px; }
     .unit-button { padding: 11px; font-size: 12px; }
+    .topic-heading h3 { font-size: 16px; }
+    .topic-number { font-size: 10px; padding: 5px 8px; }
 }
 </style>
 </head>
@@ -297,44 +332,70 @@ footer {
 
         <h2 class="section-title">Your learning path</h2>
 
+        <!-- TOPIC 1 -->
         <div class="topic">
-            <div class="topic-heading">
-                <h3>Topic 1: Basic Words</h3>
-                <span class="topic-number">TOPIC 1</span>
-            </div>
 
-            <div class="unit">
-                <div class="unit-info">
-                    <h4>Unit 1: Basic Words</h4>
-                    <p>Learn essential greetings and everyday expressions.</p>
-                    <div class="unit-status" id="status-t1u1">Not started</div>
+            <button class="topic-heading"
+                    onclick="toggleTopic('topic1', this)"
+                    aria-expanded="true">
+
+                <span class="topic-heading-left">
+                    <span class="topic-arrow">▼</span>
+                    <h3>Topic 1: Basic Words</h3>
+                </span>
+
+                <span class="topic-number">TOPIC 1</span>
+            </button>
+
+            <div class="topic-content" id="topic1">
+
+                <div class="unit">
+                    <div class="unit-info">
+                        <h4>Unit 1: Basic Words</h4>
+                        <p>Learn essential greetings and everyday expressions.</p>
+                        <div class="unit-status" id="status-t1u1">Not started</div>
+                    </div>
+                    <button class="unit-button" onclick="openLesson('t1u1')">Start →</button>
                 </div>
-                <button class="unit-button" onclick="openLesson('t1u1')">Start →</button>
+
             </div>
         </div>
 
+        <!-- TOPIC 2 -->
         <div class="topic">
-            <div class="topic-heading">
-                <h3>Topic 2: Basic Sentences and Phrases</h3>
+
+            <button class="topic-heading"
+                    onclick="toggleTopic('topic2', this)"
+                    aria-expanded="true">
+
+                <span class="topic-heading-left">
+                    <span class="topic-arrow">▼</span>
+                    <h3>Topic 2: Basic Sentences and Phrases</h3>
+                </span>
+
                 <span class="topic-number">TOPIC 2</span>
-            </div>
+            </button>
 
-            <div class="unit">
-                <div class="unit-info">
-                    <h4>Unit 1: Introductions</h4>
-                    <p>Introduce yourself, ask someone's name and say goodbye.</p>
-                    <div class="unit-status" id="status-t2u1">Not started</div>
-                </div>
-                <button class="unit-button" onclick="openLesson('t2u1')">Start →</button>
-            </div>
+            <div class="topic-content" id="topic2">
 
-            <div class="unit">
-                <div class="unit-info">
-                    <h4>Unit 2: Getting to Know Someone</h4>
-                    <p>Talk about where you're from, where you live and your school.</p>
-                    <div class="unit-status" id="status-t2u2">Not started</div>
+                <div class="unit">
+                    <div class="unit-info">
+                        <h4>Unit 1: Introductions</h4>
+                        <p>Introduce yourself, ask someone's name and say goodbye.</p>
+                        <div class="unit-status" id="status-t2u1">Not started</div>
+                    </div>
+                    <button class="unit-button" onclick="openLesson('t2u1')">Start →</button>
                 </div>
-                <button class="unit-button" onclick="openLesson('t2u2')">Start →</button>
+
+                <div class="unit">
+                    <div class="unit-info">
+                        <h4>Unit 2: Getting to Know Someone</h4>
+                        <p>Talk about where you're from, where you live and your school.</p>
+                        <div class="unit-status" id="status-t2u2">Not started</div>
+                    </div>
+                    <button class="unit-button" onclick="openLesson('t2u2')">Start →</button>
+                </div>
+
             </div>
         </div>
 
@@ -455,6 +516,20 @@ function isCompleted(id) {
 
 function openLesson(id) {
     window.location.href = "lesson.html?lesson=" + encodeURIComponent(id);
+}
+
+// Expand and collapse individual topics
+function toggleTopic(topicId, button) {
+    const content = document.getElementById(topicId);
+    const isExpanded = button.getAttribute("aria-expanded") === "true";
+
+    if (isExpanded) {
+        content.classList.add("collapsed");
+        button.setAttribute("aria-expanded", "false");
+    } else {
+        content.classList.remove("collapsed");
+        button.setAttribute("aria-expanded", "true");
+    }
 }
 
 function showTab(tab, button) {
