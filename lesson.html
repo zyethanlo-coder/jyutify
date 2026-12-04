@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -823,7 +822,7 @@ function startLesson() {
     updateXP();
 
     // Revision checkpoints skip learning and setup.
-    if (lessonId === "t2r1") {
+    if (lessonId === "t2r1" || lessonId === "t3r1") {
         document.getElementById("progressText").textContent = "Revision";
         startQuiz();
         return;
@@ -1050,8 +1049,8 @@ function startQuiz() {
 
     const plan = lessonData.questionPlan || makeDefaultPlan();
 
-        // T2R1 always includes all 20 questions.
-    if (lessonId === "t2r1") {
+    // Revision checkpoints always include every question.
+    if (lessonId === "t2r1" || lessonId === "t3r1") {
         questions = [...plan];
     } else {
         questions = plan.filter(item => {
