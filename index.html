@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jyutify - Learn Cantonese</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f8f5;
+    color: #26352b;
+}
+
+header {
+    background: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e5ece5;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #39a65a;
+}
+
+.profile {
+    background: #fff7df;
+    color: #b17a00;
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 950px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.welcome {
+    margin-bottom: 30px;
+}
+
+.welcome h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: #718075;
+    font-size: 16px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.stat {
+    background: white;
+    padding: 23px;
+    border-radius: 16px;
+    text-align: center;
+    border: 1px solid #e7eee7;
+}
+
+.stat strong {
+    display: block;
+    font-size: 28px;
+    color: #39a65a;
+    margin-bottom: 7px;
+}
+
+.stat span {
+    color: #78847a;
+    font-size: 14px;
+}
+
+.section-title {
+    font-size: 22px;
+    margin-bottom: 17px;
+}
+
+.unit {
+    background: white;
+    border: 1px solid #e5ece5;
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 25px;
+}
+
+.unit-tag {
+    display: inline-block;
+    background: #e9f7ec;
+    color: #31934e;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.unit h2 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.unit p {
+    color: #718075;
+    line-height: 1.6;
+    margin-bottom: 23px;
+}
+
+.lesson {
+    display: block;
+    background: #42ad60;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.lesson:hover {
+    background: #31934e;
+    transform: translateY(-2px);
+}
+
+.progress-section {
+    background: white;
+    padding: 25px;
+    border: 1px solid #e5ece5;
+    border-radius: 18px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 13px;
+    font-weight: bold;
+}
+
+.progress-bar {
+    height: 12px;
+    background: #e9eee9;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #42ad60;
+    border-radius: 20px;
+    transition: width 0.4s;
+}
+
+.reset-area {
+    text-align: center;
+    margin-top: 35px;
+}
+
+.reset-button {
+    background: white;
+    color: #d9534f;
+    border: 1px solid #e5b5b3;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.reset-button:hover {
+    background: #fff0ef;
+}
+
+.reset-description {
+    color: #929b94;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    color: #9aa49c;
+    padding: 35px 15px;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    .container {
+        margin-top: 30px;
+    }
+
+    .welcome h1 {
+        font-size: 26px;
+    }
+
+    .stats {
+        gap: 9px;
+    }
+
+    .stat {
+        padding: 16px 8px;
+    }
+
+    .stat strong {
+        font-size: 23px;
+    }
+
+    .stat span {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Jyutify</div>
+    <div class="profile">⭐ <span id="headerXP">0</span> XP</div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h1>Welcome back! 👋</h1>
+        <p>Ready to improve your Cantonese today?</p>
+    </section>
+
+    <section class="stats">
+        <div class="stat">
+            <strong id="totalXP">0</strong>
+            <span>XP earned</span>
+        </div>
+
+        <div class="stat">
+            <strong id="streak">0</strong>
+            <span>Day streak 🔥</span>
+        </div>
+
+        <div class="stat">
+            <strong id="progressText">0%</strong>
+            <span>Course progress</span>
+        </div>
+    </section>
+
+    <h2 class="section-title">Your learning path</h2>
+
+    <section class="unit">
+        <div class="unit-tag">UNIT 1 · BEGINNER</div>
+        <h2>Greetings & Introductions</h2>
+        <p>
+            Learn how to greet people, say thank you, introduce yourself
+            and have your first basic Cantonese conversations.
+        </p>
+
+        <a href="lesson.html" class="lesson">
+            Start Lesson →
+        </a>
+    </section>
+
+    <section class="progress-section">
+        <div class="progress-heading">
+            <span>Overall progress</span>
+            <span id="progressLabel">0%</span>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+    </section>
+
+    <section class="reset-area">
+        <button class="reset-button" onclick="resetEverything()">
+            Reset Everything
+        </button>
+        <p class="reset-description">
+            Clears your XP, streak and completed lesson progress.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    Jyutify · Learn Cantonese, one lesson at a time.
+</footer>
+
+<script>
+const STORAGE_KEY = "jyutify_progress_v1";
+
+function loadProgress() {
+    let saved = {};
+
+    try {
+        saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch (error) {
+        saved = {};
+    }
+
+    const xp = Number(saved.xp) || 0;
+    const streak = Number(saved.currentStreak) || 0;
+
+    const completedLessons = Array.isArray(saved.completedLessons)
+        ? saved.completedLessons
+        : [];
+
+    const percentage = Math.min(
+        100,
+        Math.round((completedLessons.length / 20) * 100)
+    );
+
+    document.getElementById("headerXP").textContent = xp;
+    document.getElementById("totalXP").textContent = xp;
+    document.getElementById("streak").textContent = streak;
+
+    document.getElementById("progressText").textContent = percentage + "%";
+    document.getElementById("progressLabel").textContent = percentage + "%";
+    document.getElementById("progressBar").style.width = percentage + "%";
+}
+
+function resetEverything() {
+    const confirmed = confirm(
+        "Are you sure you want to reset everything?\n\nThis will delete your Jyutify XP, streak and completed lesson progress."
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    localStorage.removeItem(STORAGE_KEY);
+
+    loadProgress();
+
+    alert("Your Jyutify progress has been reset!");
+}
+
+loadProgress();
+
+window.addEventListener("focus", loadProgress);
+</script>
+
+</body>
+</html>
