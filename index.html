@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -597,6 +596,65 @@ const topics = [
                 ]
             }
         ]
+    },
+
+    {
+        id: "topic3",
+        number: 3,
+        title: "Time and Dates",
+        lessons: [
+            {
+                id: "t3u1",
+                title: "Unit 1: Days Relative to Today",
+                description: "Learn today, yesterday, tomorrow and other relative days."
+            },
+            {
+                id: "t3u2",
+                title: "Unit 2: Parts of the Day",
+                description: "Talk about mornings, afternoons, evenings and night-time."
+            },
+            {
+                id: "t3u3",
+                title: "Unit 3: Days of the Week",
+                description: "Learn the days of the week and talk about different weeks."
+            },
+            {
+                id: "t3u4",
+                title: "Unit 4: Telling the Time",
+                description: "Ask and answer questions about the time."
+            },
+            {
+                id: "t3u5",
+                title: "Unit 5: Months and Dates",
+                description: "Learn the months, dates, years and birthdays."
+            },
+            {
+                id: "t3u6",
+                title: "Unit 6: Frequency and Duration",
+                description: "Talk about how often and how long you do things."
+            },
+            {
+                id: "t3u7",
+                title: "Unit 7: Making Plans",
+                description: "Arrange to meet people and make plans together."
+            }
+        ],
+        checkpoints: [
+            {
+                id: "t3r1",
+                title: "Topic 3 Revision 1",
+                description: "Review time, dates, days of the week, frequency and making plans.",
+                requiredLessons: [
+                    "t3u1",
+                    "t3u2",
+                    "t3u3",
+                    "t3u4",
+                    "t3u5",
+                    "t3u6",
+                    "t3u7"
+                ]
+            }
+        ]
     }
 ];
 
@@ -800,7 +858,8 @@ function renderTopics() {
             const unlocked = isCheckpointUnlocked(checkpoint);
             const completed = isCompleted(checkpoint.id);
 
-            let status = "🔒 Complete all seven Topic 2 lessons to unlock";
+            let status = "🔒 Complete all " + checkpoint.requiredLessons.length +
+                " lessons in Topic " + topic.number + " to unlock";
 
             if (completed) {
                 status = "✓ Revision completed";
