@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -370,48 +371,66 @@ let reviewIndex = 0;
 let currentQuestion = null;
 let selectedAnswer = null;
 let answered = false;
-let currentAudio = null;
 
 
 // =====================================
-// AUDIO PLAYBACK
+// CANTONESE TEXT TO SPEECH
 // =====================================
+
+let cantoneseVoice = null;
+
+function loadCantoneseVoice() {
+    if (!window.speechSynthesis) return;
+
+    const voices = window.speechSynthesis.getVoices();
+
+    cantoneseVoice = voices.find(function(voice) {
+        return voice.lang.toLowerCase() === "zh-hk";
+    }) || voices.find(function(voice) {
+        return voice.lang.toLowerCase().startsWith("zh-hk");
+    }) || null;
+}
+
+// iPhone may load voices asynchronously.
+if (window.speechSynthesis) {
+    loadCantoneseVoice();
+
+    window.speechSynthesis.onvoiceschanged = function() {
+        loadCantoneseVoice();
+    };
+}
 
 function playAudio(wordId) {
-    const audioFiles = {
-        hello: "audio/hello.mp3",
-        morning: "audio/morning.mp3",
-        thanks: "audio/thanks.mp3",
-        mgoi: "audio/mgoi.mp3",
-        goodbye: "audio/goodbye.mp3"
-    };
-
-    const file = audioFiles[wordId];
-
-    if (!file) return;
-
-    if (currentAudio) {
-        currentAudio.pause();
-        currentAudio.currentTime = 0;
+    if (!window.speechSynthesis) {
+        alert("Text-to-speech is not supported in this browser.");
+        return;
     }
 
-    currentAudio = new Audio(file);
+    const word = getWord(wordId);
 
-    currentAudio.play().catch(function(error) {
-        console.error("Audio playback failed:", error);
+    if (!word) return;
 
-        alert(
-            "The audio could not be played. Check that " +
-            file +
-            " has been uploaded to your GitHub audio folder."
-        );
-    });
+    window.speechSynthesis.cancel();
+
+    // Refresh the available voices before speaking.
+    loadCantoneseVoice();
+
+    const speech = new SpeechSynthesisUtterance(word.chinese);
+
+    speech.lang = "zh-HK";
+    speech.rate = 0.85;
+    speech.pitch = 1;
+
+    if (cantoneseVoice) {
+        speech.voice = cantoneseVoice;
+    }
+
+    window.speechSynthesis.speak(speech);
 }
 
 function stopAudio() {
-    if (currentAudio) {
-        currentAudio.pause();
-        currentAudio.currentTime = 0;
+    if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
     }
 }
 
