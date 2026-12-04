@@ -508,8 +508,8 @@ const TESTER_MODE_KEY = "jyutify_tester_mode";
 
 let testerMode = localStorage.getItem(TESTER_MODE_KEY) === "true";
 
+    
 function runSearchCommand() {
-    function runSearchCommand() {
     const input = document.getElementById("siteSearch");
     const message = document.getElementById("searchMessage");
 
@@ -518,12 +518,12 @@ function runSearchCommand() {
     if (command === "JYUTIFY-TESTER") {
         testerMode = true;
         localStorage.setItem(TESTER_MODE_KEY, "true");
-        message.textContent = "Tester mode activated!";
+        message.textContent = "✓ Tester mode activated!";
 
     } else if (command === "JYUTIFY-LOCK") {
         testerMode = false;
         localStorage.removeItem(TESTER_MODE_KEY);
-        message.textContent = "Tester mode locked again!";
+        message.textContent = "🔒 Tester mode locked again!";
 
     } else {
         message.textContent = "Command not recognised: " + command;
@@ -537,6 +537,7 @@ function runSearchCommand() {
         renderRevision();
     }
 }
+
 }
 
 /*
