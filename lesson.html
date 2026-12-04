@@ -260,8 +260,6 @@ button:disabled {
     margin: 18px 0;
 }
 
-/* CLICKABLE WORDS */
-
 .word-instruction {
     color: #718076;
     font-size: 13px;
@@ -389,28 +387,44 @@ let currentChoices = [];
 
 let answered = false;
 let quizXP = 0;
+let selectedSegmentIndex = 0;
+
+
+/* BROWSER BACK BUTTON */
+
+// Add a history entry so browser Back returns to the homepage.
+history.pushState({ jyutifyLesson: true }, "", location.href);
+
+window.addEventListener("popstate", function() {
+    location.replace("index.html?refresh=2");
+});
+
+
+/* PROGRESS */
 
 function getProgress() {
     try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
-            xp: 0,
-            currentStreak: 0,
-            completedLessons: []
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+        return {
+            xp: saved?.xp || 0,
+            currentStreak: saved?.currentStreak || 0,
+            lastActiveDate: saved?.lastActiveDate || null,
+            completedLessons: Array.isArray(saved?.completedLessons)
+                ? saved.completedLessons
+                : []
         };
     } catch {
         return {
             xp: 0,
             currentStreak: 0,
+            lastActiveDate: null,
             completedLessons: []
         };
     }
 }
 
 progress = getProgress();
-
-if (!Array.isArray(progress.completedLessons)) {
-    progress.completedLessons = [];
-}
 
 if (
     progress.completedLessons.includes("unit1-part1") &&
@@ -436,6 +450,55 @@ function addXP(amount) {
     progress.xp += amount;
     saveProgress();
 }
+
+
+/* STREAK SYSTEM */
+
+function getLocalDateString(date = new Date()) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+function getDateNumber(dateString) {
+    const [year, month, day] = dateString.split("-").map(Number);
+
+    return Math.floor(
+        Date.UTC(year, month - 1, day) / 86400000
+    );
+}
+
+function updateStreak() {
+    const today = getLocalDateString();
+
+    if (progress.lastActiveDate === today) {
+        // Already completed a lesson today.
+        // Do not increase the streak again.
+        return;
+    }
+
+    if (progress.lastActiveDate) {
+        const todayNumber = getDateNumber(today);
+        const previousNumber = getDateNumber(progress.lastActiveDate);
+
+        if (todayNumber - previousNumber === 1) {
+            progress.currentStreak =
+                (progress.currentStreak || 0) + 1;
+        } else {
+            progress.currentStreak = 1;
+        }
+    } else {
+        // First completion using the new streak system.
+        progress.currentStreak = 1;
+    }
+
+    progress.lastActiveDate = today;
+}
+
+
+/* GENERAL HELPERS */
 
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, character => ({
@@ -540,12 +603,14 @@ function beginLearning() {
     renderVocabulary();
 }
 
+
+/* VOCABULARY */
+
 function getSegments(word) {
     if (Array.isArray(word.segments) && word.segments.length > 0) {
         return word.segments;
     }
 
-    // Older lessons can be upgraded with individual segments later.
     return [{
         chinese: word.chinese,
         jyutping: word.jyutping,
@@ -636,8 +701,6 @@ function renderVocabulary() {
     selectSegment(0);
 }
 
-let selectedSegmentIndex = 0;
-
 function selectSegment(index) {
     const word = lessonData.vocabulary[vocabularyIndex];
     const segments = getSegments(word);
@@ -660,6 +723,9 @@ function selectSegment(index) {
     document.getElementById("detailMeaning").textContent =
         segment.meaning;
 }
+
+
+/* AUDIO */
 
 function speak(text) {
     if (!("speechSynthesis" in window)) {
@@ -690,6 +756,9 @@ function speakSelectedSegment() {
         speak(segment.chinese);
     }
 }
+
+
+/* QUIZ */
 
 function nextVocabulary() {
     vocabularyIndex++;
@@ -858,7 +927,7 @@ function renderQuestion() {
                 Listen to the Cantonese and choose what you hear.
             </p>
 
-            <button class="speaker" onclick="speak('${escapeHTML(word.chinese).replace(/'/g, "\\'")}')">
+            <button class="speaker" onclick="speakCurrentQuestion()">
                 🔊 Play audio
             </button>
 
@@ -964,26 +1033,22 @@ function checkAnswer(button, selectedIndex) {
     answered = true;
 
     const selected = currentChoices[selectedIndex];
-    const correct = currentWord[currentQuestion[1] === "listening"
-        || currentQuestion[1] === "scenario"
-        || currentQuestion[1] === "englishToChinese"
-        ? "chinese"
-        : currentQuestion[1] === "jyutping"
-        || currentQuestion[1] === "characterToJyutping"
-        ? "jyutping"
-        : "english"];
-
-    // Meaning questions use the English answer.
     const questionType = currentQuestion[1];
 
     let correctAnswer;
 
-    if (questionType === "meaning") correctAnswer = currentWord.english;
-    else if (questionType === "jyutping" ||
-             questionType === "characterToJyutping") {
+    if (questionType === "meaning") {
+        correctAnswer = currentWord.english;
+    }
+    else if (
+        questionType === "jyutping" ||
+        questionType === "characterToJyutping"
+    ) {
         correctAnswer = currentWord.jyutping;
     }
-    else correctAnswer = currentWord.chinese;
+    else {
+        correctAnswer = currentWord.chinese;
+    }
 
     document.querySelectorAll(".option").forEach((option, index) => {
         option.disabled = true;
@@ -1103,6 +1168,9 @@ function startReview() {
     updateProgressBar(0, 1);
 }
 
+
+/* FINISH LESSON */
+
 function finishQuiz() {
     if (!progress.completedLessons.includes(lessonId)) {
         progress.completedLessons.push(lessonId);
@@ -1115,7 +1183,8 @@ function finishQuiz() {
         progress.completedLessons.push("unit1-part1");
     }
 
-    progress.currentStreak = (progress.currentStreak || 0) + 1;
+    // Update the streak only once per calendar day.
+    updateStreak();
 
     saveProgress();
 
@@ -1135,6 +1204,9 @@ function finishQuiz() {
             <div class="answer-box">
                 <h2 class="xp">⭐ ${quizXP} XP earned</h2>
                 <p>You now have ${progress.xp} total XP.</p>
+                <p style="margin-top:8px">
+                    🔥 Current streak: ${progress.currentStreak} day(s)
+                </p>
             </div>
 
             <p>
