@@ -162,6 +162,13 @@ h1 {
     background: #eff8ec;
 }
 
+.audio-status {
+    font-size: 13px;
+    color: #398a2e;
+    margin-top: 9px;
+    line-height: 1.4;
+}
+
 .answers {
     display: grid;
     gap: 9px;
@@ -389,9 +396,14 @@ function loadCantoneseVoice() {
     }) || voices.find(function(voice) {
         return voice.lang.toLowerCase().startsWith("zh-hk");
     }) || null;
+
+    console.log("Available voices:", voices.map(function(voice) {
+        return voice.name + " (" + voice.lang + ")";
+    }));
+
+    console.log("Cantonese voice found:", cantoneseVoice);
 }
 
-// iPhone may load voices asynchronously.
 if (window.speechSynthesis) {
     loadCantoneseVoice();
 
@@ -400,32 +412,88 @@ if (window.speechSynthesis) {
     };
 }
 
+function showAudioStatus(message) {
+    let status = document.getElementById("audioStatus");
+
+    if (!status) {
+        status = document.createElement("p");
+        status.id = "audioStatus";
+        status.className = "audio-status";
+
+        const button = document.activeElement;
+
+        if (button && button.classList.contains("speaker")) {
+            button.insertAdjacentElement("afterend", status);
+        } else {
+            document.getElementById("screen").appendChild(status);
+        }
+    }
+
+    status.textContent = message;
+}
+
 function playAudio(wordId) {
+    console.log("Audio button pressed:", wordId);
+
     if (!window.speechSynthesis) {
-        alert("Text-to-speech is not supported in this browser.");
+        showAudioStatus(
+            "Your browser does not support speech playback."
+        );
         return;
     }
 
     const word = getWord(wordId);
 
-    if (!word) return;
-
-    window.speechSynthesis.cancel();
-
-    // Refresh the available voices before speaking.
-    loadCantoneseVoice();
-
-    const speech = new SpeechSynthesisUtterance(word.chinese);
-
-    speech.lang = "zh-HK";
-    speech.rate = 0.85;
-    speech.pitch = 1;
-
-    if (cantoneseVoice) {
-        speech.voice = cantoneseVoice;
+    if (!word) {
+        showAudioStatus("Could not find this phrase.");
+        return;
     }
 
-    window.speechSynthesis.speak(speech);
+    try {
+        window.speechSynthesis.cancel();
+        loadCantoneseVoice();
+
+        const speech = new SpeechSynthesisUtterance(word.chinese);
+
+        speech.lang = "zh-HK";
+        speech.rate = 0.85;
+        speech.pitch = 1;
+
+        if (cantoneseVoice) {
+            speech.voice = cantoneseVoice;
+
+            showAudioStatus(
+                "Using Cantonese voice: " + cantoneseVoice.name
+            );
+        } else {
+            showAudioStatus(
+                "No Cantonese voice detected. Testing browser playback..."
+            );
+        }
+
+        speech.onstart = function() {
+            showAudioStatus("Playing: " + word.chinese);
+        };
+
+        speech.onend = function() {
+            showAudioStatus("Playback finished.");
+        };
+
+        speech.onerror = function(event) {
+            showAudioStatus("Audio error: " + event.error);
+            console.error("Speech error:", event);
+        };
+
+        window.speechSynthesis.resume();
+        window.speechSynthesis.speak(speech);
+
+    } catch (error) {
+        showAudioStatus(
+            "Could not play audio: " + error.message
+        );
+
+        console.error(error);
+    }
 }
 
 function stopAudio() {
