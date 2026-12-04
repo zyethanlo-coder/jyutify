@@ -994,6 +994,41 @@ function selectSegment(index) {
 
 /* AUDIO */
 
+/* ANSWER SOUND EFFECTS */
+
+function playAnswerSound(correct) {
+    const audioContext = new (
+        window.AudioContext || window.webkitAudioContext
+    )();
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    if (correct) {
+        // Cheerful high-pitched success chime
+        oscillator.frequency.setValueAtTime(660, audioContext.currentTime);
+        oscillator.frequency.setValueAtTime(880, audioContext.currentTime + 0.12);
+    } else {
+        // Soft low-pitched incorrect sound
+        oscillator.frequency.setValueAtTime(280, audioContext.currentTime);
+        oscillator.frequency.setValueAtTime(200, audioContext.currentTime + 0.12);
+    }
+
+    oscillator.type = "sine";
+
+    gain.gain.setValueAtTime(0.001, audioContext.currentTime);
+    gain.gain.linearRampToValueAtTime(0.15, audioContext.currentTime + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.3);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + 0.3);
+
+    oscillator.onended = () => audioContext.close();
+}
+
 function speak(text) {
     if (!("speechSynthesis" in window)) {
         alert("Speech playback is not supported on this device.");
