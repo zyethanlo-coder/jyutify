@@ -184,7 +184,6 @@ header {
     color: #16834a;
 }
 
-/* Recommended lesson */
 .recommendation {
     background: white;
     border: 1px solid #dcebe0;
@@ -435,6 +434,15 @@ footer {
                     <button class="unit-button" onclick="openLesson('t2u2')">Start →</button>
                 </div>
 
+                <div class="unit">
+                    <div class="unit-info">
+                        <h4>Unit 3: Family and Friends</h4>
+                        <p>Talk about your mum, dad, siblings and friends. Learn how to introduce people.</p>
+                        <div class="unit-status" id="status-t2u3">Not started</div>
+                    </div>
+                    <button class="unit-button" onclick="openLesson('t2u3')">Start →</button>
+                </div>
+
             </div>
         </div>
 
@@ -446,7 +454,7 @@ footer {
             </div>
             <div class="progress-label">
                 <span id="progressPercent">0% complete</span>
-                <span>3 units available</span>
+                <span>4 units available</span>
             </div>
         </div>
 
@@ -478,7 +486,7 @@ footer {
             </div>
             <div class="progress-label">
                 <span id="progressTabPercent">0%</span>
-                <span>3 available units</span>
+                <span>4 available units</span>
             </div>
         </div>
 
@@ -496,7 +504,7 @@ footer {
 <script>
 
 const STORAGE_KEY = "jyutify_progress_v1";
-const totalUnits = 3;
+const totalUnits = 4;
 
 const units = [
     {
@@ -516,6 +524,12 @@ const units = [
         title: "Unit 2: Getting to Know Someone",
         topic: "Topic 2: Basic Sentences and Phrases",
         description: "Talk about where you're from, where you live and your school."
+    },
+    {
+        id: "t2u3",
+        title: "Unit 3: Family and Friends",
+        topic: "Topic 2: Basic Sentences and Phrases",
+        description: "Talk about your family and friends and learn how to introduce people."
     }
 ];
 
@@ -691,6 +705,8 @@ function updateHomepage() {
 
     units.forEach(unit => {
         const status = document.getElementById("status-" + unit.id);
+        if (!status) return;
+
         const button = status.closest(".unit").querySelector("button");
 
         if (isCompleted(unit.id)) {
