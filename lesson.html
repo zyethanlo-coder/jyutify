@@ -90,6 +90,11 @@ h2 {
     margin-bottom: 10px;
 }
 
+h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
 .description {
     color: #66756b;
     line-height: 1.5;
@@ -102,16 +107,18 @@ h2 {
 }
 
 .chinese {
-    font-size: 36px;
+    font-size: 34px;
     font-weight: bold;
     margin: 12px 0;
     color: #183e29;
+    line-height: 1.5;
 }
 
 .jyutping {
     font-size: 19px;
     color: #16834a;
     margin: 10px 0;
+    line-height: 1.5;
 }
 
 .english {
@@ -172,10 +179,6 @@ button:disabled {
     padding: 16px;
     border-radius: 12px;
     font-size: 16px;
-}
-
-.option:hover {
-    border-color: #16834a;
 }
 
 .option.correct {
@@ -257,6 +260,60 @@ button:disabled {
     margin: 18px 0;
 }
 
+/* CLICKABLE WORDS */
+
+.word-instruction {
+    color: #718076;
+    font-size: 13px;
+    margin: 12px 0;
+    line-height: 1.5;
+}
+
+.word-parts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 17px 0;
+}
+
+.word-part {
+    background: #edf5ef;
+    color: #176c39;
+    border: 2px solid #dcebe0;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 21px;
+}
+
+.word-part.selected {
+    background: #16834a;
+    border-color: #16834a;
+    color: white;
+}
+
+.word-detail {
+    background: #f0f7f2;
+    border-radius: 13px;
+    padding: 17px;
+    margin-top: 14px;
+    min-height: 125px;
+}
+
+.word-detail h3 {
+    font-size: 27px;
+    margin-bottom: 6px;
+}
+
+.word-detail .meaning {
+    font-size: 17px;
+    margin-top: 7px;
+}
+
+.word-detail .word-jyutping {
+    color: #16834a;
+    font-size: 16px;
+}
+
 @media(max-width: 500px) {
     .card {
         padding: 20px;
@@ -267,7 +324,12 @@ button:disabled {
     }
 
     .chinese {
-        font-size: 31px;
+        font-size: 30px;
+    }
+
+    .word-part {
+        font-size: 19px;
+        padding: 10px 12px;
     }
 }
 </style>
@@ -293,6 +355,7 @@ button:disabled {
                 <span id="progressText">Learning</span>
                 <span id="xpDisplay">⭐ 0 XP</span>
             </div>
+
             <div class="progress-bar">
                 <div class="progress-fill" id="progressFill"></div>
             </div>
@@ -305,6 +368,7 @@ button:disabled {
 </div>
 
 <script>
+
 const STORAGE_KEY = "jyutify_progress_v1";
 
 const params = new URLSearchParams(window.location.search);
@@ -312,12 +376,17 @@ const lessonId = params.get("lesson") || "t1u1";
 
 let lessonData;
 let progress;
-let stage = "loading";
+
 let vocabularyIndex = 0;
 let questionIndex = 0;
+
 let questions = [];
 let reviewQueue = [];
+
 let currentQuestion = null;
+let currentWord = null;
+let currentChoices = [];
+
 let answered = false;
 let quizXP = 0;
 
@@ -343,8 +412,10 @@ if (!Array.isArray(progress.completedLessons)) {
     progress.completedLessons = [];
 }
 
-if (progress.completedLessons.includes("unit1-part1") &&
-    !progress.completedLessons.includes("t1u1")) {
+if (
+    progress.completedLessons.includes("unit1-part1") &&
+    !progress.completedLessons.includes("t1u1")
+) {
     progress.completedLessons.push("t1u1");
 }
 
@@ -355,6 +426,7 @@ function saveProgress() {
 
 function updateXP() {
     const display = document.getElementById("xpDisplay");
+
     if (display) {
         display.textContent = "⭐ " + progress.xp + " XP";
     }
@@ -365,12 +437,26 @@ function addXP(amount) {
     saveProgress();
 }
 
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
+
 function loadLesson() {
     const script = document.createElement("script");
+
     script.src = "lessons/" + lessonId + ".js";
 
     script.onload = function() {
-        if (!window.lessonData || !Array.isArray(window.lessonData.vocabulary)) {
+        if (
+            !window.lessonData ||
+            !Array.isArray(window.lessonData.vocabulary)
+        ) {
             showError("The lesson file doesn't contain valid lesson data.");
             return;
         }
@@ -380,39 +466,54 @@ function loadLesson() {
     };
 
     script.onerror = function() {
-        showError("The lesson couldn't load. Please check that the file exists in your lessons folder and that its name is correct.");
+        showError(
+            "The lesson couldn't load. Please check that the file exists in your lessons folder and that its name is correct."
+        );
     };
 
     document.body.appendChild(script);
 }
 
 function showError(message) {
-    document.getElementById("loading").innerHTML =
-        "<h2>Lesson couldn't load</h2><p>" + message +
-        '</p><button class="primary" onclick="location.href=\'index.html\'">Back to home</button>';
+    document.getElementById("loading").innerHTML = `
+        <h2>Lesson couldn't load</h2>
+        <p>${escapeHTML(message)}</p>
+        <button class="primary" onclick="location.href='index.html?refresh=2'">
+            Back to home
+        </button>
+    `;
 }
 
 function startLesson() {
     document.getElementById("loading").classList.add("hidden");
     document.getElementById("lessonArea").classList.remove("hidden");
 
-    stage = "setup";
-
+    updateXP();
     renderSetup();
 }
 
 function renderSetup() {
     document.getElementById("content").innerHTML = `
         <div class="card">
-            <div class="topic-label">${lessonData.topic || "Cantonese course"}</div>
-            <h2>${lessonData.title}</h2>
-            <p class="description">${lessonData.part || "Your next Cantonese lesson"}</p>
+            <div class="topic-label">
+                ${escapeHTML(lessonData.topic || "Cantonese course")}
+            </div>
+
+            <h2>${escapeHTML(lessonData.title)}</h2>
+
+            <p class="description">
+                ${escapeHTML(lessonData.part || "Your next Cantonese lesson")}
+            </p>
 
             <p>You will learn ${lessonData.vocabulary.length} new phrases and practise them with a quiz.</p>
 
             <br>
+
             <h3>Lesson settings</h3>
-            <p class="small-text">You can change these settings each time you start a lesson.</p>
+
+            <p class="small-text">
+                You can change these settings each time you start a lesson.
+            </p>
 
             <label class="setup-option">
                 <input type="checkbox" id="listeningToggle" checked>
@@ -424,83 +525,140 @@ function renderSetup() {
                 Include speaking practice
             </label>
 
-            <button class="primary" onclick="beginLearning()">Start lesson →</button>
+            <button class="primary" onclick="beginLearning()">
+                Start lesson →
+            </button>
         </div>
     `;
 
+    document.getElementById("progressText").textContent = "Lesson setup";
     updateProgressBar(0, 1);
 }
 
 function beginLearning() {
-    stage = "learning";
     vocabularyIndex = 0;
     renderVocabulary();
+}
+
+function getSegments(word) {
+    if (Array.isArray(word.segments) && word.segments.length > 0) {
+        return word.segments;
+    }
+
+    // Older lessons can be upgraded with individual segments later.
+    return [{
+        chinese: word.chinese,
+        jyutping: word.jyutping,
+        meaning: word.english
+    }];
 }
 
 function renderVocabulary() {
     const word = lessonData.vocabulary[vocabularyIndex];
 
     document.getElementById("progressText").textContent =
-        "Learning " + (vocabularyIndex + 1) + " of " + lessonData.vocabulary.length;
+        "Learning " + (vocabularyIndex + 1) +
+        " of " + lessonData.vocabulary.length;
 
     updateProgressBar(vocabularyIndex, lessonData.vocabulary.length);
 
-    let exampleHTML = "";
+    const segments = getSegments(word);
 
-    if (word.example) {
-        exampleHTML = `
-            <div class="example">
-                <strong>${word.example.title || "Example"}</strong>
-                <p>${word.example.text || ""}</p>
-            </div>
-        `;
-    } else {
-        exampleHTML = `
-            <div class="example">
-                <strong>Remember</strong>
-                <p>Practise saying this phrase aloud and try to remember its meaning.</p>
-            </div>
-        `;
-    }
+    let segmentButtons = segments.map((segment, index) => `
+        <button
+            class="word-part ${index === 0 ? "selected" : ""}"
+            onclick="selectSegment(${index})"
+        >
+            ${escapeHTML(segment.chinese)}
+        </button>
+    `).join("");
+
+    const exampleHTML = word.example ? `
+        <div class="example">
+            <strong>${escapeHTML(word.example.title || "Example")}</strong>
+            <p>${escapeHTML(word.example.text || "")}</p>
+        </div>
+    ` : `
+        <div class="example">
+            <strong>Remember</strong>
+            <p>Practise saying this phrase aloud and try to remember its meaning.</p>
+        </div>
+    `;
 
     document.getElementById("content").innerHTML = `
         <div class="card">
-            <div class="topic-label">${lessonData.part || lessonData.title}</div>
+            <div class="topic-label">
+                ${escapeHTML(lessonData.part || lessonData.title)}
+            </div>
+
             <p class="small-text">NEW VOCABULARY</p>
 
-            <div class="word-visual">${word.visual || "💬"}</div>
+            <div class="word-visual">${escapeHTML(word.visual || "💬")}</div>
 
-            <div class="chinese">${word.chinese}</div>
-            <div class="jyutping">${word.jyutping}</div>
-            <div class="english">${word.english}</div>
+            <div class="chinese">${escapeHTML(word.chinese)}</div>
 
-            <button class="speaker" onclick="speak('${escapeJS(word.chinese)}')">
-                🔊 Listen
+            <button class="speaker" onclick="speakCurrentSentence()">
+                🔊 Listen to full sentence
             </button>
 
-            <div class="note">${word.note || ""}</div>
+            <p class="word-instruction">
+                Tap each word below to discover its meaning and pronunciation.
+            </p>
+
+            <div class="word-parts">
+                ${segmentButtons}
+            </div>
+
+            <div class="word-detail" id="wordDetail">
+                <h3 id="detailChinese"></h3>
+                <p class="word-jyutping" id="detailJyutping"></p>
+                <p class="meaning" id="detailMeaning"></p>
+
+                <button class="speaker" onclick="speakSelectedSegment()">
+                    🔊 Listen to this word
+                </button>
+            </div>
+
+            <div class="note">
+                ${escapeHTML(word.note || "")}
+            </div>
 
             ${exampleHTML}
 
             <button class="primary" onclick="nextVocabulary()">
-                ${vocabularyIndex === lessonData.vocabulary.length - 1 ? "Start quiz →" : "Got it →"}
+                ${vocabularyIndex === lessonData.vocabulary.length - 1
+                    ? "Start quiz →"
+                    : "Got it →"}
             </button>
         </div>
     `;
+
+    selectSegment(0);
 }
 
-function escapeJS(value) {
-    return String(value).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-}
+let selectedSegmentIndex = 0;
 
-function nextVocabulary() {
-    vocabularyIndex++;
+function selectSegment(index) {
+    const word = lessonData.vocabulary[vocabularyIndex];
+    const segments = getSegments(word);
+    const segment = segments[index];
 
-    if (vocabularyIndex >= lessonData.vocabulary.length) {
-        startQuiz();
-    } else {
-        renderVocabulary();
-    }
+    if (!segment) return;
+
+    selectedSegmentIndex = index;
+
+    document.querySelectorAll(".word-part").forEach((button, i) => {
+        button.classList.toggle("selected", i === index);
+    });
+
+    document.getElementById("detailChinese").textContent =
+        segment.chinese;
+
+    document.getElementById("detailJyutping").textContent =
+        segment.jyutping;
+
+    document.getElementById("detailMeaning").textContent =
+        segment.meaning;
 }
 
 function speak(text) {
@@ -519,6 +677,30 @@ function speak(text) {
     window.speechSynthesis.speak(utterance);
 }
 
+function speakCurrentSentence() {
+    const word = lessonData.vocabulary[vocabularyIndex];
+    speak(word.chinese);
+}
+
+function speakSelectedSegment() {
+    const word = lessonData.vocabulary[vocabularyIndex];
+    const segment = getSegments(word)[selectedSegmentIndex];
+
+    if (segment) {
+        speak(segment.chinese);
+    }
+}
+
+function nextVocabulary() {
+    vocabularyIndex++;
+
+    if (vocabularyIndex >= lessonData.vocabulary.length) {
+        startQuiz();
+    } else {
+        renderVocabulary();
+    }
+}
+
 function makeDefaultPlan() {
     return [
         ["hello", "meaning"],
@@ -535,13 +717,15 @@ function makeDefaultPlan() {
 }
 
 function startQuiz() {
-    stage = "quiz";
     questionIndex = 0;
     reviewQueue = [];
     quizXP = 0;
 
-    const listeningEnabled = document.getElementById("listeningToggle")?.checked ?? true;
-    const speakingEnabled = document.getElementById("speakingToggle")?.checked ?? true;
+    const listeningEnabled =
+        document.getElementById("listeningToggle")?.checked ?? true;
+
+    const speakingEnabled =
+        document.getElementById("speakingToggle")?.checked ?? true;
 
     const plan = lessonData.questionPlan || makeDefaultPlan();
 
@@ -552,8 +736,14 @@ function startQuiz() {
     });
 
     if (questions.length === 0) {
-        document.getElementById("content").innerHTML =
-            "<div class='card'><h2>No questions available</h2><button class='primary' onclick='location.href=\"index.html\"'>Home</button></div>";
+        document.getElementById("content").innerHTML = `
+            <div class="card">
+                <h2>No questions available</h2>
+                <button class="primary" onclick="location.href='index.html?refresh=2'">
+                    Home
+                </button>
+            </div>
+        `;
         return;
     }
 
@@ -585,12 +775,17 @@ function getChoices(word, field, count = 4) {
 
     const unique = [...new Set(alternatives)];
 
-    return shuffle([correct, ...shuffle(unique).slice(0, count - 1)]);
+    return shuffle([
+        correct,
+        ...shuffle(unique).slice(0, count - 1)
+    ]);
 }
 
 function updateProgressBar(current, total) {
     const percentage = total ? (current / total) * 100 : 0;
-    document.getElementById("progressFill").style.width = percentage + "%";
+
+    document.getElementById("progressFill").style.width =
+        percentage + "%";
 }
 
 function renderQuestion() {
@@ -603,13 +798,22 @@ function renderQuestion() {
 
     if (!word) {
         questionIndex++;
-        if (questionIndex >= questions.length) finishQuiz();
-        else renderQuestion();
+
+        if (questionIndex >= questions.length) {
+            if (reviewQueue.length > 0) startReview();
+            else finishQuiz();
+        } else {
+            renderQuestion();
+        }
+
         return;
     }
 
+    currentWord = word;
+
     document.getElementById("progressText").textContent =
-        "Question " + (questionIndex + 1) + " of " + questions.length;
+        "Question " + (questionIndex + 1) +
+        " of " + questions.length;
 
     updateProgressBar(questionIndex, questions.length);
 
@@ -619,7 +823,6 @@ function renderQuestion() {
         html = makeMultipleChoice(
             "What does this Cantonese phrase mean?",
             word.chinese,
-            word.english,
             "english"
         );
     }
@@ -628,7 +831,6 @@ function renderQuestion() {
         html = makeMultipleChoice(
             "What is the Jyutping for this phrase?",
             word.chinese,
-            word.jyutping,
             "jyutping"
         );
     }
@@ -637,7 +839,6 @@ function renderQuestion() {
         html = makeMultipleChoice(
             "Choose the correct Cantonese translation.",
             word.english,
-            word.chinese,
             "chinese"
         );
     }
@@ -646,7 +847,6 @@ function renderQuestion() {
         html = makeMultipleChoice(
             "Choose the correct pronunciation.",
             word.chinese,
-            word.jyutping,
             "jyutping"
         );
     }
@@ -654,8 +854,14 @@ function renderQuestion() {
     else if (type === "listening") {
         html = `
             <h3>Listen carefully</h3>
-            <p class="description">Listen to the Cantonese and choose what you hear.</p>
-            <button class="speaker" onclick="speak('${escapeJS(word.chinese)}')">🔊 Play audio</button>
+            <p class="description">
+                Listen to the Cantonese and choose what you hear.
+            </p>
+
+            <button class="speaker" onclick="speak('${escapeHTML(word.chinese).replace(/'/g, "\\'")}')">
+                🔊 Play audio
+            </button>
+
             <div style="margin-top:20px">
                 ${makeOptions(word, "chinese")}
             </div>
@@ -665,20 +871,34 @@ function renderQuestion() {
     else if (type === "speaking") {
         html = `
             <h3>Say this in Cantonese</h3>
-            <p class="description">${word.english}</p>
+
+            <p class="description">
+                ${escapeHTML(word.english)}
+            </p>
+
             <p>Try saying the phrase aloud before revealing the answer.</p>
 
-            <button class="secondary" onclick="revealSpeaking()">Reveal answer</button>
+            <button class="secondary" onclick="revealSpeaking()">
+                Reveal answer
+            </button>
 
             <div id="speakingAnswer" class="answer-box hidden">
-                <div class="chinese">${word.chinese}</div>
-                <div class="jyutping">${word.jyutping}</div>
-                <button class="speaker" onclick="speak('${escapeJS(word.chinese)}')">🔊 Listen</button>
+                <div class="chinese">${escapeHTML(word.chinese)}</div>
+                <div class="jyutping">${escapeHTML(word.jyutping)}</div>
+                <button class="speaker" onclick="speakCurrentQuestion()">
+                    🔊 Listen
+                </button>
             </div>
 
             <div id="speakingButtons" class="hidden">
-                <button class="primary" onclick="answerSpeaking(true)">I got it right ✓</button>
-                <button class="secondary" style="width:100%;margin-top:10px" onclick="answerSpeaking(false)">I need to practise</button>
+                <button class="primary" onclick="answerSpeaking(true)">
+                    I got it right ✓
+                </button>
+
+                <button class="secondary" style="width:100%;margin-top:10px"
+                    onclick="answerSpeaking(false)">
+                    I need to practise
+                </button>
             </div>
         `;
     }
@@ -687,7 +907,6 @@ function renderQuestion() {
         html = makeMultipleChoice(
             scenario || "What would you say?",
             "💭",
-            word.chinese,
             "chinese"
         );
     }
@@ -696,66 +915,101 @@ function renderQuestion() {
         html = makeMultipleChoice(
             "Choose the correct answer.",
             word.chinese,
-            word.english,
             "english"
         );
     }
 
     document.getElementById("content").innerHTML = `
         <div class="card">
-            <div class="topic-label">${type === "speaking" ? "SPEAKING PRACTICE" : "QUIZ"}</div>
+            <div class="topic-label">
+                ${type === "speaking" ? "SPEAKING PRACTICE" : "QUIZ"}
+            </div>
+
             ${html}
+
             <div id="feedback" class="feedback"></div>
         </div>
     `;
 }
 
-function makeMultipleChoice(question, prompt, correct, field) {
-    const word = getWord(currentQuestion[0]);
+function speakCurrentQuestion() {
+    speak(currentWord.chinese);
+}
 
+function makeMultipleChoice(question, prompt, field) {
     return `
-        <h3>${question}</h3>
-        <div class="${field === "chinese" || field === "jyutping" ? "english" : "chinese"}" style="margin:20px 0">
-            ${prompt}
+        <h3>${escapeHTML(question)}</h3>
+
+        <div style="font-size:21px;margin:20px 0;line-height:1.5">
+            ${escapeHTML(prompt)}
         </div>
-        ${makeOptions(word, field)}
+
+        ${makeOptions(currentWord, field)}
     `;
 }
 
 function makeOptions(word, field) {
-    const choices = getChoices(word, field);
+    currentChoices = getChoices(word, field);
 
-    return choices.map(choice => `
-        <button class="option" onclick="checkAnswer(this, '${escapeJS(choice)}', '${escapeJS(word[field])}')">
-            ${choice}
+    return currentChoices.map((choice, index) => `
+        <button class="option" onclick="checkAnswer(this, ${index})">
+            ${escapeHTML(choice)}
         </button>
     `).join("");
 }
 
-function checkAnswer(button, selected, correct) {
+function checkAnswer(button, selectedIndex) {
     if (answered) return;
 
     answered = true;
 
-    const buttons = document.querySelectorAll(".option");
+    const selected = currentChoices[selectedIndex];
+    const correct = currentWord[currentQuestion[1] === "listening"
+        || currentQuestion[1] === "scenario"
+        || currentQuestion[1] === "englishToChinese"
+        ? "chinese"
+        : currentQuestion[1] === "jyutping"
+        || currentQuestion[1] === "characterToJyutping"
+        ? "jyutping"
+        : "english"];
 
-    buttons.forEach(option => {
+    // Meaning questions use the English answer.
+    const questionType = currentQuestion[1];
+
+    let correctAnswer;
+
+    if (questionType === "meaning") correctAnswer = currentWord.english;
+    else if (questionType === "jyutping" ||
+             questionType === "characterToJyutping") {
+        correctAnswer = currentWord.jyutping;
+    }
+    else correctAnswer = currentWord.chinese;
+
+    document.querySelectorAll(".option").forEach((option, index) => {
         option.disabled = true;
 
-        if (option.textContent.trim() === correct) {
+        if (currentChoices[index] === correctAnswer) {
             option.classList.add("correct");
         }
     });
 
-    if (selected === correct) {
+    if (selected === correctAnswer) {
         button.classList.add("correct");
+
         addXP(10);
         quizXP += 10;
+
         showFeedback(true, "Correct! Well done. +10 XP");
     } else {
         button.classList.add("wrong");
+
         reviewQueue.push(currentQuestion);
-        showFeedback(false, "Not quite! The correct answer is: " + correct + ". You'll practise this again.");
+
+        showFeedback(
+            false,
+            "Not quite! The correct answer is: " +
+            correctAnswer + ". You'll practise this again."
+        );
     }
 
     showNextButton();
@@ -768,16 +1022,23 @@ function revealSpeaking() {
 
 function answerSpeaking(correct) {
     if (answered) return;
+
     answered = true;
 
     if (correct) {
         addXP(10);
         quizXP += 10;
+
         showFeedback(true, "Great work! +10 XP");
     } else {
         reviewQueue.push(currentQuestion);
+
         addXP(5);
-        showFeedback(false, "That's okay. This phrase will appear again in your practice.");
+
+        showFeedback(
+            false,
+            "That's okay. This phrase will appear again in your practice."
+        );
     }
 
     showNextButton();
@@ -785,19 +1046,21 @@ function answerSpeaking(correct) {
 
 function showFeedback(good, message) {
     const feedback = document.getElementById("feedback");
+
     feedback.className = "feedback " + (good ? "good" : "bad");
     feedback.textContent = message;
 }
 
 function showNextButton() {
-    const content = document.getElementById("content");
+    const card = document.querySelector("#content .card");
 
     const button = document.createElement("button");
+
     button.className = "primary";
     button.textContent = "Continue →";
     button.onclick = nextQuestion;
 
-    content.querySelector(".card").appendChild(button);
+    card.appendChild(button);
 }
 
 function nextQuestion() {
@@ -815,20 +1078,24 @@ function nextQuestion() {
 }
 
 function startReview() {
-    stage = "review";
-
-    const oldMistakes = [...reviewQueue];
+    questions = [...reviewQueue];
     reviewQueue = [];
-
-    questions = oldMistakes;
     questionIndex = 0;
 
     document.getElementById("content").innerHTML = `
         <div class="card">
             <div class="result-icon">📚</div>
+
             <h2>Let's review!</h2>
-            <p class="description">You have ${questions.length} question(s) to practise again. Keep going — you'll get there!</p>
-            <button class="primary" onclick="renderQuestion()">Start review →</button>
+
+            <p class="description">
+                You have ${questions.length} question(s) to practise again.
+                Keep going — you'll get there!
+            </p>
+
+            <button class="primary" onclick="renderQuestion()">
+                Start review →
+            </button>
         </div>
     `;
 
@@ -837,13 +1104,14 @@ function startReview() {
 }
 
 function finishQuiz() {
-    stage = "finished";
-
     if (!progress.completedLessons.includes(lessonId)) {
         progress.completedLessons.push(lessonId);
     }
 
-    if (!progress.completedLessons.includes("unit1-part1") && lessonId === "t1u1") {
+    if (
+        lessonId === "t1u1" &&
+        !progress.completedLessons.includes("unit1-part1")
+    ) {
         progress.completedLessons.push("unit1-part1");
     }
 
@@ -857,22 +1125,33 @@ function finishQuiz() {
     document.getElementById("content").innerHTML = `
         <div class="card" style="text-align:center">
             <div class="result-icon">🎉</div>
+
             <h2>Lesson completed!</h2>
-            <p class="description">You've finished ${lessonData.title}.</p>
+
+            <p class="description">
+                You've finished ${escapeHTML(lessonData.title)}.
+            </p>
 
             <div class="answer-box">
                 <h2 class="xp">⭐ ${quizXP} XP earned</h2>
                 <p>You now have ${progress.xp} total XP.</p>
             </div>
 
-            <p>You've taken another step towards learning Cantonese. Keep it up!</p>
+            <p>
+                You've taken another step towards learning Cantonese.
+                Keep it up!
+            </p>
 
-            <button class="primary" onclick="location.href='index.html'">Back to home</button>
+            <button class="primary"
+                onclick="location.href='index.html?refresh=2'">
+                Back to home
+            </button>
         </div>
     `;
 }
 
 loadLesson();
+
 </script>
 
 </body>
