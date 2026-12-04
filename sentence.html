@@ -221,6 +221,69 @@ button:disabled {
     background:#e8f5eb;
 }
 
+/* WORD ORDER */
+
+.order-area {
+    background:#f5f8f5;
+    border:2px dashed #cbdccf;
+    border-radius:13px;
+    padding:15px;
+    min-height:75px;
+    margin:15px 0;
+}
+
+.order-area-title {
+    font-size:13px;
+    color:#718076;
+    font-weight:bold;
+    margin-bottom:12px;
+}
+
+.order-answer {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    min-height:38px;
+}
+
+.word-bank {
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-top:12px;
+}
+
+.word-chip {
+    background:#e8f3eb;
+    color:#176c39;
+    border:2px solid #d5e9da;
+    padding:12px 16px;
+    border-radius:10px;
+    font-size:19px;
+    font-weight:bold;
+}
+
+.word-chip.selected {
+    background:#16834a;
+    color:white;
+    border-color:#16834a;
+}
+
+.word-chip:disabled {
+    opacity:.35;
+    cursor:not-allowed;
+}
+
+.order-actions {
+    display:flex;
+    gap:10px;
+    margin-top:12px;
+}
+
+.order-actions button {
+    flex:1;
+}
+
 .word-popup {
     position:fixed;
     inset:0;
@@ -358,6 +421,9 @@ let currentAnswer;
 let answered = false;
 let quizXP = 0;
 let popupWord = null;
+
+let selectedWords = [];
+let currentWordBank = [];
 
 function getProgress() {
     try {
@@ -607,7 +673,6 @@ function renderSection() {
         " of " + sentenceData.lessons.length;
 
     const examples = section.examples || [];
-
     const example = examples[exampleIndex];
 
     const exampleHTML = example ? `
@@ -688,8 +753,6 @@ function nextExample() {
 /* QUESTIONS */
 
 function startQuiz() {
-    const vocabulary = sentenceData.vocabulary || [];
-
     if (!Array.isArray(sentenceData.questionPlan) ||
         sentenceData.questionPlan.length === 0) {
         finishLesson();
@@ -717,6 +780,7 @@ function shuffle(array) {
 
 function renderQuestion() {
     answered = false;
+    selectedWords = [];
 
     currentQuestion = questions[questionIndex];
 
@@ -726,24 +790,30 @@ function renderQuestion() {
 
     updateProgress(questionIndex,questions.length);
 
-    const prompt = currentQuestion.prompt;
-    const options = shuffle([...currentQuestion.options]);
+    const questionType = currentQuestion.type || "meaning";
 
     currentAnswer = currentQuestion.answer;
 
-    const promptHTML = /[\u3400-\u9fff]/.test(prompt)
-        ? renderClickableChinese(prompt)
-        : escapeHTML(prompt);
+    const prompt = currentQuestion.prompt || "";
 
-    const questionType = currentQuestion.type || "meaning";
+    // Listening questions never display the Chinese answer.
+    const promptHTML = questionType === "listening"
+        ? `<p class="description">${escapeHTML(prompt)}</p>`
+        : /[\u3400-\u9fff]/.test(prompt)
+            ? `<div class="question-chinese chinese">${renderClickableChinese(prompt)}</div>`
+            : `<div class="question-chinese">${escapeHTML(prompt)}</div>`;
 
     let extraHTML = "";
+    let optionsHTML = "";
 
     if (questionType === "listening") {
         extraHTML = `
             <button class="speaker" onclick="speakQuestion()">
                 🔊 Play audio
             </button>
+            <p class="small-text">
+                Listen carefully. You can play the audio again.
+            </p>
         `;
     }
 
@@ -779,11 +849,50 @@ function renderQuestion() {
         `;
     }
 
-    let optionsHTML = "";
+    if (questionType === "ordering") {
+        currentWordBank = shuffle(
+            (currentQuestion.words || []).map((word,index) => ({
+                id:index,
+                text:word
+            }))
+        );
 
-    if (questionType !== "speaking") {
+        extraHTML = `
+            <p class="description">
+                Tap the words in the correct order to build the sentence.
+            </p>
+
+            <div class="order-area">
+                <div class="order-area-title">YOUR SENTENCE</div>
+                <div id="orderAnswer" class="order-answer">
+                    <span class="small-text">Your words will appear here...</span>
+                </div>
+            </div>
+
+            <div class="order-area-title">AVAILABLE WORDS</div>
+            <div id="wordBank" class="word-bank"></div>
+
+            <div class="order-actions">
+                <button class="secondary" onclick="undoWord()">
+                    ↩ Undo
+                </button>
+                <button class="secondary" onclick="clearWords()">
+                    Clear
+                </button>
+            </div>
+
+            <button class="primary" onclick="checkOrdering()">
+                Check sentence ✓
+            </button>
+        `;
+    }
+
+    if (questionType !== "speaking" && questionType !== "ordering") {
+        const options = shuffle([...(currentQuestion.options || [])]);
+
         optionsHTML = options.map((option,index) => `
-            <button class="option" onclick="checkAnswer(this,${index})"
+            <button class="option"
+                onclick="checkAnswer(this,${index})"
                 data-answer="${escapeHTML(option)}">
                 ${/[\u3400-\u9fff]/.test(option)
                     ? renderClickableChinese(option)
@@ -798,9 +907,7 @@ function renderQuestion() {
 
             <h3>${escapeHTML(currentQuestion.question)}</h3>
 
-            <div class="question-chinese chinese">
-                ${promptHTML}
-            </div>
+            ${promptHTML}
 
             ${extraHTML}
 
@@ -810,22 +917,36 @@ function renderQuestion() {
         </div>
     `;
 
-    currentQuestion._options = options;
+    if (questionType === "ordering") {
+        renderWordBank();
+        renderSelectedWords();
+    }
 }
 
-function speakQuestion() {
-    const answer = currentAnswer;
+/* LISTENING AND SPEAKING AUDIO */
 
-    if (typeof answer === "string") {
-        speak(answer);
-    } else {
-        speak(answer.chinese || "");
+function speakQuestion() {
+    if (currentQuestion.type === "listening") {
+        // Use a separate audio field, never the answer field.
+        if (!currentQuestion.audio) {
+            alert("This listening question needs an audio field in its lesson data.");
+            return;
+        }
+
+        speak(currentQuestion.audio);
+        return;
+    }
+
+    if (currentQuestion.type === "speaking") {
+        speak(currentAnswer.chinese || "");
     }
 }
 
 function revealAnswer() {
     document.getElementById("revealedAnswer").classList.remove("hidden");
 }
+
+/* MULTIPLE CHOICE */
 
 function checkAnswer(button,index) {
     if (answered) return;
@@ -857,6 +978,136 @@ function checkAnswer(button,index) {
     showContinue();
 }
 
+/* WORD ORDER */
+
+function renderWordBank() {
+    const bank = document.getElementById("wordBank");
+
+    if (!bank) return;
+
+    bank.innerHTML = currentWordBank.map(word => {
+        const used = selectedWords.some(item => item.id === word.id);
+
+        return `
+            <button
+                class="word-chip ${used ? "selected" : ""}"
+                ${used ? "disabled" : ""}
+                onclick="selectWord(${word.id})">
+                ${escapeHTML(word.text)}
+            </button>
+        `;
+    }).join("");
+}
+
+function renderSelectedWords() {
+    const area = document.getElementById("orderAnswer");
+
+    if (!area) return;
+
+    if (selectedWords.length === 0) {
+        area.innerHTML =
+            '<span class="small-text">Your words will appear here...</span>';
+        return;
+    }
+
+    area.innerHTML = selectedWords.map((word,index) => `
+        <button class="word-chip"
+            onclick="removeWord(${index})">
+            ${escapeHTML(word.text)}
+        </button>
+    `).join("");
+}
+
+function selectWord(id) {
+    if (answered) return;
+
+    const word = currentWordBank.find(item => item.id === id);
+
+    if (!word || selectedWords.some(item => item.id === id)) return;
+
+    selectedWords.push(word);
+
+    renderWordBank();
+    renderSelectedWords();
+}
+
+function removeWord(index) {
+    if (answered) return;
+
+    selectedWords.splice(index,1);
+
+    renderWordBank();
+    renderSelectedWords();
+}
+
+function undoWord() {
+    if (answered || selectedWords.length === 0) return;
+
+    selectedWords.pop();
+
+    renderWordBank();
+    renderSelectedWords();
+}
+
+function clearWords() {
+    if (answered) return;
+
+    selectedWords = [];
+
+    renderWordBank();
+    renderSelectedWords();
+}
+
+function checkOrdering() {
+    if (answered) return;
+
+    const expected = Array.isArray(currentAnswer)
+        ? currentAnswer
+        : String(currentAnswer).split(" ");
+
+    const selected = selectedWords.map(word => word.text);
+
+    if (selected.length === 0) {
+        alert("Choose some words first!");
+        return;
+    }
+
+    answered = true;
+
+    const correct =
+        selected.length === expected.length &&
+        selected.every((word,index) => word === expected[index]);
+
+    const correctSentence = expected.join("");
+
+    if (correct) {
+        addXP(10);
+        quizXP += 10;
+
+        showFeedback(true,"Correct sentence! Excellent work. +10 XP");
+    } else {
+        reviewQueue.push(currentQuestion);
+
+        const feedback = document.getElementById("feedback");
+
+        feedback.className = "feedback bad";
+        feedback.innerHTML = `
+            Not quite! The correct sentence is:
+            <div class="chinese">
+                ${renderClickableChinese(correctSentence)}
+            </div>
+        `;
+    }
+
+    document.querySelectorAll(".word-chip").forEach(button => {
+        button.disabled = true;
+    });
+
+    showContinue();
+}
+
+/* SPEAKING */
+
 function answerSpeaking(correct) {
     if (answered) return;
 
@@ -874,6 +1125,8 @@ function answerSpeaking(correct) {
 
     showContinue();
 }
+
+/* FEEDBACK */
 
 function showFeedback(good,message) {
     const feedback = document.getElementById("feedback");
