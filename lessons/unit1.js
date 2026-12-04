@@ -1,4 +1,3 @@
-
 window.lessonData = {
     title: "Greetings and Introductions",
     part: "Part 1: Basic phrases",
