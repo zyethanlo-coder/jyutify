@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jyutify - Cantonese Lessons</title>
+<title>Jyutify - Lesson</title>
 
 <style>
 * {
@@ -15,1474 +15,864 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f7f9f7;
-    color: #26352b;
-    padding: 12px;
-}
-
-.container {
-    max-width: 650px;
-    margin: 15px auto;
+    background: #f4f8f5;
+    color: #24352a;
 }
 
 header {
+    background: #16834a;
+    color: white;
+    padding: 18px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 16px;
 }
 
-.logo {
-    color: #39a65a;
+header h1 {
     font-size: 23px;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
     font-weight: bold;
 }
 
-.xp {
-    color: #b17a00;
-    font-weight: bold;
+.container {
+    max-width: 720px;
+    margin: 25px auto;
+    padding: 0 16px 40px;
+}
+
+.progress-area {
+    margin-bottom: 22px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
     font-size: 14px;
+    color: #52665a;
 }
 
-.progress {
-    height: 8px;
-    background: #e5eae5;
+.progress-bar {
+    height: 9px;
+    background: #dce8df;
     border-radius: 20px;
     overflow: hidden;
-    margin-bottom: 20px;
 }
 
 .progress-fill {
     height: 100%;
     width: 0%;
-    background: #42ad60;
+    background: #20a45c;
     transition: width 0.3s;
-}
-
-.tag {
-    color: #31934e;
-    font-size: 12px;
-    font-weight: bold;
-    margin-bottom: 7px;
-    text-transform: uppercase;
-}
-
-h1 {
-    font-size: 23px;
-    line-height: 1.25;
-    margin-bottom: 8px;
-}
-
-.subtitle {
-    color: #718075;
-    line-height: 1.4;
-    font-size: 14px;
-    margin-bottom: 15px;
-}
-
-.question-counter {
-    color: #888;
-    font-size: 12px;
-    margin-bottom: 9px;
 }
 
 .card {
     background: white;
-    border: 1px solid #e5e5e5;
-    border-radius: 16px;
-    padding: 17px;
-    margin-bottom: 12px;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 3px 14px rgba(0,0,0,0.06);
+    margin-bottom: 18px;
 }
 
-.illustration {
-    width: 100%;
-    height: 105px;
-    background: #eff8ec;
-    border-radius: 13px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 14px;
-    font-size: 58px;
-}
-
-.chinese {
-    font-size: 37px;
-    font-weight: bold;
-    margin-bottom: 5px;
-}
-
-.jyutping {
-    color: #39a65a;
-    font-size: 17px;
-    margin-bottom: 7px;
-}
-
-.meaning {
-    font-size: 18px;
+.topic-label {
+    color: #16834a;
+    font-size: 13px;
     font-weight: bold;
     margin-bottom: 8px;
 }
 
+h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: #66756b;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.word-visual {
+    font-size: 55px;
+    margin: 15px 0;
+}
+
+.chinese {
+    font-size: 36px;
+    font-weight: bold;
+    margin: 12px 0;
+    color: #183e29;
+}
+
+.jyutping {
+    font-size: 19px;
+    color: #16834a;
+    margin: 10px 0;
+}
+
+.english {
+    font-size: 19px;
+    margin: 10px 0;
+}
+
 .note {
-    color: #718075;
-    line-height: 1.4;
-    font-size: 13px;
+    background: #eff8f1;
+    padding: 14px;
+    border-radius: 12px;
+    color: #52665a;
+    line-height: 1.5;
+    margin-top: 18px;
 }
 
 .example {
-    background: #f2f8ef;
-    border-left: 4px solid #58a947;
-    padding: 11px;
-    border-radius: 8px;
-    margin-top: 12px;
-    line-height: 1.4;
-    font-size: 13px;
+    background: #f5f6f8;
+    padding: 14px;
+    border-radius: 12px;
+    margin-top: 14px;
+    line-height: 1.5;
 }
 
-.example-title {
-    color: #398a2e;
-    font-weight: bold;
-    font-size: 12px;
-    margin-bottom: 4px;
-}
-
-.speaker {
-    border: 2px solid #58a947;
-    background: white;
-    color: #398a2e;
-    border-radius: 10px;
-    padding: 10px 13px;
-    cursor: pointer;
-    font-size: 14px;
-    margin-top: 12px;
-}
-
-.speaker:hover {
-    background: #eff8ec;
-}
-
-.audio-status {
-    font-size: 13px;
-    color: #398a2e;
-    margin-top: 9px;
-    line-height: 1.4;
-}
-
-.answers {
-    display: grid;
-    gap: 9px;
-    margin-top: 15px;
-}
-
-.answer {
-    background: white;
-    color: #26352b;
-    border: 2px solid #e0e5e0;
+button {
+    border: none;
     border-radius: 11px;
-    padding: 13px;
+    padding: 14px 18px;
     font-size: 15px;
-    text-align: left;
+    font-weight: bold;
     cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.primary {
+    background: #16834a;
+    color: white;
     width: 100%;
+    margin-top: 18px;
 }
 
-.answer:hover {
-    border-color: #58a947;
+.secondary {
+    background: #e8f3eb;
+    color: #16834a;
 }
 
-.answer.selected {
-    background: #eff8ec;
-    border-color: #58a947;
+.option {
+    display: block;
+    width: 100%;
+    background: white;
+    border: 2px solid #e1e9e3;
+    text-align: left;
+    margin: 10px 0;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 16px;
 }
 
-.answer.correct {
-    background: #e5f6df;
-    border-color: #58a947;
-    color: #245b20;
+.option:hover {
+    border-color: #16834a;
 }
 
-.answer.wrong {
-    background: #fff0f0;
-    border-color: #dc5555;
-    color: #a52222;
+.option.correct {
+    border-color: #20a45c;
+    background: #e8f8ed;
+}
+
+.option.wrong {
+    border-color: #d9534f;
+    background: #fff0ef;
 }
 
 .feedback {
-    padding: 12px;
-    border-radius: 10px;
-    margin-top: 13px;
+    padding: 14px;
+    border-radius: 12px;
+    margin-top: 15px;
+    line-height: 1.5;
     display: none;
-    line-height: 1.4;
-    font-size: 14px;
 }
 
 .feedback.good {
     display: block;
-    background: #e5f6df;
-    color: #245b20;
+    background: #e8f8ed;
+    color: #176c39;
 }
 
 .feedback.bad {
     display: block;
-    background: #fff0f0;
-    color: #a52222;
+    background: #fff0ef;
+    color: #a52e2a;
 }
 
-.main-button {
-    background: #42ad60;
-    color: white;
-    border: none;
-    width: 100%;
-    padding: 14px;
-    font-size: 16px;
+.small-text {
+    font-size: 13px;
+    color: #718076;
+    margin-top: 12px;
+}
+
+.xp {
+    color: #16834a;
     font-weight: bold;
-    border-radius: 11px;
-    cursor: pointer;
-    margin-top: 5px;
 }
 
-.main-button:hover {
-    background: #31934e;
+.hidden {
+    display: none !important;
 }
 
-.main-button:disabled {
-    background: #aaa;
-    cursor: not-allowed;
+.speaker {
+    background: #e8f3eb;
+    color: #16834a;
+    border-radius: 50px;
+    padding: 10px 15px;
+    margin: 8px 0;
 }
 
-.choice-button {
-    width: 100%;
-    padding: 13px;
-    margin-top: 9px;
-    border-radius: 11px;
-    border: 2px solid #58a947;
-    background: #eff8ec;
-    color: #286d35;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    text-align: left;
+.setup-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0;
+    line-height: 1.4;
 }
 
-.choice-button.disabled-choice {
-    background: #fff0f0;
-    border-color: #d66b6b;
-    color: #a33b3b;
+.setup-option input {
+    width: 19px;
+    height: 19px;
+    accent-color: #16834a;
 }
 
-.speaking-answer {
-    background: #eff8ec;
+.result-icon {
+    font-size: 60px;
+    margin: 15px 0;
+}
+
+.answer-box {
+    background: #eff8f1;
+    padding: 18px;
     border-radius: 12px;
-    padding: 16px;
-    margin-top: 14px;
-    text-align: center;
-    display: none;
+    margin: 18px 0;
 }
 
-.speaking-answer .chinese {
-    margin-bottom: 6px;
-}
-
-.speaking-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 9px;
-    margin-top: 14px;
-}
-
-.speaking-actions button {
-    padding: 12px 8px;
-    border-radius: 10px;
-    border: 2px solid #58a947;
-    background: white;
-    color: #286d35;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.speaking-actions button:last-child {
-    border-color: #d66b6b;
-    color: #a33b3b;
-}
-
-@media (max-width: 500px) {
-    body {
-        padding: 10px;
-    }
-
-    .container {
-        margin: 5px auto;
-    }
-
-    header {
-        margin-bottom: 12px;
-    }
-
+@media(max-width: 500px) {
     .card {
-        padding: 14px;
+        padding: 20px;
     }
 
-    h1 {
-        font-size: 21px;
-    }
-
-    .illustration {
-        height: 85px;
-        font-size: 48px;
-        margin-bottom: 10px;
+    h2 {
+        font-size: 22px;
     }
 
     .chinese {
-        font-size: 33px;
-    }
-
-    .answer {
-        padding: 11px;
-        font-size: 14px;
-    }
-
-    .answers {
-        gap: 7px;
-        margin-top: 12px;
-    }
-
-    .main-button {
-        padding: 13px;
+        font-size: 31px;
     }
 }
 </style>
 </head>
 
 <body>
-<div class="container">
 
 <header>
-    <div class="logo">Jyutify</div>
-    <div class="xp">⭐ <span id="xp">0</span> XP</div>
+    <h1>Jyutify</h1>
+    <a href="index.html">✕ Exit</a>
 </header>
 
-<div class="progress">
-    <div class="progress-fill" id="progress"></div>
+<div class="container">
+
+    <div id="loading" class="card">
+        Loading your lesson...
+    </div>
+
+    <div id="lessonArea" class="hidden">
+
+        <div class="progress-area">
+            <div class="progress-info">
+                <span id="progressText">Learning</span>
+                <span id="xpDisplay">⭐ 0 XP</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div id="content"></div>
+
+    </div>
+
 </div>
-
-<div id="screen"></div>
-
-</div>
-
-<script src="lessons/unit1.js"></script>
 
 <script>
-// =====================================
-// STORAGE
-// =====================================
-
 const STORAGE_KEY = "jyutify_progress_v1";
-const LESSON_ID = "unit1-part1";
 
-function loadProgress() {
-    let data = {};
+const params = new URLSearchParams(window.location.search);
+const lessonId = params.get("lesson") || "t1u1";
 
-    try {
-        data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-    } catch (error) {
-        data = {};
-    }
-
-    if (!data || typeof data !== "object") data = {};
-
-    return {
-        xp: Math.max(0, Number(data.xp) || 0),
-        currentStreak: Math.max(0, Number(data.currentStreak) || 0),
-        lastStudyDate: data.lastStudyDate || null,
-        completedLessons: Array.isArray(data.completedLessons)
-            ? data.completedLessons
-            : []
-    };
-}
-
-let savedProgress = loadProgress();
-let xp = savedProgress.xp;
-let sessionXP = 0;
-
-
-// =====================================
-// CHECK LESSON DATA
-// =====================================
-
-if (!window.lessonData ||
-    !Array.isArray(window.lessonData.vocabulary)) {
-
-    document.getElementById("screen").innerHTML = `
-        <h1>Lesson could not load</h1>
-        <p class="subtitle">
-            Check that lessons/unit1.js exists and contains the lesson data.
-        </p>
-    `;
-
-} else {
-
-const vocabulary = window.lessonData.vocabulary;
-
-let learnIndex = 0;
-let quizQuestions = [];
-let quizIndex = 0;
+let lessonData;
+let progress;
+let stage = "loading";
+let vocabularyIndex = 0;
+let questionIndex = 0;
+let questions = [];
 let reviewQueue = [];
-let reviewIndex = 0;
-
 let currentQuestion = null;
-let selectedAnswer = null;
 let answered = false;
+let quizXP = 0;
 
-// Both types are included by default.
-// These settings only affect the current lesson.
-let includeListening = true;
-let includeSpeaking = true;
-
-
-// =====================================
-// CANTONESE TEXT TO SPEECH
-// =====================================
-
-let cantoneseVoice = null;
-
-function loadCantoneseVoice() {
-    if (!window.speechSynthesis) return;
-
-    const voices = window.speechSynthesis.getVoices();
-
-    cantoneseVoice = voices.find(function(voice) {
-        return voice.lang.toLowerCase() === "zh-hk";
-    }) || voices.find(function(voice) {
-        return voice.lang.toLowerCase().startsWith("zh-hk");
-    }) || null;
-}
-
-if (window.speechSynthesis) {
-    loadCantoneseVoice();
-
-    window.speechSynthesis.onvoiceschanged = function() {
-        loadCantoneseVoice();
-    };
-}
-
-function showAudioStatus(message) {
-    let status = document.getElementById("audioStatus");
-
-    if (!status) {
-        status = document.createElement("p");
-        status.id = "audioStatus";
-        status.className = "audio-status";
-
-        const button = document.activeElement;
-
-        if (button && button.classList.contains("speaker")) {
-            button.insertAdjacentElement("afterend", status);
-        } else {
-            document.getElementById("screen").appendChild(status);
-        }
-    }
-
-    status.textContent = message;
-}
-
-function playAudio(wordId) {
-    if (!window.speechSynthesis) {
-        showAudioStatus("Your browser does not support speech playback.");
-        return;
-    }
-
-    const word = getWord(wordId);
-
-    if (!word) {
-        showAudioStatus("Could not find this phrase.");
-        return;
-    }
-
+function getProgress() {
     try {
-        window.speechSynthesis.cancel();
-        loadCantoneseVoice();
-
-        const speech = new SpeechSynthesisUtterance(word.chinese);
-
-        speech.lang = "zh-HK";
-        speech.rate = 0.85;
-        speech.pitch = 1;
-
-        if (cantoneseVoice) {
-            speech.voice = cantoneseVoice;
-        }
-
-        speech.onstart = function() {
-            showAudioStatus("Playing: " + word.chinese);
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+            xp: 0,
+            currentStreak: 0,
+            completedLessons: []
         };
-
-        speech.onend = function() {
-            showAudioStatus("Playback finished.");
+    } catch {
+        return {
+            xp: 0,
+            currentStreak: 0,
+            completedLessons: []
         };
-
-        speech.onerror = function(event) {
-            showAudioStatus("Audio error: " + event.error);
-        };
-
-        window.speechSynthesis.resume();
-        window.speechSynthesis.speak(speech);
-
-    } catch (error) {
-        showAudioStatus("Could not play audio: " + error.message);
     }
 }
 
-function stopAudio() {
-    if (window.speechSynthesis) {
-        window.speechSynthesis.cancel();
-    }
+progress = getProgress();
+
+if (!Array.isArray(progress.completedLessons)) {
+    progress.completedLessons = [];
 }
 
-
-// =====================================
-// SAVE PROGRESS AND XP
-// =====================================
+if (progress.completedLessons.includes("unit1-part1") &&
+    !progress.completedLessons.includes("t1u1")) {
+    progress.completedLessons.push("t1u1");
+}
 
 function saveProgress() {
-    try {
-        localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify(savedProgress)
-        );
-        return true;
-    } catch (error) {
-        console.error("Could not save progress:", error);
-        return false;
-    }
-}
-
-function updateXP() {
-    savedProgress.xp = xp;
-    saveProgress();
-    document.getElementById("xp").textContent = xp;
-}
-
-function awardXP(amount) {
-    xp += amount;
-    sessionXP += amount;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
     updateXP();
 }
 
-
-// =====================================
-// STREAK SYSTEM
-// =====================================
-
-function getLocalDateString(date = new Date()) {
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
-
-    return year + "-" + month + "-" + day;
-}
-
-function getYesterdayString() {
-    const yesterday = new Date();
-    yesterday.setDate(yesterday.getDate() - 1);
-    return getLocalDateString(yesterday);
-}
-
-function updateStreak() {
-    const today = getLocalDateString();
-    const yesterday = getYesterdayString();
-
-    if (savedProgress.lastStudyDate === today) return;
-
-    if (savedProgress.lastStudyDate === yesterday) {
-        savedProgress.currentStreak++;
-    } else {
-        savedProgress.currentStreak = 1;
+function updateXP() {
+    const display = document.getElementById("xpDisplay");
+    if (display) {
+        display.textContent = "⭐ " + progress.xp + " XP";
     }
-
-    savedProgress.lastStudyDate = today;
 }
 
-function saveLessonCompletion() {
-    if (!savedProgress.completedLessons.includes(LESSON_ID)) {
-        savedProgress.completedLessons.push(LESSON_ID);
-    }
-
-    updateStreak();
-    savedProgress.xp = xp;
+function addXP(amount) {
+    progress.xp += amount;
     saveProgress();
 }
 
-
-// =====================================
-// PHRASE EXAMPLES
-// =====================================
-
-const phraseExamples = {
-    hello: {
-        title: "Meeting someone",
-        text: "You meet a friend and say 你好！"
-    },
-
-    morning: {
-        title: "Greeting someone in the morning",
-        text: "You see someone in the morning and say 早晨！"
-    },
-
-    thanks: {
-        title: "Receiving a present",
-        text: "Someone gives you a birthday present. You say 多謝！"
-    },
-
-    mgoi: {
-        title: "At a café",
-        text: "A waiter brings you your drink. You say 唔該！"
-    },
-
-    goodbye: {
-        title: "Leaving someone",
-        text: "You are leaving your friend and say 再見！"
-    }
-};
-
-
-// =====================================
-// HELPERS
-// =====================================
-
-function getWord(id) {
-    return vocabulary.find(function(word) {
-        return word.id === id;
-    });
-}
-
-function shuffle(array) {
-    let result = [...array];
-
-    for (let i = result.length - 1; i > 0; i--) {
-        let j = Math.floor(Math.random() * (i + 1));
-        [result[i], result[j]] = [result[j], result[i]];
-    }
-
-    return result;
-}
-
-function updateProgress(value) {
-    document.getElementById("progress").style.width =
-        Math.min(value, 100) + "%";
-}
-
-
-// =====================================
-// LESSON SETUP
-// =====================================
-
-function showLessonSetup() {
-    document.getElementById("screen").innerHTML = `
-        <div class="tag">Before you begin</div>
-
-        <h1>Ready to learn Cantonese?</h1>
-
-        <p class="subtitle">
-            This lesson includes reading, listening and speaking practice.
-            You can skip listening or speaking questions if you cannot do
-            them right now.
-        </p>
-
-        <div class="card">
-            <h3>🔊 Listening questions</h3>
-
-            <p class="note">
-                You will hear a Cantonese phrase and choose what you heard.
-            </p>
-
-            <button class="choice-button" id="listeningToggle"></button>
-
-            <div style="height:18px;"></div>
-
-            <h3>🗣️ Speaking questions</h3>
-
-            <p class="note">
-                You will see an English prompt, say the Cantonese phrase
-                aloud, and then check your answer.
-            </p>
-
-            <button class="choice-button" id="speakingToggle"></button>
-        </div>
-
-        <p class="note" style="margin-bottom:12px;">
-            You can still use the optional speaker buttons during the
-            lesson, even if you skip listening questions.
-        </p>
-
-        <button class="main-button" id="beginLesson">
-            Start lesson
-        </button>
-    `;
-
-    updateSetupButtons();
-
-    document.getElementById("listeningToggle").onclick = function() {
-        includeListening = !includeListening;
-        updateSetupButtons();
-    };
-
-    document.getElementById("speakingToggle").onclick = function() {
-        includeSpeaking = !includeSpeaking;
-        updateSetupButtons();
-    };
-
-    document.getElementById("beginLesson").onclick = function() {
-        startLearning();
-    };
-}
-
-function updateSetupButtons() {
-    const listeningButton = document.getElementById("listeningToggle");
-    const speakingButton = document.getElementById("speakingToggle");
-
-    listeningButton.textContent = includeListening
-        ? "✓ Listening included"
-        : "✕ Can't listen now — skip listening questions";
-
-    listeningButton.className = includeListening
-        ? "choice-button"
-        : "choice-button disabled-choice";
-
-    speakingButton.textContent = includeSpeaking
-        ? "✓ Speaking included"
-        : "✕ Can't speak now — skip speaking questions";
-
-    speakingButton.className = includeSpeaking
-        ? "choice-button"
-        : "choice-button disabled-choice";
-}
-
-
-// =====================================
-// LEARNING STAGE
-// =====================================
-
-function startLearning() {
-    learnIndex = 0;
-    showLearningCard();
-}
-
-function showLearningCard() {
-    stopAudio();
-
-    if (learnIndex >= vocabulary.length) {
-        startQuiz();
-        return;
-    }
-
-    const word = vocabulary[learnIndex];
-    const example = phraseExamples[word.id];
-
-    updateProgress((learnIndex / vocabulary.length) * 25);
-
-    document.getElementById("screen").innerHTML = `
-        <div class="tag">Learn new vocabulary</div>
-
-        <div class="question-counter">
-            Phrase ${learnIndex + 1} of ${vocabulary.length}
-        </div>
-
-        <h1>Learn this phrase</h1>
-
-        <p class="subtitle">
-            Look at the visual, learn the pronunciation and listen to the phrase.
-        </p>
-
-        <div class="card">
-            <div class="illustration">${word.visual || "💬"}</div>
-
-            <div class="chinese">${word.chinese}</div>
-            <div class="jyutping">${word.jyutping}</div>
-            <div class="meaning">${word.english}</div>
-
-            <p class="note">${word.note || ""}</p>
-
-            <div class="example">
-                <div class="example-title">
-                    ${example ? example.title : ""}
-                </div>
-                ${example ? example.text : ""}
-            </div>
-
-            <button class="speaker" id="learnSpeaker">
-                🔊 Listen to pronunciation
-            </button>
-        </div>
-
-        <button class="main-button" id="learnContinue">
-            I've learnt this phrase
-        </button>
-    `;
-
-    document.getElementById("learnSpeaker").onclick = function() {
-        playAudio(word.id);
-    };
-
-    document.getElementById("learnContinue").onclick = function() {
-        showQuickCheck();
-    };
-}
-
-
-// =====================================
-// QUICK CHECKS
-// =====================================
-
-function makeQuickCheck(word) {
-    let prompt = "";
-    let options = [];
-    let answer = "";
-
-    if (word.id === "thanks") {
-        prompt = "Someone gives you a birthday present. What should you say?";
-        options = vocabulary.map(item => item.chinese);
-        answer = word.chinese;
-
-    } else if (word.id === "mgoi") {
-        prompt = "A waiter brings you your drink. What should you say?";
-        options = vocabulary.map(item => item.chinese);
-        answer = word.chinese;
-
-    } else if (word.id === "goodbye") {
-        prompt = "Which phrase means goodbye?";
-        options = vocabulary.map(item => item.chinese);
-        answer = word.chinese;
-
-    } else {
-        prompt = "What does " + word.chinese + " mean?";
-        options = vocabulary.map(item => item.english);
-        answer = word.english;
-    }
-
-    return {
-        prompt: prompt,
-        options: shuffle(options),
-        answer: answer
-    };
-}
-
-function showQuickCheck() {
-    stopAudio();
-
-    const word = vocabulary[learnIndex];
-    const question = makeQuickCheck(word);
-
-    let selected = null;
-    let hasAnswered = false;
-
-    updateProgress(((learnIndex + 0.5) / vocabulary.length) * 25);
-
-    document.getElementById("screen").innerHTML = `
-        <div class="tag">Quick practice</div>
-
-        <div class="question-counter">
-            Phrase ${learnIndex + 1} of ${vocabulary.length}
-        </div>
-
-        <h1>${question.prompt}</h1>
-
-        <div class="card">
-            <div class="chinese">${word.chinese}</div>
-            <div class="jyutping">${word.jyutping}</div>
-
-            <button class="speaker" id="quickSpeaker">
-                🔊 Listen (optional)
-            </button>
-
-            <div class="answers" id="quickAnswers"></div>
-            <div class="feedback" id="quickFeedback"></div>
-        </div>
-
-        <button class="main-button" id="quickCheck" disabled>
-            Check answer
-        </button>
-    `;
-
-    document.getElementById("quickSpeaker").onclick = function() {
-        playAudio(word.id);
-    };
-
-    const answerContainer = document.getElementById("quickAnswers");
-
-    question.options.forEach(function(option) {
-        const button = document.createElement("button");
-        button.className = "answer";
-        button.textContent = option;
-
-        button.onclick = function() {
-            if (hasAnswered) return;
-
-            selected = option;
-
-            document.querySelectorAll(".answer").forEach(function(item) {
-                item.classList.remove("selected");
-            });
-
-            button.classList.add("selected");
-            document.getElementById("quickCheck").disabled = false;
-        };
-
-        answerContainer.appendChild(button);
-    });
-
-    document.getElementById("quickCheck").onclick = function() {
-        if (hasAnswered) {
-            if (selected === question.answer) {
-                learnIndex++;
-                showLearningCard();
-            } else {
-                showQuickCheck();
-            }
+function loadLesson() {
+    const script = document.createElement("script");
+    script.src = "lessons/" + lessonId + ".js";
+
+    script.onload = function() {
+        if (!window.lessonData || !Array.isArray(window.lessonData.vocabulary)) {
+            showError("The lesson file doesn't contain valid lesson data.");
             return;
         }
 
-        if (selected === null) return;
-
-        hasAnswered = true;
-
-        const correct = selected === question.answer;
-
-        document.querySelectorAll(".answer").forEach(function(button) {
-            if (button.textContent === question.answer) {
-                button.classList.add("correct");
-            }
-
-            if (button.textContent === selected && !correct) {
-                button.classList.add("wrong");
-            }
-
-            button.disabled = true;
-        });
-
-        const feedback = document.getElementById("quickFeedback");
-
-        if (correct) {
-            awardXP(5);
-            feedback.textContent = "✓ Correct! +5 XP";
-            feedback.className = "feedback good";
-            document.getElementById("quickCheck").textContent = "Continue";
-        } else {
-            feedback.textContent =
-                "Not quite! The correct answer is " +
-                question.answer +
-                ". Try again to move on.";
-
-            feedback.className = "feedback bad";
-            document.getElementById("quickCheck").textContent = "Try again";
-        }
+        lessonData = window.lessonData;
+        startLesson();
     };
+
+    script.onerror = function() {
+        showError("The lesson couldn't load. Please check that the file exists in your lessons folder and that its name is correct.");
+    };
+
+    document.body.appendChild(script);
 }
 
+function showError(message) {
+    document.getElementById("loading").innerHTML =
+        "<h2>Lesson couldn't load</h2><p>" + message +
+        '</p><button class="primary" onclick="location.href=\'index.html\'">Back to home</button>';
+}
 
-// =====================================
-// QUESTION CREATION
-// =====================================
+function startLesson() {
+    document.getElementById("loading").classList.add("hidden");
+    document.getElementById("lessonArea").classList.remove("hidden");
 
-function makeQuestion(wordId, type, customPrompt) {
-    const word = getWord(wordId);
+    stage = "setup";
 
-    let prompt = "";
-    let detail = "";
-    let options = [];
-    let answer = "";
+    renderSetup();
+}
 
-    if (type === "meaning") {
-        prompt = "What does this Cantonese phrase mean?";
-        detail = word.chinese;
-        options = vocabulary.map(item => item.english);
-        answer = word.english;
+function renderSetup() {
+    document.getElementById("content").innerHTML = `
+        <div class="card">
+            <div class="topic-label">${lessonData.topic || "Cantonese course"}</div>
+            <h2>${lessonData.title}</h2>
+            <p class="description">${lessonData.part || "Your next Cantonese lesson"}</p>
 
-    } else if (type === "jyutping") {
-        prompt = "Which Jyutping matches these characters?";
-        detail = word.chinese;
-        options = vocabulary.map(item => item.jyutping);
-        answer = word.jyutping;
+            <p>You will learn ${lessonData.vocabulary.length} new phrases and practise them with a quiz.</p>
 
-    } else if (type === "listening") {
-        prompt = "Listen and identify the Cantonese phrase.";
-        detail = "Press the speaker and choose what you hear.";
-        options = vocabulary.map(item => item.chinese);
-        answer = word.chinese;
+            <br>
+            <h3>Lesson settings</h3>
+            <p class="small-text">You can change these settings each time you start a lesson.</p>
 
-    } else if (type === "speaking") {
-        prompt = "Say this phrase in Cantonese aloud.";
-        detail = word.english;
-        answer = word.chinese;
+            <label class="setup-option">
+                <input type="checkbox" id="listeningToggle" checked>
+                Include listening questions
+            </label>
 
-    } else if (type === "englishToChinese") {
-        prompt = "How do you say this in Cantonese?";
-        detail = word.english;
-        options = vocabulary.map(item => item.chinese);
-        answer = word.chinese;
+            <label class="setup-option">
+                <input type="checkbox" id="speakingToggle" checked>
+                Include speaking practice
+            </label>
 
-    } else if (type === "characterToJyutping") {
-        prompt = "Choose the correct pronunciation.";
-        detail = word.chinese;
-        options = vocabulary.map(item => item.jyutping);
-        answer = word.jyutping;
+            <button class="primary" onclick="beginLearning()">Start lesson →</button>
+        </div>
+    `;
 
-    } else if (type === "scenario") {
-        prompt = customPrompt;
-        detail = "Choose the most suitable Cantonese phrase.";
-        options = vocabulary.map(item => item.chinese);
-        answer = word.chinese;
+    updateProgressBar(0, 1);
+}
+
+function beginLearning() {
+    stage = "learning";
+    vocabularyIndex = 0;
+    renderVocabulary();
+}
+
+function renderVocabulary() {
+    const word = lessonData.vocabulary[vocabularyIndex];
+
+    document.getElementById("progressText").textContent =
+        "Learning " + (vocabularyIndex + 1) + " of " + lessonData.vocabulary.length;
+
+    updateProgressBar(vocabularyIndex, lessonData.vocabulary.length);
+
+    let exampleHTML = "";
+
+    if (word.example) {
+        exampleHTML = `
+            <div class="example">
+                <strong>${word.example.title || "Example"}</strong>
+                <p>${word.example.text || ""}</p>
+            </div>
+        `;
+    } else {
+        exampleHTML = `
+            <div class="example">
+                <strong>Remember</strong>
+                <p>Practise saying this phrase aloud and try to remember its meaning.</p>
+            </div>
+        `;
     }
 
-    return {
-        wordId: wordId,
-        type: type,
-        prompt: prompt,
-        detail: detail,
-        answer: answer,
-        options: shuffle(options)
-    };
+    document.getElementById("content").innerHTML = `
+        <div class="card">
+            <div class="topic-label">${lessonData.part || lessonData.title}</div>
+            <p class="small-text">NEW VOCABULARY</p>
+
+            <div class="word-visual">${word.visual || "💬"}</div>
+
+            <div class="chinese">${word.chinese}</div>
+            <div class="jyutping">${word.jyutping}</div>
+            <div class="english">${word.english}</div>
+
+            <button class="speaker" onclick="speak('${escapeJS(word.chinese)}')">
+                🔊 Listen
+            </button>
+
+            <div class="note">${word.note || ""}</div>
+
+            ${exampleHTML}
+
+            <button class="primary" onclick="nextVocabulary()">
+                ${vocabularyIndex === lessonData.vocabulary.length - 1 ? "Start quiz →" : "Got it →"}
+            </button>
+        </div>
+    `;
 }
 
+function escapeJS(value) {
+    return String(value).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+}
 
-// =====================================
-// BUILD THE QUIZ
-// =====================================
+function nextVocabulary() {
+    vocabularyIndex++;
 
-function startQuiz() {
-    const plan = [
+    if (vocabularyIndex >= lessonData.vocabulary.length) {
+        startQuiz();
+    } else {
+        renderVocabulary();
+    }
+}
+
+function speak(text) {
+    if (!("speechSynthesis" in window)) {
+        alert("Speech playback is not supported on this device.");
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "zh-HK";
+    utterance.rate = 0.85;
+    utterance.pitch = 1;
+
+    window.speechSynthesis.speak(utterance);
+}
+
+function makeDefaultPlan() {
+    return [
         ["hello", "meaning"],
         ["hello", "jyutping"],
         ["hello", "listening"],
         ["hello", "speaking"],
-
         ["morning", "englishToChinese"],
         ["morning", "listening"],
-
-        ["thanks", "scenario",
-            "Someone gives you a birthday present. What should you say?"],
-
-        ["mgoi", "scenario",
-            "A waiter brings you your drink. What should you say?"],
-
+        ["thanks", "scenario", "Someone gives you a birthday present. What should you say?"],
+        ["mgoi", "scenario", "A waiter brings you your drink. What should you say?"],
         ["goodbye", "characterToJyutping"],
         ["goodbye", "speaking"]
     ];
+}
 
-    // Remove only the question types the learner chose to skip.
-    const availablePlan = plan.filter(function(item) {
-        if (item[1] === "listening" && !includeListening) {
-            return false;
-        }
+function startQuiz() {
+    stage = "quiz";
+    questionIndex = 0;
+    reviewQueue = [];
+    quizXP = 0;
 
-        if (item[1] === "speaking" && !includeSpeaking) {
-            return false;
-        }
+    const listeningEnabled = document.getElementById("listeningToggle")?.checked ?? true;
+    const speakingEnabled = document.getElementById("speakingToggle")?.checked ?? true;
 
+    const plan = lessonData.questionPlan || makeDefaultPlan();
+
+    questions = plan.filter(item => {
+        if (item[1] === "listening" && !listeningEnabled) return false;
+        if (item[1] === "speaking" && !speakingEnabled) return false;
         return true;
     });
 
-    quizQuestions = shuffle(availablePlan.map(function(item) {
-        return makeQuestion(item[0], item[1], item[2]);
-    }));
-
-    quizIndex = 0;
-    reviewQueue = [];
-    reviewIndex = 0;
-
-    showQuizQuestion();
-}
-
-
-// =====================================
-// SHOW QUIZ OR REVIEW QUESTION
-// =====================================
-
-function showQuizQuestion() {
-    if (quizIndex >= quizQuestions.length) {
-        if (reviewQueue.length > 0) {
-            startReview();
-        } else {
-            finishLesson();
-        }
+    if (questions.length === 0) {
+        document.getElementById("content").innerHTML =
+            "<div class='card'><h2>No questions available</h2><button class='primary' onclick='location.href=\"index.html\"'>Home</button></div>";
         return;
     }
 
-    currentQuestion = quizQuestions[quizIndex];
-    renderQuestion("quiz");
+    renderQuestion();
 }
 
-function startReview() {
-    reviewIndex = 0;
-    showReviewQuestion();
+function getWord(id) {
+    return lessonData.vocabulary.find(word => word.id === id);
 }
 
-function showReviewQuestion() {
-    if (reviewIndex >= reviewQueue.length) {
-        finishLesson();
-        return;
+function shuffle(array) {
+    const copy = [...array];
+
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
     }
 
-    currentQuestion = reviewQueue[reviewIndex];
-    renderQuestion("review");
+    return copy;
 }
 
+function getChoices(word, field, count = 4) {
+    const correct = word[field];
 
-// =====================================
-// DISPLAY QUESTIONS
-// =====================================
+    const alternatives = lessonData.vocabulary
+        .filter(item => item.id !== word.id)
+        .map(item => item[field])
+        .filter(value => value && value !== correct);
 
-function renderQuestion(mode) {
-    stopAudio();
+    const unique = [...new Set(alternatives)];
 
-    selectedAnswer = null;
+    return shuffle([correct, ...shuffle(unique).slice(0, count - 1)]);
+}
+
+function updateProgressBar(current, total) {
+    const percentage = total ? (current / total) * 100 : 0;
+    document.getElementById("progressFill").style.width = percentage + "%";
+}
+
+function renderQuestion() {
     answered = false;
 
-    const word = getWord(currentQuestion.wordId);
+    currentQuestion = questions[questionIndex];
 
-    const counter = mode === "quiz"
-        ? "Question " + (quizIndex + 1) + " of " + quizQuestions.length
-        : "Mistake review " + (reviewIndex + 1) + " of " + reviewQueue.length;
+    const [wordId, type, scenario] = currentQuestion;
+    const word = getWord(wordId);
 
-    const tag = mode === "quiz"
-        ? "Final quiz"
-        : "Fix your mistakes";
-
-    // Speaking questions use a special self-check screen.
-    if (currentQuestion.type === "speaking") {
-        renderSpeakingQuestion(mode, counter, tag, word);
+    if (!word) {
+        questionIndex++;
+        if (questionIndex >= questions.length) finishQuiz();
+        else renderQuestion();
         return;
     }
 
-    document.getElementById("screen").innerHTML = `
-        <div class="tag">${tag}</div>
+    document.getElementById("progressText").textContent =
+        "Question " + (questionIndex + 1) + " of " + questions.length;
 
-        <div class="question-counter">${counter}</div>
+    updateProgressBar(questionIndex, questions.length);
 
-        <h1>${currentQuestion.prompt}</h1>
+    let html = "";
 
-        <div class="card">
-            <div class="meaning">${currentQuestion.detail}</div>
+    if (type === "meaning") {
+        html = makeMultipleChoice(
+            "What does this Cantonese phrase mean?",
+            word.chinese,
+            word.english,
+            "english"
+        );
+    }
 
-            <button class="speaker" id="questionSpeaker">
-                🔊 Listen to Cantonese
-            </button>
+    else if (type === "jyutping") {
+        html = makeMultipleChoice(
+            "What is the Jyutping for this phrase?",
+            word.chinese,
+            word.jyutping,
+            "jyutping"
+        );
+    }
 
-            <div class="answers" id="answers"></div>
-            <div class="feedback" id="feedback"></div>
-        </div>
+    else if (type === "englishToChinese") {
+        html = makeMultipleChoice(
+            "Choose the correct Cantonese translation.",
+            word.english,
+            word.chinese,
+            "chinese"
+        );
+    }
 
-        <button class="main-button" id="check" disabled>
-            Check answer
-        </button>
-    `;
+    else if (type === "characterToJyutping") {
+        html = makeMultipleChoice(
+            "Choose the correct pronunciation.",
+            word.chinese,
+            word.jyutping,
+            "jyutping"
+        );
+    }
 
-    document.getElementById("questionSpeaker").onclick = function() {
-        playAudio(word.id);
-    };
+    else if (type === "listening") {
+        html = `
+            <h3>Listen carefully</h3>
+            <p class="description">Listen to the Cantonese and choose what you hear.</p>
+            <button class="speaker" onclick="speak('${escapeJS(word.chinese)}')">🔊 Play audio</button>
+            <div style="margin-top:20px">
+                ${makeOptions(word, "chinese")}
+            </div>
+        `;
+    }
 
-    const answerContainer = document.getElementById("answers");
+    else if (type === "speaking") {
+        html = `
+            <h3>Say this in Cantonese</h3>
+            <p class="description">${word.english}</p>
+            <p>Try saying the phrase aloud before revealing the answer.</p>
 
-    currentQuestion.options.forEach(function(option) {
-        const button = document.createElement("button");
+            <button class="secondary" onclick="revealSpeaking()">Reveal answer</button>
 
-        button.className = "answer";
-        button.textContent = option;
-
-        button.onclick = function() {
-            if (answered) return;
-
-            selectedAnswer = option;
-
-            document.querySelectorAll(".answer").forEach(function(item) {
-                item.classList.remove("selected");
-            });
-
-            button.classList.add("selected");
-            document.getElementById("check").disabled = false;
-        };
-
-        answerContainer.appendChild(button);
-    });
-
-    document.getElementById("check").onclick = function() {
-        checkQuizAnswer(mode);
-    };
-
-    updateQuestionProgress(mode);
-}
-
-
-// =====================================
-// SPEAKING QUESTION DISPLAY
-// =====================================
-
-function renderSpeakingQuestion(mode, counter, tag, word) {
-    document.getElementById("screen").innerHTML = `
-        <div class="tag">${tag} · Speaking practice</div>
-
-        <div class="question-counter">${counter}</div>
-
-        <h1>${currentQuestion.prompt}</h1>
-
-        <div class="card">
-            <div class="illustration">🗣️</div>
-
-            <p class="note" style="margin-bottom:8px;">
-                Say this phrase aloud in Cantonese:
-            </p>
-
-            <div class="meaning">${word.english}</div>
-
-            <p class="note">
-                Try to remember the Cantonese characters and pronunciation
-                before revealing the answer.
-            </p>
-
-            <button class="main-button" id="revealSpeaking">
-                Reveal answer
-            </button>
-
-            <div class="speaking-answer" id="speakingAnswer">
+            <div id="speakingAnswer" class="answer-box hidden">
                 <div class="chinese">${word.chinese}</div>
                 <div class="jyutping">${word.jyutping}</div>
-
-                <button class="speaker" id="speakingSpeaker">
-                    🔊 Listen to pronunciation
-                </button>
-
-                <p class="note" style="margin-top:12px;">
-                    Did you say the phrase correctly?
-                </p>
-
-                <div class="speaking-actions">
-                    <button id="speakingCorrect">
-                        ✓ I got it right
-                    </button>
-
-                    <button id="speakingIncorrect">
-                        ↻ I need to practise
-                    </button>
-                </div>
+                <button class="speaker" onclick="speak('${escapeJS(word.chinese)}')">🔊 Listen</button>
             </div>
 
-            <div class="feedback" id="speakingFeedback"></div>
+            <div id="speakingButtons" class="hidden">
+                <button class="primary" onclick="answerSpeaking(true)">I got it right ✓</button>
+                <button class="secondary" style="width:100%;margin-top:10px" onclick="answerSpeaking(false)">I need to practise</button>
+            </div>
+        `;
+    }
+
+    else if (type === "scenario") {
+        html = makeMultipleChoice(
+            scenario || "What would you say?",
+            "💭",
+            word.chinese,
+            "chinese"
+        );
+    }
+
+    else {
+        html = makeMultipleChoice(
+            "Choose the correct answer.",
+            word.chinese,
+            word.english,
+            "english"
+        );
+    }
+
+    document.getElementById("content").innerHTML = `
+        <div class="card">
+            <div class="topic-label">${type === "speaking" ? "SPEAKING PRACTICE" : "QUIZ"}</div>
+            ${html}
+            <div id="feedback" class="feedback"></div>
         </div>
     `;
-
-    document.getElementById("revealSpeaking").onclick = function() {
-        document.getElementById("speakingAnswer").style.display = "block";
-        this.style.display = "none";
-    };
-
-    document.getElementById("speakingSpeaker").onclick = function() {
-        playAudio(word.id);
-    };
-
-    document.getElementById("speakingCorrect").onclick = function() {
-        finishSpeakingQuestion(mode, true);
-    };
-
-    document.getElementById("speakingIncorrect").onclick = function() {
-        finishSpeakingQuestion(mode, false);
-    };
-
-    updateQuestionProgress(mode);
 }
 
+function makeMultipleChoice(question, prompt, correct, field) {
+    const word = getWord(currentQuestion[0]);
 
-// =====================================
-// SPEAKING SELF-CHECK
-// =====================================
+    return `
+        <h3>${question}</h3>
+        <div class="${field === "chinese" || field === "jyutping" ? "english" : "chinese"}" style="margin:20px 0">
+            ${prompt}
+        </div>
+        ${makeOptions(word, field)}
+    `;
+}
 
-function finishSpeakingQuestion(mode, correct) {
+function makeOptions(word, field) {
+    const choices = getChoices(word, field);
+
+    return choices.map(choice => `
+        <button class="option" onclick="checkAnswer(this, '${escapeJS(choice)}', '${escapeJS(word[field])}')">
+            ${choice}
+        </button>
+    `).join("");
+}
+
+function checkAnswer(button, selected, correct) {
     if (answered) return;
 
     answered = true;
 
-    const feedback = document.getElementById("speakingFeedback");
-    const word = getWord(currentQuestion.wordId);
+    const buttons = document.querySelectorAll(".option");
 
-    if (correct) {
-        if (mode === "quiz") {
-            awardXP(10);
-            feedback.textContent = "✓ Great speaking practice! +10 XP";
-        } else {
-            awardXP(5);
-            feedback.textContent = "✓ Speaking practice completed! +5 XP";
+    buttons.forEach(option => {
+        option.disabled = true;
+
+        if (option.textContent.trim() === correct) {
+            option.classList.add("correct");
         }
-
-        feedback.className = "feedback good";
-
-    } else {
-        reviewQueue.push(currentQuestion);
-
-        feedback.textContent =
-            "That's okay! We'll give you another chance to practise " +
-            word.chinese + " (" + word.jyutping + ") later.";
-
-        feedback.className = "feedback bad";
-    }
-
-    document.getElementById("speakingCorrect").disabled = true;
-    document.getElementById("speakingIncorrect").disabled = true;
-
-    const nextButton = document.createElement("button");
-    nextButton.className = "main-button";
-    nextButton.textContent = "Continue";
-
-    document.getElementById("screen").appendChild(nextButton);
-
-    nextButton.onclick = function() {
-        if (mode === "quiz") {
-            quizIndex++;
-            showQuizQuestion();
-        } else {
-            reviewIndex++;
-            showReviewQuestion();
-        }
-    };
-}
-
-
-// =====================================
-// QUESTION PROGRESS
-// =====================================
-
-function updateQuestionProgress(mode) {
-    if (mode === "quiz") {
-        updateProgress(
-            25 + (quizIndex / quizQuestions.length) * 65
-        );
-    } else {
-        updateProgress(
-            90 + (reviewIndex / Math.max(reviewQueue.length, 1)) * 10
-        );
-    }
-}
-
-
-// =====================================
-// CHECK ANSWERS
-// =====================================
-
-function checkQuizAnswer(mode) {
-    if (answered) {
-        if (mode === "quiz") {
-            quizIndex++;
-            showQuizQuestion();
-        } else {
-            reviewIndex++;
-            showReviewQuestion();
-        }
-        return;
-    }
-
-    if (selectedAnswer === null) return;
-
-    answered = true;
-
-    const correct = selectedAnswer === currentQuestion.answer;
-
-    document.querySelectorAll(".answer").forEach(function(button) {
-        if (button.textContent === currentQuestion.answer) {
-            button.classList.add("correct");
-        }
-
-        if (button.textContent === selectedAnswer && !correct) {
-            button.classList.add("wrong");
-        }
-
-        button.disabled = true;
     });
 
-    const feedback = document.getElementById("feedback");
-
-    if (correct) {
-        if (mode === "quiz") {
-            awardXP(10);
-            feedback.textContent = "✓ Correct! +10 XP";
-        } else {
-            awardXP(5);
-            feedback.textContent = "✓ Mistake corrected! +5 XP";
-        }
-
-        feedback.className = "feedback good";
-
+    if (selected === correct) {
+        button.classList.add("correct");
+        addXP(10);
+        quizXP += 10;
+        showFeedback(true, "Correct! Well done. +10 XP");
     } else {
-        const word = getWord(currentQuestion.wordId);
-
+        button.classList.add("wrong");
         reviewQueue.push(currentQuestion);
-
-        feedback.textContent =
-            "Not quite! The correct answer is " +
-            currentQuestion.answer +
-            ". " +
-            word.chinese +
-            " · " +
-            word.jyutping +
-            ". You'll get another chance in the review.";
-
-        feedback.className = "feedback bad";
+        showFeedback(false, "Not quite! The correct answer is: " + correct + ". You'll practise this again.");
     }
 
-    document.getElementById("check").textContent = "Continue";
+    showNextButton();
 }
 
+function revealSpeaking() {
+    document.getElementById("speakingAnswer").classList.remove("hidden");
+    document.getElementById("speakingButtons").classList.remove("hidden");
+}
 
-// =====================================
-// FINISH LESSON
-// =====================================
+function answerSpeaking(correct) {
+    if (answered) return;
+    answered = true;
 
-function finishLesson() {
-    stopAudio();
-    saveLessonCompletion();
-    updateProgress(100);
+    if (correct) {
+        addXP(10);
+        quizXP += 10;
+        showFeedback(true, "Great work! +10 XP");
+    } else {
+        reviewQueue.push(currentQuestion);
+        addXP(5);
+        showFeedback(false, "That's okay. This phrase will appear again in your practice.");
+    }
 
-    document.getElementById("screen").innerHTML = `
-        <div class="card" style="text-align:center; padding:28px 16px;">
-            <div style="font-size:55px;">🏆</div>
+    showNextButton();
+}
 
-            <h1>Lesson completed!</h1>
+function showFeedback(good, message) {
+    const feedback = document.getElementById("feedback");
+    feedback.className = "feedback " + (good ? "good" : "bad");
+    feedback.textContent = message;
+}
 
-            <p class="subtitle">
-                Excellent work! You've completed Unit 1, Part 1.
-            </p>
+function showNextButton() {
+    const content = document.getElementById("content");
 
-            <div class="meaning">
-                ⭐ ${sessionXP} XP earned
+    const button = document.createElement("button");
+    button.className = "primary";
+    button.textContent = "Continue →";
+    button.onclick = nextQuestion;
+
+    content.querySelector(".card").appendChild(button);
+}
+
+function nextQuestion() {
+    questionIndex++;
+
+    if (questionIndex >= questions.length) {
+        if (reviewQueue.length > 0) {
+            startReview();
+        } else {
+            finishQuiz();
+        }
+    } else {
+        renderQuestion();
+    }
+}
+
+function startReview() {
+    stage = "review";
+
+    const oldMistakes = [...reviewQueue];
+    reviewQueue = [];
+
+    questions = oldMistakes;
+    questionIndex = 0;
+
+    document.getElementById("content").innerHTML = `
+        <div class="card">
+            <div class="result-icon">📚</div>
+            <h2>Let's review!</h2>
+            <p class="description">You have ${questions.length} question(s) to practise again. Keep going — you'll get there!</p>
+            <button class="primary" onclick="renderQuestion()">Start review →</button>
+        </div>
+    `;
+
+    document.getElementById("progressText").textContent = "Revision";
+    updateProgressBar(0, 1);
+}
+
+function finishQuiz() {
+    stage = "finished";
+
+    if (!progress.completedLessons.includes(lessonId)) {
+        progress.completedLessons.push(lessonId);
+    }
+
+    if (!progress.completedLessons.includes("unit1-part1") && lessonId === "t1u1") {
+        progress.completedLessons.push("unit1-part1");
+    }
+
+    progress.currentStreak = (progress.currentStreak || 0) + 1;
+
+    saveProgress();
+
+    document.getElementById("progressText").textContent = "Completed!";
+    updateProgressBar(1, 1);
+
+    document.getElementById("content").innerHTML = `
+        <div class="card" style="text-align:center">
+            <div class="result-icon">🎉</div>
+            <h2>Lesson completed!</h2>
+            <p class="description">You've finished ${lessonData.title}.</p>
+
+            <div class="answer-box">
+                <h2 class="xp">⭐ ${quizXP} XP earned</h2>
+                <p>You now have ${progress.xp} total XP.</p>
             </div>
 
-            <p class="note">
-                Your progress and XP have been saved.
-            </p>
+            <p>You've taken another step towards learning Cantonese. Keep it up!</p>
 
-            <div class="example">
-                <strong>What you've learnt:</strong><br><br>
-                你好 — nei5 hou2 — Hello<br>
-                早晨 — zou2 san4 — Good morning<br>
-                多謝 — do1 ze6 — Thank you<br>
-                唔該 — m4 goi1 — Thanks / Excuse me<br>
-                再見 — zoi3 gin3 — Goodbye
-            </div>
-
-            <button class="main-button"
-                    onclick="location.href='index.html'">
-                Back to home
-            </button>
+            <button class="primary" onclick="location.href='index.html'">Back to home</button>
         </div>
     `;
 }
 
-
-// =====================================
-// START
-// =====================================
-
-document.getElementById("xp").textContent = xp;
-showLessonSetup();
-
-}
+loadLesson();
 </script>
 
 </body>
