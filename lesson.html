@@ -821,6 +821,14 @@ function startLesson() {
     document.getElementById("lessonArea").classList.remove("hidden");
 
     updateXP();
+
+    // Revision checkpoints skip learning and setup.
+    if (lessonId === "t2r1") {
+        document.getElementById("progressText").textContent = "Revision";
+        startQuiz();
+        return;
+    }
+
     renderSetup();
 }
 
@@ -1042,11 +1050,16 @@ function startQuiz() {
 
     const plan = lessonData.questionPlan || makeDefaultPlan();
 
-    questions = plan.filter(item => {
-        if (item[1] === "listening" && !listeningEnabled) return false;
-        if (item[1] === "speaking" && !speakingEnabled) return false;
-        return true;
-    });
+        // T2R1 always includes all 20 questions.
+    if (lessonId === "t2r1") {
+        questions = [...plan];
+    } else {
+        questions = plan.filter(item => {
+            if (item[1] === "listening" && !listeningEnabled) return false;
+            if (item[1] === "speaking" && !speakingEnabled) return false;
+            return true;
+        });
+    }
 
     if (questions.length === 0) {
         document.getElementById("content").innerHTML = `
