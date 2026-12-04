@@ -1390,6 +1390,7 @@ function checkAnswer(button, selectedIndex) {
 
     if (selected === correctAnswer) {
         button.classList.add("correct");
+        playAnswerSound(true);
 
         addXP(10);
         quizXP += 10;
@@ -1397,6 +1398,7 @@ function checkAnswer(button, selectedIndex) {
         showFeedback(true, "Correct! Well done. +10 XP");
     } else {
         button.classList.add("wrong");
+        playAnswerSound(false);
 
         reviewQueue.push(currentQuestion);
 
