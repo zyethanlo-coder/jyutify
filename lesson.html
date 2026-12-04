@@ -28,9 +28,7 @@ header {
     align-items: center;
 }
 
-header h1 {
-    font-size: 23px;
-}
+header h1 { font-size: 23px; }
 
 header a {
     color: white;
@@ -44,9 +42,7 @@ header a {
     padding: 0 16px 40px;
 }
 
-.progress-area {
-    margin-bottom: 22px;
-}
+.progress-area { margin-bottom: 22px; }
 
 .progress-info {
     display: flex;
@@ -102,8 +98,8 @@ h3 {
 }
 
 .word-visual {
-    font-size: 55px;
-    margin: 15px 0;
+    font-size: 42px;
+    margin: 8px 0;
 }
 
 .chinese {
@@ -132,7 +128,7 @@ h3 {
     border-radius: 12px;
     color: #52665a;
     line-height: 1.5;
-    margin-top: 18px;
+    margin-top: 16px;
 }
 
 .example {
@@ -222,9 +218,7 @@ button:disabled {
     font-weight: bold;
 }
 
-.hidden {
-    display: none !important;
-}
+.hidden { display: none !important; }
 
 .speaker {
     background: #e8f3eb;
@@ -260,75 +254,78 @@ button:disabled {
     margin: 18px 0;
 }
 
+/* NEW COMPACT CLICKABLE VOCABULARY LAYOUT */
+
 .word-instruction {
     color: #718076;
     font-size: 13px;
-    margin: 12px 0;
-    line-height: 1.5;
+    margin: 10px 0 14px;
 }
 
 .word-parts {
     display: flex;
     flex-wrap: wrap;
-    gap: 9px;
-    margin: 17px 0;
+    gap: 10px;
+    margin: 12px 0;
+    align-items: stretch;
 }
 
 .word-part {
-    background: #edf5ef;
-    color: #176c39;
-    border: 2px solid #dcebe0;
-    padding: 11px 14px;
-    border-radius: 10px;
-    font-size: 21px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+    background: #f5f8f5;
+    color: #183e29;
+    border: 2px solid #e1eae3;
+    padding: 9px 12px;
+    border-radius: 11px;
+    min-width: 90px;
+    flex: 0 1 auto;
+}
+
+.word-part .part-chinese {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.word-part .part-jyutping {
+    font-size: 12px;
+    font-weight: normal;
+    color: #16834a;
+}
+
+.word-part .part-meaning {
+    font-size: 11px;
+    font-weight: normal;
+    color: #718076;
 }
 
 .word-part.selected {
-    background: #16834a;
+    background: #e8f5eb;
     border-color: #16834a;
-    color: white;
 }
 
-.word-detail {
-    background: #f0f7f2;
-    border-radius: 13px;
-    padding: 17px;
-    margin-top: 14px;
-    min-height: 125px;
-}
-
-.word-detail h3 {
-    font-size: 27px;
-    margin-bottom: 6px;
-}
-
-.word-detail .meaning {
-    font-size: 17px;
-    margin-top: 7px;
-}
-
-.word-detail .word-jyutping {
+.word-part.selected .part-chinese {
     color: #16834a;
-    font-size: 16px;
 }
 
 @media(max-width: 500px) {
-    .card {
-        padding: 20px;
-    }
+    .card { padding: 20px; }
 
-    h2 {
-        font-size: 22px;
-    }
+    h2 { font-size: 22px; }
 
-    .chinese {
-        font-size: 30px;
-    }
+    .chinese { font-size: 30px; }
+
+    .word-parts { gap: 7px; }
 
     .word-part {
-        font-size: 19px;
-        padding: 10px 12px;
+        min-width: 78px;
+        padding: 8px 9px;
     }
+
+    .word-part .part-chinese { font-size: 21px; }
 }
 </style>
 </head>
@@ -347,7 +344,6 @@ button:disabled {
     </div>
 
     <div id="lessonArea" class="hidden">
-
         <div class="progress-area">
             <div class="progress-info">
                 <span id="progressText">Learning</span>
@@ -360,13 +356,10 @@ button:disabled {
         </div>
 
         <div id="content"></div>
-
     </div>
-
 </div>
 
 <script>
-
 const STORAGE_KEY = "jyutify_progress_v1";
 
 const params = new URLSearchParams(window.location.search);
@@ -389,16 +382,13 @@ let answered = false;
 let quizXP = 0;
 let selectedSegmentIndex = 0;
 
-
 /* BROWSER BACK BUTTON */
 
-// Add a history entry so browser Back returns to the homepage.
 history.pushState({ jyutifyLesson: true }, "", location.href);
 
 window.addEventListener("popstate", function() {
     location.replace("index.html?refresh=2");
 });
-
 
 /* PROGRESS */
 
@@ -451,7 +441,6 @@ function addXP(amount) {
     saveProgress();
 }
 
-
 /* STREAK SYSTEM */
 
 function getLocalDateString(date = new Date()) {
@@ -465,38 +454,29 @@ function getLocalDateString(date = new Date()) {
 function getDateNumber(dateString) {
     const [year, month, day] = dateString.split("-").map(Number);
 
-    return Math.floor(
-        Date.UTC(year, month - 1, day) / 86400000
-    );
+    return Math.floor(Date.UTC(year, month - 1, day) / 86400000);
 }
 
 function updateStreak() {
     const today = getLocalDateString();
 
-    if (progress.lastActiveDate === today) {
-        // Already completed a lesson today.
-        // Do not increase the streak again.
-        return;
-    }
+    if (progress.lastActiveDate === today) return;
 
     if (progress.lastActiveDate) {
         const todayNumber = getDateNumber(today);
         const previousNumber = getDateNumber(progress.lastActiveDate);
 
         if (todayNumber - previousNumber === 1) {
-            progress.currentStreak =
-                (progress.currentStreak || 0) + 1;
+            progress.currentStreak = (progress.currentStreak || 0) + 1;
         } else {
             progress.currentStreak = 1;
         }
     } else {
-        // First completion using the new streak system.
         progress.currentStreak = 1;
     }
 
     progress.lastActiveDate = today;
 }
-
 
 /* GENERAL HELPERS */
 
@@ -512,7 +492,6 @@ function escapeHTML(value) {
 
 function loadLesson() {
     const script = document.createElement("script");
-
     script.src = "lessons/" + lessonId + ".js";
 
     script.onload = function() {
@@ -603,7 +582,6 @@ function beginLearning() {
     renderVocabulary();
 }
 
-
 /* VOCABULARY */
 
 function getSegments(word) {
@@ -629,12 +607,14 @@ function renderVocabulary() {
 
     const segments = getSegments(word);
 
-    let segmentButtons = segments.map((segment, index) => `
+    const segmentButtons = segments.map((segment, index) => `
         <button
             class="word-part ${index === 0 ? "selected" : ""}"
             onclick="selectSegment(${index})"
         >
-            ${escapeHTML(segment.chinese)}
+            <span class="part-chinese">${escapeHTML(segment.chinese)}</span>
+            <span class="part-jyutping">${escapeHTML(segment.jyutping || "")}</span>
+            <span class="part-meaning">${escapeHTML(segment.meaning || "")}</span>
         </button>
     `).join("");
 
@@ -667,26 +647,22 @@ function renderVocabulary() {
             </button>
 
             <p class="word-instruction">
-                Tap each word below to discover its meaning and pronunciation.
+                Tap a Chinese word to highlight it and listen to its pronunciation.
             </p>
 
             <div class="word-parts">
                 ${segmentButtons}
             </div>
 
-            <div class="word-detail" id="wordDetail">
-                <h3 id="detailChinese"></h3>
-                <p class="word-jyutping" id="detailJyutping"></p>
-                <p class="meaning" id="detailMeaning"></p>
+            <button class="speaker" onclick="speakSelectedSegment()">
+                🔊 Listen to selected word
+            </button>
 
-                <button class="speaker" onclick="speakSelectedSegment()">
-                    🔊 Listen to this word
-                </button>
-            </div>
-
-            <div class="note">
-                ${escapeHTML(word.note || "")}
-            </div>
+            ${word.note ? `
+                <div class="note">
+                    ${escapeHTML(word.note)}
+                </div>
+            ` : ""}
 
             ${exampleHTML}
 
@@ -713,17 +689,7 @@ function selectSegment(index) {
     document.querySelectorAll(".word-part").forEach((button, i) => {
         button.classList.toggle("selected", i === index);
     });
-
-    document.getElementById("detailChinese").textContent =
-        segment.chinese;
-
-    document.getElementById("detailJyutping").textContent =
-        segment.jyutping;
-
-    document.getElementById("detailMeaning").textContent =
-        segment.meaning;
 }
-
 
 /* AUDIO */
 
@@ -756,7 +722,6 @@ function speakSelectedSegment() {
         speak(segment.chinese);
     }
 }
-
 
 /* QUIZ */
 
@@ -1168,7 +1133,6 @@ function startReview() {
     updateProgressBar(0, 1);
 }
 
-
 /* FINISH LESSON */
 
 function finishQuiz() {
@@ -1183,9 +1147,7 @@ function finishQuiz() {
         progress.completedLessons.push("unit1-part1");
     }
 
-    // Update the streak only once per calendar day.
     updateStreak();
-
     saveProgress();
 
     document.getElementById("progressText").textContent = "Completed!";
@@ -1223,7 +1185,6 @@ function finishQuiz() {
 }
 
 loadLesson();
-
 </script>
 
 </body>
