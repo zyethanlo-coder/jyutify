@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -413,9 +414,7 @@ button:disabled {
     }
 
     .word-part .part-chinese { font-size: 20px; }
-
     .word-part .part-jyutping { font-size: 10px; }
-
     .word-part .part-meaning { font-size: 9px; }
 
     .question-chinese { font-size: 23px; }
@@ -656,7 +655,6 @@ function getDictionary() {
             });
         });
 
-        // Also include the complete phrase.
         dictionary.push({
             chinese: word.chinese,
             jyutping: word.jyutping,
@@ -664,7 +662,6 @@ function getDictionary() {
         });
     });
 
-    // Remove duplicate entries.
     const unique = [];
 
     dictionary.forEach(item => {
@@ -676,7 +673,6 @@ function getDictionary() {
         }
     });
 
-    // Match longer expressions before shorter ones.
     return unique.sort((a, b) =>
         b.chinese.length - a.chinese.length
     );
@@ -691,7 +687,6 @@ function renderClickableChinese(text, contextWord = null) {
 
     const dictionary = getDictionary();
 
-    // Include the current phrase's own segments.
     if (contextWord) {
         getSegments(contextWord).forEach(segment => {
             if (segment.chinese) {
@@ -730,8 +725,6 @@ function renderClickableChinese(text, contextWord = null) {
 
             position += match.chinese.length;
         } else {
-            // Preserve punctuation and any characters
-            // not found in the vocabulary dictionary.
             result += escapeHTML(text[position]);
             position++;
         }
@@ -821,8 +814,11 @@ function startLesson() {
 
     updateXP();
 
-    // Revision checkpoints skip learning and setup.
-    if (lessonId === "t2r1" || lessonId === "t3r1" || lessonId === "t4r1") {
+    if (
+        lessonId === "t2r1" ||
+        lessonId === "t3r1" ||
+        lessonId === "t4r1"
+    ) {
         document.getElementById("progressText").textContent = "Revision";
         startQuiz();
         return;
@@ -877,6 +873,12 @@ function renderSetup() {
 /* LEARNING SECTION */
 
 function beginLearning() {
+    listeningEnabled =
+        document.getElementById("listeningToggle").checked;
+
+    speakingEnabled =
+        document.getElementById("speakingToggle").checked;
+
     vocabularyIndex = 0;
     renderVocabulary();
 }
@@ -992,41 +994,63 @@ function selectSegment(index) {
     speak(segment.chinese);
 }
 
-/* AUDIO */
+/* AUDIO AND ANSWER SOUND EFFECTS */
 
-/* ANSWER SOUND EFFECTS */
+let answerAudioContext = null;
 
-function playAnswerSound(correct) {
-    const audioContext = new (
-        window.AudioContext || window.webkitAudioContext
-    )();
+async function playAnswerSound(correct) {
+    try {
+        const AudioContextClass =
+            window.AudioContext || window.webkitAudioContext;
 
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
+        if (!AudioContextClass) {
+            console.log("Audio is not supported by this browser.");
+            return;
+        }
 
-    oscillator.connect(gain);
-    gain.connect(audioContext.destination);
+        if (!answerAudioContext) {
+            answerAudioContext = new AudioContextClass();
+        }
 
-    if (correct) {
-        // Cheerful high-pitched success chime
-        oscillator.frequency.setValueAtTime(660, audioContext.currentTime);
-        oscillator.frequency.setValueAtTime(880, audioContext.currentTime + 0.12);
-    } else {
-        // Soft low-pitched incorrect sound
-        oscillator.frequency.setValueAtTime(280, audioContext.currentTime);
-        oscillator.frequency.setValueAtTime(200, audioContext.currentTime + 0.12);
+        if (answerAudioContext.state === "suspended") {
+            await answerAudioContext.resume();
+        }
+
+        if (answerAudioContext.state !== "running") {
+            console.log("Audio context is not running.");
+            return;
+        }
+
+        const oscillator = answerAudioContext.createOscillator();
+        const gain = answerAudioContext.createGain();
+
+        oscillator.connect(gain);
+        gain.connect(answerAudioContext.destination);
+
+        const now = answerAudioContext.currentTime;
+
+        if (correct) {
+            // Higher two-tone sound for correct answers.
+            oscillator.frequency.setValueAtTime(660, now);
+            oscillator.frequency.setValueAtTime(880, now + 0.12);
+        } else {
+            // Lower two-tone sound for incorrect answers.
+            oscillator.frequency.setValueAtTime(280, now);
+            oscillator.frequency.setValueAtTime(200, now + 0.12);
+        }
+
+        oscillator.type = "sine";
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.15, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+
+        oscillator.start(now);
+        oscillator.stop(now + 0.3);
+
+    } catch (error) {
+        console.error("Answer sound failed:", error);
     }
-
-    oscillator.type = "sine";
-
-    gain.gain.setValueAtTime(0.001, audioContext.currentTime);
-    gain.gain.linearRampToValueAtTime(0.15, audioContext.currentTime + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.3);
-
-    oscillator.start();
-    oscillator.stop(audioContext.currentTime + 0.3);
-
-    oscillator.onended = () => audioContext.close();
 }
 
 function speak(text) {
@@ -1084,8 +1108,11 @@ function startQuiz() {
 
     const plan = lessonData.questionPlan || makeDefaultPlan();
 
-    // Revision checkpoints always include every question.
-    if (lessonId === "t2r1" || lessonId === "t3r1" || lessonId === "t4r1") {
+    if (
+        lessonId === "t2r1" ||
+        lessonId === "t3r1" ||
+        lessonId === "t4r1"
+    ) {
         questions = [...plan];
     } else {
         questions = plan.filter(item => {
@@ -1390,14 +1417,19 @@ function checkAnswer(button, selectedIndex) {
 
     if (selected === correctAnswer) {
         button.classList.add("correct");
+
+        // Correct answer sound.
         playAnswerSound(true);
 
         addXP(10);
         quizXP += 10;
 
         showFeedback(true, "Correct! Well done. +10 XP");
+
     } else {
         button.classList.add("wrong");
+
+        // Incorrect answer sound.
         playAnswerSound(false);
 
         reviewQueue.push(currentQuestion);
@@ -1412,6 +1444,8 @@ function checkAnswer(button, selectedIndex) {
     showNextButton();
 }
 
+/* SPEAKING ANSWERS */
+
 function revealSpeaking() {
     document.getElementById("speakingAnswer").classList.remove("hidden");
     document.getElementById("speakingButtons").classList.remove("hidden");
@@ -1423,11 +1457,18 @@ function answerSpeaking(correct) {
     answered = true;
 
     if (correct) {
+        // Correct speaking answer sound.
+        playAnswerSound(true);
+
         addXP(10);
         quizXP += 10;
 
         showFeedback(true, "Great work! +10 XP");
+
     } else {
+        // Incorrect speaking answer sound.
+        playAnswerSound(false);
+
         reviewQueue.push(currentQuestion);
 
         addXP(5);
