@@ -460,89 +460,39 @@ window.lessonData = {
         }
     ],
 
+    
     questionPlan: [
 
-        // TOPIC 1
-
+        // TOPIC 1: BASIC WORDS
         ["r1_hello", "meaning"],
         ["r1_morning", "jyutping"],
         ["r1_thanks", "listening"],
-        ["r1_mgoi", "meaning"],
         ["r1_goodbye", "englishToChinese"],
 
-        // INTRODUCTIONS
-
+        // UNIT 1: INTRODUCTIONS
         ["r1_whatsName", "meaning"],
         ["r1_myName", "englishToChinese"],
-        ["r1_andYou", "jyutping"],
         ["r1_niceMeet", "listening"],
-        ["r1_goodbyeLa", "scenario", "You are leaving a friend. What could you say?"],
-        ["r1_seeLater", "speaking"],
 
-        // GETTING TO KNOW SOMEONE
-
+        // UNIT 2: GETTING TO KNOW SOMEONE
         ["r1_whereFrom", "meaning"],
-        ["r1_whereFrom", "listening"],
         ["r1_englandPerson", "englishToChinese"],
         ["r1_whereLive", "jyutping"],
-        ["r1_liveEngland", "meaning"],
-        ["r1_whatSchool", "listening"],
-        ["r1_mySchool", "englishToChinese"],
-        ["r1_nextTime", "scenario", "You are saying goodbye to someone and expect to see them next time. What could you say?"],
 
-        // FAMILY AND FRIENDS
-
+        // UNIT 3: FAMILY AND FRIENDS
         ["r1_mum", "meaning"],
-        ["r1_dad", "jyutping"],
         ["r1_youngerBrother", "listening"],
-        ["r1_olderSister", "englishToChinese"],
-        ["r1_friend", "meaning"],
-        ["r1_goodFriend", "jyutping"],
         ["r1_thisMum", "englishToChinese"],
-        ["r1_heBrother", "listening"],
-        ["r1_thisFriend", "meaning"],
-        ["r1_haveBrother", "speaking"],
         ["r1_askBrother", "scenario", "You want to ask someone if they have an older brother. What would you say?"],
-        ["r1_yesHave", "meaning"],
-        ["r1_noHave", "englishToChinese"],
 
-        // JOBS AND OCCUPATIONS
-
+        // UNIT 4: JOBS AND OCCUPATIONS
         ["r1_student", "meaning"],
-        ["r1_teacher", "jyutping"],
         ["r1_doctor", "listening"],
-        ["r1_nurse", "englishToChinese"],
-        ["r1_police", "meaning"],
-        ["r1_chef", "jyutping"],
-        ["r1_engineer", "listening"],
-        ["r1_shopAssistant", "englishToChinese"],
         ["r1_jobQuestion", "speaking"],
-        ["r1_futureJob", "meaning"],
 
-        // HOBBIES AND INTERESTS
-
+        // UNIT 5: HOBBIES AND INTERESTS
         ["r1_like", "meaning"],
-        ["r1_dislike", "englishToChinese"],
-        ["r1_askHobby", "listening"],
-        ["r1_badminton", "meaning"],
-        ["r1_football", "jyutping"],
-        ["r1_basketball", "listening"],
-        ["r1_swimming", "englishToChinese"],
-        ["r1_music", "meaning"],
-        ["r1_films", "jyutping"],
-        ["r1_reading", "listening"],
-        ["r1_gaming", "englishToChinese"],
-        ["r1_singing", "meaning"],
-        ["r1_dancing", "jyutping"],
-
-        // MIXED SENTENCE-BUILDING AND SPEAKING
-
-        ["r1_myName", "speaking"],
-        ["r1_englandPerson", "speaking"],
-        ["r1_thisMum", "speaking"],
-        ["r1_teacher", "scenario", "Someone asks what your job is. You want to say that you are a teacher. What would you say?"],
-        ["r1_badminton", "scenario", "Someone asks what you like doing. You enjoy playing badminton. What would you say?"],
-        ["r1_music", "scenario", "You want to tell someone that you enjoy listening to music. What would you say?"],
-        ["r1_dislike", "speaking"]
+        ["r1_badminton", "englishToChinese"],
+        ["r1_askHobby", "listening"]
     ]
 };
