@@ -251,6 +251,61 @@ h1 {
     cursor: not-allowed;
 }
 
+.choice-button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 9px;
+    border-radius: 11px;
+    border: 2px solid #58a947;
+    background: #eff8ec;
+    color: #286d35;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: left;
+}
+
+.choice-button.disabled-choice {
+    background: #fff0f0;
+    border-color: #d66b6b;
+    color: #a33b3b;
+}
+
+.speaking-answer {
+    background: #eff8ec;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 14px;
+    text-align: center;
+    display: none;
+}
+
+.speaking-answer .chinese {
+    margin-bottom: 6px;
+}
+
+.speaking-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-top: 14px;
+}
+
+.speaking-actions button {
+    padding: 12px 8px;
+    border-radius: 10px;
+    border: 2px solid #58a947;
+    background: white;
+    color: #286d35;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.speaking-actions button:last-child {
+    border-color: #d66b6b;
+    color: #a33b3b;
+}
+
 @media (max-width: 500px) {
     body {
         padding: 10px;
@@ -379,6 +434,11 @@ let currentQuestion = null;
 let selectedAnswer = null;
 let answered = false;
 
+// Both types are included by default.
+// These settings only affect the current lesson.
+let includeListening = true;
+let includeSpeaking = true;
+
 
 // =====================================
 // CANTONESE TEXT TO SPEECH
@@ -396,12 +456,6 @@ function loadCantoneseVoice() {
     }) || voices.find(function(voice) {
         return voice.lang.toLowerCase().startsWith("zh-hk");
     }) || null;
-
-    console.log("Available voices:", voices.map(function(voice) {
-        return voice.name + " (" + voice.lang + ")";
-    }));
-
-    console.log("Cantonese voice found:", cantoneseVoice);
 }
 
 if (window.speechSynthesis) {
@@ -433,12 +487,8 @@ function showAudioStatus(message) {
 }
 
 function playAudio(wordId) {
-    console.log("Audio button pressed:", wordId);
-
     if (!window.speechSynthesis) {
-        showAudioStatus(
-            "Your browser does not support speech playback."
-        );
+        showAudioStatus("Your browser does not support speech playback.");
         return;
     }
 
@@ -461,14 +511,6 @@ function playAudio(wordId) {
 
         if (cantoneseVoice) {
             speech.voice = cantoneseVoice;
-
-            showAudioStatus(
-                "Using Cantonese voice: " + cantoneseVoice.name
-            );
-        } else {
-            showAudioStatus(
-                "No Cantonese voice detected. Testing browser playback..."
-            );
         }
 
         speech.onstart = function() {
@@ -481,18 +523,13 @@ function playAudio(wordId) {
 
         speech.onerror = function(event) {
             showAudioStatus("Audio error: " + event.error);
-            console.error("Speech error:", event);
         };
 
         window.speechSynthesis.resume();
         window.speechSynthesis.speak(speech);
 
     } catch (error) {
-        showAudioStatus(
-            "Could not play audio: " + error.message
-        );
-
-        console.error(error);
+        showAudioStatus("Could not play audio: " + error.message);
     }
 }
 
@@ -637,6 +674,92 @@ function updateProgress(value) {
 
 
 // =====================================
+// LESSON SETUP
+// =====================================
+
+function showLessonSetup() {
+    document.getElementById("screen").innerHTML = `
+        <div class="tag">Before you begin</div>
+
+        <h1>Ready to learn Cantonese?</h1>
+
+        <p class="subtitle">
+            This lesson includes reading, listening and speaking practice.
+            You can skip listening or speaking questions if you cannot do
+            them right now.
+        </p>
+
+        <div class="card">
+            <h3>🔊 Listening questions</h3>
+
+            <p class="note">
+                You will hear a Cantonese phrase and choose what you heard.
+            </p>
+
+            <button class="choice-button" id="listeningToggle"></button>
+
+            <div style="height:18px;"></div>
+
+            <h3>🗣️ Speaking questions</h3>
+
+            <p class="note">
+                You will see an English prompt, say the Cantonese phrase
+                aloud, and then check your answer.
+            </p>
+
+            <button class="choice-button" id="speakingToggle"></button>
+        </div>
+
+        <p class="note" style="margin-bottom:12px;">
+            You can still use the optional speaker buttons during the
+            lesson, even if you skip listening questions.
+        </p>
+
+        <button class="main-button" id="beginLesson">
+            Start lesson
+        </button>
+    `;
+
+    updateSetupButtons();
+
+    document.getElementById("listeningToggle").onclick = function() {
+        includeListening = !includeListening;
+        updateSetupButtons();
+    };
+
+    document.getElementById("speakingToggle").onclick = function() {
+        includeSpeaking = !includeSpeaking;
+        updateSetupButtons();
+    };
+
+    document.getElementById("beginLesson").onclick = function() {
+        startLearning();
+    };
+}
+
+function updateSetupButtons() {
+    const listeningButton = document.getElementById("listeningToggle");
+    const speakingButton = document.getElementById("speakingToggle");
+
+    listeningButton.textContent = includeListening
+        ? "✓ Listening included"
+        : "✕ Can't listen now — skip listening questions";
+
+    listeningButton.className = includeListening
+        ? "choice-button"
+        : "choice-button disabled-choice";
+
+    speakingButton.textContent = includeSpeaking
+        ? "✓ Speaking included"
+        : "✕ Can't speak now — skip speaking questions";
+
+    speakingButton.className = includeSpeaking
+        ? "choice-button"
+        : "choice-button disabled-choice";
+}
+
+
+// =====================================
 // LEARNING STAGE
 // =====================================
 
@@ -769,7 +892,7 @@ function showQuickCheck() {
             <div class="jyutping">${word.jyutping}</div>
 
             <button class="speaker" id="quickSpeaker">
-                🔊 Listen
+                🔊 Listen (optional)
             </button>
 
             <div class="answers" id="quickAnswers"></div>
@@ -883,8 +1006,13 @@ function makeQuestion(wordId, type, customPrompt) {
 
     } else if (type === "listening") {
         prompt = "Listen and identify the Cantonese phrase.";
-        detail = "Press the speaker, then choose what you hear.";
+        detail = "Press the speaker and choose what you hear.";
         options = vocabulary.map(item => item.chinese);
+        answer = word.chinese;
+
+    } else if (type === "speaking") {
+        prompt = "Say this phrase in Cantonese aloud.";
+        detail = word.english;
         answer = word.chinese;
 
     } else if (type === "englishToChinese") {
@@ -918,7 +1046,7 @@ function makeQuestion(wordId, type, customPrompt) {
 
 
 // =====================================
-// BUILD THE 8-QUESTION QUIZ
+// BUILD THE QUIZ
 // =====================================
 
 function startQuiz() {
@@ -926,6 +1054,8 @@ function startQuiz() {
         ["hello", "meaning"],
         ["hello", "jyutping"],
         ["hello", "listening"],
+        ["hello", "speaking"],
+
         ["morning", "englishToChinese"],
         ["morning", "listening"],
 
@@ -935,10 +1065,24 @@ function startQuiz() {
         ["mgoi", "scenario",
             "A waiter brings you your drink. What should you say?"],
 
-        ["goodbye", "characterToJyutping"]
+        ["goodbye", "characterToJyutping"],
+        ["goodbye", "speaking"]
     ];
 
-    quizQuestions = shuffle(plan.map(function(item) {
+    // Remove only the question types the learner chose to skip.
+    const availablePlan = plan.filter(function(item) {
+        if (item[1] === "listening" && !includeListening) {
+            return false;
+        }
+
+        if (item[1] === "speaking" && !includeSpeaking) {
+            return false;
+        }
+
+        return true;
+    });
+
+    quizQuestions = shuffle(availablePlan.map(function(item) {
         return makeQuestion(item[0], item[1], item[2]);
     }));
 
@@ -1004,6 +1148,12 @@ function renderQuestion(mode) {
         ? "Final quiz"
         : "Fix your mistakes";
 
+    // Speaking questions use a special self-check screen.
+    if (currentQuestion.type === "speaking") {
+        renderSpeakingQuestion(mode, counter, tag, word);
+        return;
+    }
+
     document.getElementById("screen").innerHTML = `
         <div class="tag">${tag}</div>
 
@@ -1059,6 +1209,147 @@ function renderQuestion(mode) {
         checkQuizAnswer(mode);
     };
 
+    updateQuestionProgress(mode);
+}
+
+
+// =====================================
+// SPEAKING QUESTION DISPLAY
+// =====================================
+
+function renderSpeakingQuestion(mode, counter, tag, word) {
+    document.getElementById("screen").innerHTML = `
+        <div class="tag">${tag} · Speaking practice</div>
+
+        <div class="question-counter">${counter}</div>
+
+        <h1>${currentQuestion.prompt}</h1>
+
+        <div class="card">
+            <div class="illustration">🗣️</div>
+
+            <p class="note" style="margin-bottom:8px;">
+                Say this phrase aloud in Cantonese:
+            </p>
+
+            <div class="meaning">${word.english}</div>
+
+            <p class="note">
+                Try to remember the Cantonese characters and pronunciation
+                before revealing the answer.
+            </p>
+
+            <button class="main-button" id="revealSpeaking">
+                Reveal answer
+            </button>
+
+            <div class="speaking-answer" id="speakingAnswer">
+                <div class="chinese">${word.chinese}</div>
+                <div class="jyutping">${word.jyutping}</div>
+
+                <button class="speaker" id="speakingSpeaker">
+                    🔊 Listen to pronunciation
+                </button>
+
+                <p class="note" style="margin-top:12px;">
+                    Did you say the phrase correctly?
+                </p>
+
+                <div class="speaking-actions">
+                    <button id="speakingCorrect">
+                        ✓ I got it right
+                    </button>
+
+                    <button id="speakingIncorrect">
+                        ↻ I need to practise
+                    </button>
+                </div>
+            </div>
+
+            <div class="feedback" id="speakingFeedback"></div>
+        </div>
+    `;
+
+    document.getElementById("revealSpeaking").onclick = function() {
+        document.getElementById("speakingAnswer").style.display = "block";
+        this.style.display = "none";
+    };
+
+    document.getElementById("speakingSpeaker").onclick = function() {
+        playAudio(word.id);
+    };
+
+    document.getElementById("speakingCorrect").onclick = function() {
+        finishSpeakingQuestion(mode, true);
+    };
+
+    document.getElementById("speakingIncorrect").onclick = function() {
+        finishSpeakingQuestion(mode, false);
+    };
+
+    updateQuestionProgress(mode);
+}
+
+
+// =====================================
+// SPEAKING SELF-CHECK
+// =====================================
+
+function finishSpeakingQuestion(mode, correct) {
+    if (answered) return;
+
+    answered = true;
+
+    const feedback = document.getElementById("speakingFeedback");
+    const word = getWord(currentQuestion.wordId);
+
+    if (correct) {
+        if (mode === "quiz") {
+            awardXP(10);
+            feedback.textContent = "✓ Great speaking practice! +10 XP";
+        } else {
+            awardXP(5);
+            feedback.textContent = "✓ Speaking practice completed! +5 XP";
+        }
+
+        feedback.className = "feedback good";
+
+    } else {
+        reviewQueue.push(currentQuestion);
+
+        feedback.textContent =
+            "That's okay! We'll give you another chance to practise " +
+            word.chinese + " (" + word.jyutping + ") later.";
+
+        feedback.className = "feedback bad";
+    }
+
+    document.getElementById("speakingCorrect").disabled = true;
+    document.getElementById("speakingIncorrect").disabled = true;
+
+    const nextButton = document.createElement("button");
+    nextButton.className = "main-button";
+    nextButton.textContent = "Continue";
+
+    document.getElementById("screen").appendChild(nextButton);
+
+    nextButton.onclick = function() {
+        if (mode === "quiz") {
+            quizIndex++;
+            showQuizQuestion();
+        } else {
+            reviewIndex++;
+            showReviewQuestion();
+        }
+    };
+}
+
+
+// =====================================
+// QUESTION PROGRESS
+// =====================================
+
+function updateQuestionProgress(mode) {
     if (mode === "quiz") {
         updateProgress(
             25 + (quizIndex / quizQuestions.length) * 65
@@ -1185,11 +1476,11 @@ function finishLesson() {
 
 
 // =====================================
-// START LESSON
+// START
 // =====================================
 
 document.getElementById("xp").textContent = xp;
-startLearning();
+showLessonSetup();
 
 }
 </script>
