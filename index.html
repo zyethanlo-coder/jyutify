@@ -326,7 +326,38 @@ header {
 }
 
 .hidden { display: none !important; }
+.search-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+}
 
+.search-container input {
+    flex: 1;
+    min-width: 180px;
+    padding: 13px;
+    border: 1px solid #dce5de;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.search-container button {
+    background: #16834a;
+    color: white;
+    border: none;
+    padding: 13px 17px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#searchMessage {
+    width: 100%;
+    font-size: 13px;
+    color: #16834a;
+    margin-top: 3px;
+}
 footer {
     text-align: center;
     color: #91a096;
@@ -363,6 +394,17 @@ footer {
     <div class="welcome">
         <h2>Welcome back! 👋</h2>
         <p>Keep building your Cantonese, one lesson at a time.</p>
+    </div>
+    
+    <div class="search-container">
+        <input
+            type="text"
+            id="siteSearch"
+            placeholder="Search or enter a command..."
+            onkeydown="if(event.key === 'Enter') runSearchCommand()"
+        >
+        <button onclick="runSearchCommand()">Search</button>
+        <p id="searchMessage"></p>
     </div>
 
     <div class="stats">
@@ -418,7 +460,7 @@ footer {
 
         <div class="panel">
             <h3>Keep everything fresh!</h3>
-            <p>Revisit completed lessons or complete special revision checkpoints after every five units.</p>
+            <p>Revisit completed lessons or complete special revision checkpoints after finishing a topic.</p>
         </div>
 
         <h3 class="section-title">Completed lessons</h3>
@@ -461,6 +503,35 @@ footer {
 <script>
 
 const STORAGE_KEY = "jyutify_progress_v1";
+
+const TESTER_MODE_KEY = "jyutify_tester_mode";
+
+let testerMode = localStorage.getItem(TESTER_MODE_KEY) === "true";
+
+function runSearchCommand() {
+    const input = document.getElementById("siteSearch");
+    const message = document.getElementById("searchMessage");
+
+    const command = input.value.trim().toUpperCase();
+
+    if (command === "JYUTIFY-TESTER") {
+        testerMode = true;
+
+        localStorage.setItem(TESTER_MODE_KEY, "true");
+
+        message.textContent = "✓ Tester mode activated! All revision checkpoints unlocked.";
+
+        updateHomepage();
+
+        if (!document.getElementById("revisionTab").classList.contains("hidden")) {
+            renderRevision();
+        }
+
+        input.value = "";
+    } else {
+        message.textContent = "Command not recognised.";
+    }
+}
 
 /*
     COURSE CONTENT
@@ -529,7 +600,7 @@ const topics = [
             {
                 id: "t2r1",
                 title: "Topic 2 Revision 1",
-                description: "Review Units 1–5: introductions, family, jobs and hobbies.",
+                description: "Review Topics 1 and 2, including greetings, introductions, family, jobs and hobbies.",
                 requiredLessons: [
                     "t2u1",
                     "t2u2",
@@ -605,7 +676,8 @@ const checkpoints = topics.flatMap(topic =>
 const totalUnits = units.length;
 
 function isCheckpointUnlocked(checkpoint) {
-    return checkpoint.requiredLessons.every(id => isCompleted(id));
+    return testerMode ||
+        checkpoint.requiredLessons.every(id => isCompleted(id));
 }
 
 function getNextCheckpoint() {
