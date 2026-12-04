@@ -480,6 +480,11 @@ function escapeHTML(value) {
 
 /* AUDIO */
 
+
+/* AUDIO */
+
+let soundContext = null;
+
 function speak(text) {
     if (!("speechSynthesis" in window)) {
         alert("Speech playback is not supported on this device.");
@@ -495,6 +500,69 @@ function speak(text) {
 
     window.speechSynthesis.speak(utterance);
 }
+
+// Short cheerful sound for correct answers
+function playCorrectSound() {
+    try {
+        const AudioContextClass =
+            window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioContextClass) return;
+
+        if (!soundContext) {
+            soundContext = new AudioContextClass();
+        }
+
+        if (soundContext.state === "suspended") {
+            soundContext.resume();
+        }
+
+        const now = soundContext.currentTime;
+
+        [660, 880].forEach((frequency, index) => {
+            const oscillator = soundContext.createOscillator();
+            const gain = soundContext.createGain();
+
+            oscillator.type = "sine";
+            oscillator.frequency.setValueAtTime(frequency, now + index * 0.12);
+
+            gain.gain.setValueAtTime(0.001, now + index * 0.12);
+            gain.gain.exponentialRampToValueAtTime(
+                0.18, now + index * 0.12 + 0.025
+            );
+            gain.gain.exponentialRampToValueAtTime(
+                0.001, now + index * 0.12 + 0.2
+            );
+
+            oscillator.connect(gain);
+            gain.connect(soundContext.destination);
+
+            oscillator.start(now + index * 0.12);
+            oscillator.stop(now + index * 0.12 + 0.22);
+        });
+    } catch (error) {
+        console.log("Correct sound unavailable:", error);
+    }
+}
+
+// Big WOOOOOOHOO voice at the end of a lesson!
+function playWoohooSound() {
+    if (!("speechSynthesis" in window)) return;
+
+    window.speechSynthesis.cancel();
+
+    const woohoo = new SpeechSynthesisUtterance(
+        "Woooooohooooo!"
+    );
+
+    woohoo.lang = "en-GB";
+    woohoo.rate = 0.85;
+    woohoo.pitch = 1.25;
+    woohoo.volume = 1;
+
+    window.speechSynthesis.speak(woohoo);
+}
+
 
 /* DICTIONARY */
 
@@ -966,6 +1034,7 @@ function checkAnswer(button,index) {
 
     if (correct) {
         button.classList.add("correct");
+        playCorrectSound();
         addXP(10);
         quizXP += 10;
         showFeedback(true,"Correct! Well done. +10 XP");
@@ -1083,6 +1152,7 @@ function checkOrdering() {
     if (correct) {
         addXP(10);
         quizXP += 10;
+        playCorrectSound();
 
         showFeedback(true,"Correct sentence! Excellent work. +10 XP");
     } else {
@@ -1117,6 +1187,7 @@ function answerSpeaking(correct) {
         addXP(10);
         quizXP += 10;
         showFeedback(true,"Great work! +10 XP");
+        playCorrectSound();
     } else {
         addXP(5);
         reviewQueue.push(currentQuestion);
@@ -1212,6 +1283,7 @@ function finishLesson() {
     }
 
     saveProgress();
+    playWoohooSound();
 
     document.getElementById("progressText").textContent = "Completed!";
     updateProgress(1,1);
@@ -1220,8 +1292,9 @@ function finishLesson() {
         <div class="card" style="text-align:center">
             <div class="result-icon">🎉</div>
 
-            <h2>Sentence lesson completed!</h2>
-
+            <h2>WOOOOOOHOO!!! 🎉</h2>
+            
+            <h3>Sentence lesson completed!</h3>
             <p class="description">
                 You've finished ${escapeHTML(sentenceData.title)}.
             </p>
