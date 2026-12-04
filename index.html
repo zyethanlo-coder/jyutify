@@ -15,222 +15,324 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f5f8f5;
-    color: #26352b;
+    background: #f4f8f5;
+    color: #24352a;
 }
 
 header {
-    background: white;
-    padding: 20px 8%;
+    background: #16834a;
+    color: white;
+    padding: 20px;
+}
+
+.header-content {
+    max-width: 850px;
+    margin: auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #e5ece5;
 }
 
 .logo {
-    font-size: 27px;
+    font-size: 26px;
     font-weight: bold;
-    color: #39a65a;
 }
 
-.profile {
-    background: #fff7df;
-    color: #b17a00;
-    padding: 10px 16px;
-    border-radius: 20px;
-    font-weight: bold;
+.header-right {
+    font-size: 14px;
 }
 
 .container {
-    max-width: 950px;
-    margin: 45px auto;
-    padding: 0 20px;
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 0 16px 50px;
 }
 
 .welcome {
-    margin-bottom: 30px;
+    margin-bottom: 22px;
 }
 
-.welcome h1 {
-    font-size: 32px;
-    margin-bottom: 10px;
+.welcome h2 {
+    font-size: 27px;
+    margin-bottom: 7px;
 }
 
 .welcome p {
-    color: #718075;
-    font-size: 16px;
+    color: #718076;
+    line-height: 1.5;
 }
 
 .stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-bottom: 35px;
+    gap: 12px;
+    margin-bottom: 25px;
 }
 
 .stat {
     background: white;
-    padding: 23px;
-    border-radius: 16px;
+    padding: 17px 10px;
+    border-radius: 15px;
     text-align: center;
-    border: 1px solid #e7eee7;
+    box-shadow: 0 2px 9px rgba(0,0,0,0.04);
 }
 
-.stat strong {
-    display: block;
-    font-size: 28px;
-    color: #39a65a;
+.stat-icon {
+    font-size: 23px;
     margin-bottom: 7px;
 }
 
-.stat span {
-    color: #78847a;
+.stat-number {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #718076;
+    margin-top: 4px;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    background: #e7eee9;
+    padding: 6px;
+    border-radius: 13px;
+    margin-bottom: 24px;
+}
+
+.tab {
+    flex: 1;
+    background: transparent;
+    color: #637268;
+    padding: 13px 5px;
+    border-radius: 9px;
     font-size: 14px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+}
+
+.tab.active {
+    background: white;
+    color: #16834a;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.06);
 }
 
 .section-title {
-    font-size: 22px;
-    margin-bottom: 17px;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.topic {
+    margin-bottom: 25px;
+}
+
+.topic-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.topic-heading h3 {
+    font-size: 18px;
+}
+
+.topic-number {
+    font-size: 12px;
+    color: #16834a;
+    background: #e4f4e9;
+    padding: 6px 10px;
+    border-radius: 20px;
 }
 
 .unit {
     background: white;
-    border: 1px solid #e5ece5;
-    border-radius: 18px;
-    padding: 28px;
-    margin-bottom: 25px;
+    border-radius: 15px;
+    padding: 19px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 9px rgba(0,0,0,0.04);
 }
 
-.unit-tag {
-    display: inline-block;
-    background: #e9f7ec;
-    color: #31934e;
-    padding: 7px 12px;
-    border-radius: 20px;
+.unit-info {
+    flex: 1;
+}
+
+.unit-info h4 {
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.unit-info p {
+    color: #718076;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.unit-status {
     font-size: 12px;
+    color: #16834a;
     font-weight: bold;
-    margin-bottom: 15px;
+    margin-top: 8px;
 }
 
-.unit h2 {
-    font-size: 23px;
+.unit-button {
+    background: #16834a;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.unit-button.completed {
+    background: #e5f4e9;
+    color: #16834a;
+}
+
+.panel {
+    background: white;
+    padding: 23px;
+    border-radius: 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 9px rgba(0,0,0,0.04);
+}
+
+.panel h3 {
     margin-bottom: 10px;
 }
 
-.unit p {
-    color: #718075;
-    line-height: 1.6;
-    margin-bottom: 23px;
-}
-
-.lesson {
-    display: block;
-    background: #42ad60;
-    color: white;
-    text-decoration: none;
-    text-align: center;
-    padding: 16px;
-    border-radius: 12px;
-    font-size: 16px;
-    font-weight: bold;
-    transition: 0.2s;
-}
-
-.lesson:hover {
-    background: #31934e;
-    transform: translateY(-2px);
-}
-
-.progress-section {
-    background: white;
-    padding: 25px;
-    border: 1px solid #e5ece5;
-    border-radius: 18px;
-}
-
-.progress-heading {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 13px;
-    font-weight: bold;
+.panel p {
+    color: #718076;
+    line-height: 1.5;
+    font-size: 14px;
 }
 
 .progress-bar {
     height: 12px;
-    background: #e9eee9;
+    background: #e3ece5;
     border-radius: 20px;
     overflow: hidden;
+    margin: 14px 0 8px;
 }
 
 .progress-fill {
     height: 100%;
     width: 0%;
-    background: #42ad60;
+    background: #20a45c;
     border-radius: 20px;
-    transition: width 0.4s;
+    transition: width 0.3s;
 }
 
-.reset-area {
-    text-align: center;
-    margin-top: 35px;
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #718076;
 }
 
-.reset-button {
+.revision-card {
     background: white;
-    color: #d9534f;
-    border: 1px solid #e5b5b3;
-    padding: 12px 20px;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.revision-card h4 {
+    margin-bottom: 6px;
+}
+
+.revision-card p {
+    color: #718076;
+    font-size: 13px;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px 20px;
+    background: white;
+    border-radius: 16px;
+}
+
+.empty-icon {
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+.empty p {
+    color: #718076;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+.secondary-button {
+    background: #e7f3ea;
+    color: #16834a;
+    border: none;
+    padding: 12px 15px;
     border-radius: 10px;
-    font-size: 14px;
     font-weight: bold;
     cursor: pointer;
-    transition: 0.2s;
+    margin-top: 12px;
 }
 
-.reset-button:hover {
+.danger-button {
     background: #fff0ef;
+    color: #b53c36;
+    border: none;
+    padding: 13px 17px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 12px;
 }
 
-.reset-description {
-    color: #929b94;
-    font-size: 12px;
-    margin-top: 10px;
+.hidden {
+    display: none !important;
 }
 
 footer {
     text-align: center;
-    color: #9aa49c;
-    padding: 35px 15px;
-    font-size: 13px;
+    color: #91a096;
+    font-size: 12px;
+    padding: 25px;
 }
 
-@media (max-width: 600px) {
-    header {
-        padding: 18px 5%;
-    }
-
-    .container {
-        margin-top: 30px;
-    }
-
-    .welcome h1 {
-        font-size: 26px;
-    }
-
+@media(max-width: 500px) {
     .stats {
-        gap: 9px;
+        gap: 8px;
     }
 
     .stat {
-        padding: 16px 8px;
+        padding: 14px 5px;
     }
 
-    .stat strong {
-        font-size: 23px;
+    .stat-number {
+        font-size: 19px;
     }
 
-    .stat span {
+    .tab {
+        font-size: 12px;
+    }
+
+    .unit {
+        padding: 15px;
+    }
+
+    .unit-button {
+        padding: 11px;
         font-size: 12px;
     }
 }
@@ -240,127 +342,344 @@ footer {
 <body>
 
 <header>
-    <div class="logo">Jyutify</div>
-    <div class="profile">⭐ <span id="headerXP">0</span> XP</div>
+    <div class="header-content">
+        <div class="logo">Jyutify</div>
+        <div class="header-right">🇭🇰 Cantonese learning</div>
+    </div>
 </header>
 
-<main class="container">
+<div class="container">
 
-    <section class="welcome">
-        <h1>Welcome back! 👋</h1>
-        <p>Ready to improve your Cantonese today?</p>
-    </section>
+    <div class="welcome">
+        <h2>Welcome back! 👋</h2>
+        <p>Keep building your Cantonese, one lesson at a time.</p>
+    </div>
 
-    <section class="stats">
+    <div class="stats">
         <div class="stat">
-            <strong id="totalXP">0</strong>
-            <span>XP earned</span>
-        </div>
-
-        <div class="stat">
-            <strong id="streak">0</strong>
-            <span>Day streak 🔥</span>
+            <div class="stat-icon">⭐</div>
+            <div class="stat-number" id="xp">0</div>
+            <div class="stat-label">Total XP</div>
         </div>
 
         <div class="stat">
-            <strong id="progressText">0%</strong>
-            <span>Course progress</span>
-        </div>
-    </section>
-
-    <h2 class="section-title">Your learning path</h2>
-
-    <section class="unit">
-        <div class="unit-tag">UNIT 1 · BEGINNER</div>
-        <h2>Greetings & Introductions</h2>
-        <p>
-            Learn how to greet people, say thank you, introduce yourself
-            and have your first basic Cantonese conversations.
-        </p>
-
-        <a href="lesson.html" class="lesson">
-            Start Lesson →
-        </a>
-    </section>
-
-    <section class="progress-section">
-        <div class="progress-heading">
-            <span>Overall progress</span>
-            <span id="progressLabel">0%</span>
+            <div class="stat-icon">🔥</div>
+            <div class="stat-number" id="streak">0</div>
+            <div class="stat-label">Day streak</div>
         </div>
 
-        <div class="progress-bar">
-            <div class="progress-fill" id="progressBar"></div>
+        <div class="stat">
+            <div class="stat-icon">🏆</div>
+            <div class="stat-number" id="completed">0</div>
+            <div class="stat-label">Units completed</div>
         </div>
-    </section>
+    </div>
 
-    <section class="reset-area">
-        <button class="reset-button" onclick="resetEverything()">
-            Reset Everything
-        </button>
-        <p class="reset-description">
-            Clears your XP, streak and completed lesson progress.
-        </p>
-    </section>
+    <div class="tabs">
+        <button class="tab active" onclick="showTab('learn', this)">📚 Learn</button>
+        <button class="tab" onclick="showTab('revision', this)">🔄 Revision</button>
+        <button class="tab" onclick="showTab('progress', this)">📊 Progress</button>
+    </div>
 
-</main>
+    <!-- LEARN TAB -->
+
+    <div id="learnTab">
+
+        <h2 class="section-title">Your learning path</h2>
+
+        <div class="topic">
+            <div class="topic-heading">
+                <h3>Topic 1: Basic Words</h3>
+                <span class="topic-number">TOPIC 1</span>
+            </div>
+
+            <div class="unit">
+                <div class="unit-info">
+                    <h4>Unit 1: Basic Words</h4>
+                    <p>Learn essential greetings and everyday expressions.</p>
+                    <div class="unit-status" id="status-t1u1">Not started</div>
+                </div>
+
+                <button class="unit-button" onclick="openLesson('t1u1')">
+                    Start →
+                </button>
+            </div>
+        </div>
+
+        <div class="topic">
+            <div class="topic-heading">
+                <h3>Topic 2: Basic Sentences and Phrases</h3>
+                <span class="topic-number">TOPIC 2</span>
+            </div>
+
+            <div class="unit">
+                <div class="unit-info">
+                    <h4>Unit 1: Introductions</h4>
+                    <p>Introduce yourself, ask someone's name and say goodbye.</p>
+                    <div class="unit-status" id="status-t2u1">Not started</div>
+                </div>
+
+                <button class="unit-button" onclick="openLesson('t2u1')">
+                    Start →
+                </button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Overall course progress</h3>
+            <p id="overallText">You've completed 0 units so far.</p>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="overallFill"></div>
+            </div>
+
+            <div class="progress-label">
+                <span id="progressPercent">0% complete</span>
+                <span>2 units available</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- REVISION TAB -->
+
+    <div id="revisionTab" class="hidden">
+
+        <h2 class="section-title">Revision centre 🔄</h2>
+
+        <div class="panel">
+            <h3>Keep everything fresh!</h3>
+            <p>Here you can revisit the units you've completed. Mixed revision questions covering multiple units will be added next.</p>
+        </div>
+
+        <div id="revisionList"></div>
+
+    </div>
+
+    <!-- PROGRESS TAB -->
+
+    <div id="progressTab" class="hidden">
+
+        <h2 class="section-title">Your progress 📊</h2>
+
+        <div class="panel">
+            <h3>Learning statistics</h3>
+            <p id="progressSummary">You haven't completed any units yet. Start your first lesson!</p>
+        </div>
+
+        <div class="panel">
+            <h3>Course completion</h3>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressTabFill"></div>
+            </div>
+
+            <div class="progress-label">
+                <span id="progressTabPercent">0%</span>
+                <span>2 available units</span>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Reset your progress</h3>
+            <p>This will delete your XP, streak and completed units from this browser.</p>
+            <button class="danger-button" onclick="resetProgress()">Reset everything</button>
+        </div>
+
+    </div>
+
+</div>
 
 <footer>
-    Jyutify · Learn Cantonese, one lesson at a time.
+    Jyutify · Learn Cantonese step by step 🇭🇰
 </footer>
 
 <script>
+
 const STORAGE_KEY = "jyutify_progress_v1";
 
-function loadProgress() {
-    let saved = {};
+const totalUnits = 2;
 
-    try {
-        saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-    } catch (error) {
-        saved = {};
+const units = [
+    {
+        id: "t1u1",
+        title: "Unit 1: Basic Words",
+        topic: "Topic 1: Basic Words"
+    },
+    {
+        id: "t2u1",
+        title: "Unit 1: Introductions",
+        topic: "Topic 2: Basic Sentences and Phrases"
     }
+];
 
-    const xp = Number(saved.xp) || 0;
-    const streak = Number(saved.currentStreak) || 0;
-
-    const completedLessons = Array.isArray(saved.completedLessons)
-        ? saved.completedLessons
-        : [];
-
-    const percentage = Math.min(
-        100,
-        Math.round((completedLessons.length / 20) * 100)
-    );
-
-    document.getElementById("headerXP").textContent = xp;
-    document.getElementById("totalXP").textContent = xp;
-    document.getElementById("streak").textContent = streak;
-
-    document.getElementById("progressText").textContent = percentage + "%";
-    document.getElementById("progressLabel").textContent = percentage + "%";
-    document.getElementById("progressBar").style.width = percentage + "%";
+function getProgress() {
+    try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+            xp: 0,
+            currentStreak: 0,
+            completedLessons: []
+        };
+    } catch {
+        return {
+            xp: 0,
+            currentStreak: 0,
+            completedLessons: []
+        };
+    }
 }
 
-function resetEverything() {
-    const confirmed = confirm(
-        "Are you sure you want to reset everything?\n\nThis will delete your Jyutify XP, streak and completed lesson progress."
-    );
+let progress = getProgress();
 
-    if (!confirmed) {
+if (!Array.isArray(progress.completedLessons)) {
+    progress.completedLessons = [];
+}
+
+if (progress.completedLessons.includes("unit1-part1") &&
+    !progress.completedLessons.includes("t1u1")) {
+    progress.completedLessons.push("t1u1");
+}
+
+function saveProgress() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+}
+
+function isCompleted(id) {
+    return progress.completedLessons.includes(id);
+}
+
+function openLesson(id) {
+    window.location.href = "lesson.html?lesson=" + id;
+}
+
+function showTab(tab, button) {
+
+    document.getElementById("learnTab").classList.add("hidden");
+    document.getElementById("revisionTab").classList.add("hidden");
+    document.getElementById("progressTab").classList.add("hidden");
+
+    document.getElementById(tab + "Tab").classList.remove("hidden");
+
+    document.querySelectorAll(".tab").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    if (tab === "revision") {
+        renderRevision();
+    }
+
+    if (tab === "progress") {
+        renderProgress();
+    }
+}
+
+function renderRevision() {
+
+    const list = document.getElementById("revisionList");
+
+    const completedUnits = units.filter(unit => isCompleted(unit.id));
+
+    if (completedUnits.length === 0) {
+        list.innerHTML = `
+            <div class="empty">
+                <div class="empty-icon">📖</div>
+                <h3>Nothing to revise yet</h3>
+                <p>Complete your first lesson and it will appear here.</p>
+                <button class="secondary-button" onclick="showLearnFromRevision()">Start learning</button>
+            </div>
+        `;
         return;
     }
 
-    localStorage.removeItem(STORAGE_KEY);
+    list.innerHTML = completedUnits.map(unit => `
+        <div class="revision-card">
+            <div>
+                <h4>${unit.title}</h4>
+                <p>${unit.topic}</p>
+            </div>
 
-    loadProgress();
-
-    alert("Your Jyutify progress has been reset!");
+            <button class="unit-button completed" onclick="openLesson('${unit.id}')">
+                Practise again
+            </button>
+        </div>
+    `).join("");
 }
 
-loadProgress();
+function showLearnFromRevision() {
+    const buttons = document.querySelectorAll(".tab");
+    showTab("learn", buttons[0]);
+}
 
-window.addEventListener("focus", loadProgress);
+function renderProgress() {
+
+    const completedCount = units.filter(unit => isCompleted(unit.id)).length;
+    const percentage = Math.round((completedCount / totalUnits) * 100);
+
+    document.getElementById("progressSummary").textContent =
+        "You've earned " + progress.xp + " XP and completed " +
+        completedCount + " out of " + totalUnits + " available units.";
+
+    document.getElementById("progressTabFill").style.width = percentage + "%";
+    document.getElementById("progressTabPercent").textContent = percentage + "% complete";
+}
+
+function updateHomepage() {
+
+    const completedCount = units.filter(unit => isCompleted(unit.id)).length;
+    const percentage = Math.round((completedCount / totalUnits) * 100);
+
+    document.getElementById("xp").textContent = progress.xp || 0;
+    document.getElementById("streak").textContent = progress.currentStreak || 0;
+    document.getElementById("completed").textContent = completedCount;
+
+    document.getElementById("overallText").textContent =
+        "You've completed " + completedCount + " of " + totalUnits + " available units.";
+
+    document.getElementById("overallFill").style.width = percentage + "%";
+    document.getElementById("progressPercent").textContent = percentage + "% complete";
+
+    units.forEach(unit => {
+        const status = document.getElementById("status-" + unit.id);
+        const button = status.closest(".unit").querySelector("button");
+
+        if (isCompleted(unit.id)) {
+            status.textContent = "✓ Completed";
+            button.textContent = "Practise again";
+            button.classList.add("completed");
+        } else {
+            status.textContent = "Not started";
+            button.textContent = "Start →";
+            button.classList.remove("completed");
+        }
+    });
+
+    renderProgress();
+}
+
+function resetProgress() {
+
+    const confirmed = confirm(
+        "Are you sure you want to reset all your Jyutify progress? This cannot be undone."
+    );
+
+    if (!confirmed) return;
+
+    progress = {
+        xp: 0,
+        currentStreak: 0,
+        completedLessons: []
+    };
+
+    saveProgress();
+    updateHomepage();
+
+    alert("Your progress has been reset!");
+}
+
+updateHomepage();
+
 </script>
 
 </body>
