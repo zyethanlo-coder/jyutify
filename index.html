@@ -354,7 +354,7 @@ footer {
         <div class="stat">
             <div class="stat-icon">🏆</div>
             <div class="stat-number" id="completed">0</div>
-            <div class="stat-label">Units completed</div>
+            <div class="stat-label">Lessons completed</div>
         </div>
     </div>
 
@@ -443,18 +443,36 @@ footer {
                     <button class="unit-button" onclick="openLesson('t2u3')">Start →</button>
                 </div>
 
+                <div class="unit">
+                    <div class="unit-info">
+                        <h4>Unit 4: Jobs and Occupations – Part 1</h4>
+                        <p>Learn education vocabulary, different jobs and how to describe what you do.</p>
+                        <div class="unit-status" id="status-t2u4">Not started</div>
+                    </div>
+                    <button class="unit-button" onclick="openLesson('t2u4')">Start →</button>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-info">
+                        <h4>Unit 4: Jobs and Occupations – Part 2</h4>
+                        <p>Practise the vocabulary and sentence patterns from Part 1.</p>
+                        <div class="unit-status" id="status-t2u4p2">Not started</div>
+                    </div>
+                    <button class="unit-button" onclick="openLesson('t2u4p2')">Start →</button>
+                </div>
+
             </div>
         </div>
 
         <div class="panel">
             <h3>Overall course progress</h3>
-            <p id="overallText">You've completed 0 units so far.</p>
+            <p id="overallText">You've completed 0 lessons so far.</p>
             <div class="progress-bar">
                 <div class="progress-fill" id="overallFill"></div>
             </div>
             <div class="progress-label">
                 <span id="progressPercent">0% complete</span>
-                <span>4 units available</span>
+                <span>6 lessons available</span>
             </div>
         </div>
 
@@ -465,7 +483,7 @@ footer {
 
         <div class="panel">
             <h3>Keep everything fresh!</h3>
-            <p>Revisit any units you've completed. Mixed revision questions covering multiple units will be added next.</p>
+            <p>Revisit any lessons you've completed. Mixed revision questions covering multiple lessons will be added next.</p>
         </div>
 
         <div id="revisionList"></div>
@@ -476,7 +494,7 @@ footer {
 
         <div class="panel">
             <h3>Learning statistics</h3>
-            <p id="progressSummary">You haven't completed any units yet. Start your first lesson!</p>
+            <p id="progressSummary">You haven't completed any lessons yet. Start your first lesson!</p>
         </div>
 
         <div class="panel">
@@ -486,13 +504,13 @@ footer {
             </div>
             <div class="progress-label">
                 <span id="progressTabPercent">0%</span>
-                <span>4 available units</span>
+                <span>6 available lessons</span>
             </div>
         </div>
 
         <div class="panel">
             <h3>Reset your progress</h3>
-            <p>This will delete your XP, streak and completed units from this browser.</p>
+            <p>This will delete your XP, streak and completed lessons from this browser.</p>
             <button class="danger-button" onclick="resetProgress()">Reset everything</button>
         </div>
     </div>
@@ -504,7 +522,7 @@ footer {
 <script>
 
 const STORAGE_KEY = "jyutify_progress_v1";
-const totalUnits = 4;
+const totalUnits = 6;
 
 const units = [
     {
@@ -530,6 +548,18 @@ const units = [
         title: "Unit 3: Family and Friends",
         topic: "Topic 2: Basic Sentences and Phrases",
         description: "Talk about your family and friends and learn how to introduce people."
+    },
+    {
+        id: "t2u4",
+        title: "Unit 4: Jobs and Occupations - Part 1",
+        topic: "Topic 2: Basic Sentences and Phrases",
+        description: "Learn vocabulary for education and different jobs."
+    },
+    {
+        id: "t2u4p2",
+        title: "Unit 4: Jobs and Occupations - Part 2",
+        topic: "Topic 2: Basic Sentences and Phrases",
+        description: "Practise the vocabulary and sentence patterns from Part 1."
     }
 ];
 
@@ -585,7 +615,7 @@ function renderRecommendation() {
     if (!nextLesson) {
         container.innerHTML = `
             <div class="recommendation-label">🎉 Learning path complete</div>
-            <h3>You've completed every available unit!</h3>
+            <h3>You've completed every available lesson!</h3>
             <p>Excellent work. Keep practising your completed lessons while we add more Cantonese content.</p>
         `;
         return;
@@ -598,7 +628,8 @@ function renderRecommendation() {
     if (completedCount === 0) {
         description = "Start your Cantonese journey! " + description;
     } else {
-        description = "You've made progress. Now continue with " + description.charAt(0).toLowerCase() + description.slice(1);
+        description = "You've made progress. Now continue with " +
+            description.charAt(0).toLowerCase() + description.slice(1);
     }
 
     container.innerHTML = `
@@ -611,7 +642,6 @@ function renderRecommendation() {
     `;
 }
 
-// Expand and collapse individual topics
 function toggleTopic(topicId, button) {
     const content = document.getElementById(topicId);
     const isExpanded = button.getAttribute("aria-expanded") === "true";
@@ -683,7 +713,7 @@ function renderProgress() {
 
     document.getElementById("progressSummary").textContent =
         "You've earned " + progress.xp + " XP and completed " +
-        completedCount + " out of " + totalUnits + " available units.";
+        completedCount + " out of " + totalUnits + " available lessons.";
 
     document.getElementById("progressTabFill").style.width = percentage + "%";
     document.getElementById("progressTabPercent").textContent = percentage + "% complete";
@@ -698,7 +728,7 @@ function updateHomepage() {
     document.getElementById("completed").textContent = completedCount;
 
     document.getElementById("overallText").textContent =
-        "You've completed " + completedCount + " of " + totalUnits + " available units.";
+        "You've completed " + completedCount + " of " + totalUnits + " available lessons.";
 
     document.getElementById("overallFill").style.width = percentage + "%";
     document.getElementById("progressPercent").textContent = percentage + "% complete";
