@@ -1003,50 +1003,40 @@ async function playAnswerSound(correct) {
         const AudioContextClass =
             window.AudioContext || window.webkitAudioContext;
 
-        if (!AudioContextClass) {
-            console.log("Audio is not supported by this browser.");
-            return;
-        }
+        if (!AudioContextClass) return;
 
         if (!answerAudioContext) {
             answerAudioContext = new AudioContextClass();
         }
 
-        if (answerAudioContext.state === "suspended") {
-            await answerAudioContext.resume();
-        }
-
         if (answerAudioContext.state !== "running") {
-            console.log("Audio context is not running.");
-            return;
+            await answerAudioContext.resume();
         }
 
         const oscillator = answerAudioContext.createOscillator();
         const gain = answerAudioContext.createGain();
 
-        oscillator.connect(gain);
-        gain.connect(answerAudioContext.destination);
+        oscillator.type = "sine";
 
         const now = answerAudioContext.currentTime;
 
-        if (correct) {
-            // Higher two-tone sound for correct answers.
-            oscillator.frequency.setValueAtTime(660, now);
-            oscillator.frequency.setValueAtTime(880, now + 0.12);
-        } else {
-            // Lower two-tone sound for incorrect answers.
-            oscillator.frequency.setValueAtTime(280, now);
-            oscillator.frequency.setValueAtTime(200, now + 0.12);
-        }
+        oscillator.frequency.setValueAtTime(
+            correct ? 660 : 280, now
+        );
 
-        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(
+            correct ? 880 : 200, now + 0.12
+        );
 
         gain.gain.setValueAtTime(0.001, now);
-        gain.gain.linearRampToValueAtTime(0.15, now + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        gain.gain.linearRampToValueAtTime(0.2, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+
+        oscillator.connect(gain);
+        gain.connect(answerAudioContext.destination);
 
         oscillator.start(now);
-        oscillator.stop(now + 0.3);
+        oscillator.stop(now + 0.35);
 
     } catch (error) {
         console.error("Answer sound failed:", error);
