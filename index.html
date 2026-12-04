@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -156,10 +157,7 @@ header {
     box-shadow: 0 2px 9px rgba(0,0,0,0.04);
 }
 
-.unit.locked {
-    opacity: 0.72;
-}
-
+.unit.locked { opacity: 0.72; }
 .unit-info { flex: 1; }
 .unit-info h4 { font-size: 17px; margin-bottom: 6px; }
 .unit-info p { color: #718076; font-size: 13px; line-height: 1.4; }
@@ -171,9 +169,7 @@ header {
     margin-top: 8px;
 }
 
-.unit-status.locked-status {
-    color: #89948c;
-}
+.unit-status.locked-status { color: #89948c; }
 
 .unit-button {
     background: #16834a;
@@ -372,6 +368,89 @@ header {
     margin-top: 3px;
 }
 
+/* SENTENCE COURSE */
+
+.sentence-intro {
+    background: #eaf5ed;
+    border: 1px solid #d3e9d9;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 22px;
+}
+
+.sentence-intro h3 {
+    color: #16834a;
+    margin-bottom: 8px;
+}
+
+.sentence-intro p {
+    color: #637268;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.sentence-progress-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 9px rgba(0,0,0,0.04);
+}
+
+.sentence-progress-card h3 { margin-bottom: 8px; }
+
+.sentence-progress-card p {
+    color: #718076;
+    font-size: 13px;
+}
+
+.sentence-xp {
+    color: #16834a;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.sentence-card {
+    background: white;
+    border-radius: 15px;
+    padding: 19px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 2px 9px rgba(0,0,0,0.04);
+}
+
+.sentence-card.locked { opacity: 0.7; }
+.sentence-card-info { flex: 1; }
+.sentence-card-info h4 { margin-bottom: 6px; }
+.sentence-card-info p {
+    color: #718076;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.sentence-status {
+    color: #16834a;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.sentence-status.locked-status { color: #89948c; }
+
+.sentence-card .unit-button:disabled {
+    background: #e5eae6;
+    color: #89948c;
+}
+
+.sentence-section-heading {
+    margin: 25px 0 13px;
+    font-size: 18px;
+}
+
 footer {
     text-align: center;
     color: #91a096;
@@ -383,13 +462,15 @@ footer {
     .stats { gap: 8px; }
     .stat { padding: 14px 5px; }
     .stat-number { font-size: 19px; }
-    .tab { font-size: 12px; }
+    .tab { font-size: 11px; padding: 12px 2px; }
     .unit { padding: 15px; }
     .unit-button { padding: 11px; font-size: 12px; }
     .topic-heading h3 { font-size: 16px; }
     .topic-number { font-size: 10px; padding: 5px 8px; }
     .checkpoint { padding: 15px; }
     .checkpoint .unit-button { padding: 10px; }
+    .sentence-card { padding: 15px; }
+    .sentence-card .unit-button { padding: 10px; }
 }
 </style>
 </head>
@@ -443,9 +524,12 @@ footer {
 
     <div class="tabs">
         <button class="tab active" onclick="showTab('learn', this)">📚 Learn</button>
+        <button class="tab" onclick="showTab('sentences', this)">🧩 Sentences</button>
         <button class="tab" onclick="showTab('revision', this)">🔄 Revision</button>
         <button class="tab" onclick="showTab('progress', this)">📊 Progress</button>
     </div>
+
+    <!-- LEARN TAB -->
 
     <div id="learnTab">
 
@@ -469,6 +553,49 @@ footer {
 
     </div>
 
+    <!-- SENTENCES TAB -->
+
+    <div id="sentencesTab" class="hidden">
+
+        <h2 class="section-title">Sentence practice 🧩</h2>
+
+        <div class="sentence-intro">
+            <h3>Build your own Cantonese sentences!</h3>
+            <p>
+                Move beyond individual vocabulary and learn how to put
+                Cantonese words together naturally. Work through each
+                lesson to develop your grammar and sentence-building skills.
+            </p>
+        </div>
+
+        <div class="sentence-progress-card">
+            <h3>Your sentence course progress</h3>
+            <p id="sentenceProgressText">0 of 10 sentence lessons completed.</p>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="sentenceProgressFill"></div>
+            </div>
+
+            <div class="progress-label">
+                <span id="sentenceProgressPercent">0% complete</span>
+                <span>10 lessons</span>
+            </div>
+
+            <div class="sentence-xp" id="sentenceXPDisplay">
+                ⭐ 0 sentence XP earned
+            </div>
+        </div>
+
+        <div class="recommendation" id="sentenceRecommendation"></div>
+
+        <h3 class="sentence-section-heading">Your sentence lessons</h3>
+
+        <div id="sentenceLessonsList"></div>
+
+    </div>
+
+    <!-- REVISION TAB -->
+
     <div id="revisionTab" class="hidden">
         <h2 class="section-title">Revision centre 🔄</h2>
 
@@ -480,9 +607,14 @@ footer {
         <h3 class="section-title">Completed lessons</h3>
         <div id="revisionList"></div>
 
+        <h3 class="section-title">Completed sentence lessons</h3>
+        <div id="sentenceRevisionList"></div>
+
         <h3 class="section-title">Revision checkpoints</h3>
         <div id="checkpointRevisionList"></div>
     </div>
+
+    <!-- PROGRESS TAB -->
 
     <div id="progressTab" class="hidden">
         <h2 class="section-title">Your progress 📊</h2>
@@ -501,6 +633,11 @@ footer {
                 <span id="progressTabPercent">0%</span>
                 <span id="progressTabAvailable">0 available lessons</span>
             </div>
+        </div>
+
+        <div class="panel">
+            <h3>Sentence course</h3>
+            <p id="sentenceStatsSummary">0 of 10 sentence lessons completed.</p>
         </div>
 
         <div class="panel">
@@ -523,7 +660,6 @@ let testerMode = localStorage.getItem(TESTER_MODE_KEY) === "true";
 
 
 /* COURSE CONTENT */
-
 
 const topics = [
     {
@@ -587,13 +723,8 @@ const topics = [
                 title: "Topic 2 Revision 1",
                 description: "Review Topics 1 and 2, including greetings, introductions, family, jobs and hobbies.",
                 requiredLessons: [
-                    "t2u1",
-                    "t2u2",
-                    "t2u3",
-                    "t2u4",
-                    "t2u4p2",
-                    "t2u5",
-                    "t2u5p2"
+                    "t2u1", "t2u2", "t2u3", "t2u4",
+                    "t2u4p2", "t2u5", "t2u5p2"
                 ]
             }
         ]
@@ -647,13 +778,8 @@ const topics = [
                 title: "Topic 3 Revision 1",
                 description: "Review time, dates, days of the week, frequency and making plans.",
                 requiredLessons: [
-                    "t3u1",
-                    "t3u2",
-                    "t3u3",
-                    "t3u4",
-                    "t3u5",
-                    "t3u6",
-                    "t3u7"
+                    "t3u1", "t3u2", "t3u3", "t3u4",
+                    "t3u5", "t3u6", "t3u7"
                 ]
             }
         ]
@@ -707,19 +833,69 @@ const topics = [
                 title: "Topic 4 Revision 1",
                 description: "Review food, drinks, ordering, meals, tastes, shopping and food conversations.",
                 requiredLessons: [
-                    "t4u1",
-                    "t4u2",
-                    "t4u3",
-                    "t4u4",
-                    "t4u5",
-                    "t4u6",
-                    "t4u7"
+                    "t4u1", "t4u2", "t4u3", "t4u4",
+                    "t4u5", "t4u6", "t4u7"
                 ]
             }
         ]
     }
 ];
 
+
+/* SENTENCE COURSE CONTENT */
+
+const sentenceLessons = [
+    {
+        id: "s1",
+        title: "S1: Basic Sentence Structure",
+        description: "Understand how simple Cantonese sentences are put together."
+    },
+    {
+        id: "s2",
+        title: "S2: Subject, Verb and Object",
+        description: "Learn how to say who does what, and to whom."
+    },
+    {
+        id: "s3",
+        title: "S3: Making Negative Sentences",
+        description: "Learn how to use 唔 to say that you don't do or like something."
+    },
+    {
+        id: "s4",
+        title: "S4: Asking Questions",
+        description: "Learn how to ask questions using 嗎, 呢 and common question patterns."
+    },
+    {
+        id: "s5",
+        title: "S5: Describing Things",
+        description: "Use adjectives to describe people, objects, places and food."
+    },
+    {
+        id: "s6",
+        title: "S6: Possession and 嘅",
+        description: "Learn how to show ownership and describe relationships between things."
+    },
+    {
+        id: "s7",
+        title: "S7: Location and Existence",
+        description: "Talk about where people and objects are."
+    },
+    {
+        id: "s8",
+        title: "S8: Time in Sentences",
+        description: "Put times and days into natural Cantonese sentences."
+    },
+    {
+        id: "s9",
+        title: "S9: Likes and Preferences",
+        description: "Express what you like, dislike, want and prefer."
+    },
+    {
+        id: "s10",
+        title: "S10: Combining Sentences",
+        description: "Combine ideas to create longer, more natural sentences."
+    }
+];
 
 
 /* PROGRESS */
@@ -729,13 +905,17 @@ function getProgress() {
         return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
             xp: 0,
             currentStreak: 0,
-            completedLessons: []
+            completedLessons: [],
+            sentenceXP: 0,
+            completedSentences: []
         };
     } catch {
         return {
             xp: 0,
             currentStreak: 0,
-            completedLessons: []
+            completedLessons: [],
+            sentenceXP: 0,
+            completedSentences: []
         };
     }
 }
@@ -744,6 +924,18 @@ let progress = getProgress();
 
 if (!Array.isArray(progress.completedLessons)) {
     progress.completedLessons = [];
+}
+
+if (!Array.isArray(progress.completedSentences)) {
+    progress.completedSentences = [];
+}
+
+if (typeof progress.sentenceXP !== "number") {
+    progress.sentenceXP = 0;
+}
+
+if (typeof progress.xp !== "number") {
+    progress.xp = 0;
 }
 
 if (
@@ -761,16 +953,22 @@ function isCompleted(id) {
     return progress.completedLessons.includes(id);
 }
 
+function isSentenceCompleted(id) {
+    return progress.completedSentences.includes(id);
+}
+
+function getTotalXP() {
+    return progress.xp + progress.sentenceXP;
+}
+
 
 /* TOPIC UNLOCKING */
 
 function isTopicUnlocked(topicIndex) {
-    // Tester mode unlocks every topic.
     if (testerMode || topicIndex === 0) {
         return true;
     }
 
-    // A topic unlocks when every lesson in the previous topic is complete.
     const previousTopic = topics[topicIndex - 1];
 
     return previousTopic.lessons.every(lesson =>
@@ -797,6 +995,7 @@ const checkpoints = topics.flatMap(topic =>
 );
 
 const totalUnits = units.length;
+const totalLessons = totalUnits + sentenceLessons.length;
 
 
 /* CHECKPOINT UNLOCKING */
@@ -814,10 +1013,33 @@ function getNextCheckpoint() {
 }
 
 
+/* SENTENCE UNLOCKING */
+
+function isSentenceUnlocked(index) {
+    if (testerMode || index === 0) {
+        return true;
+    }
+
+    return isSentenceCompleted(sentenceLessons[index - 1].id);
+}
+
+function getNextSentenceLesson() {
+    for (let i = 0; i < sentenceLessons.length; i++) {
+        if (
+            isSentenceUnlocked(i) &&
+            !isSentenceCompleted(sentenceLessons[i].id)
+        ) {
+            return sentenceLessons[i];
+        }
+    }
+
+    return null;
+}
+
+
 /* NAVIGATION */
 
 function openLesson(id) {
-    // Check whether this is a checkpoint.
     const checkpoint = checkpoints.find(item => item.id === id);
 
     if (checkpoint) {
@@ -830,7 +1052,6 @@ function openLesson(id) {
         return;
     }
 
-    // Check which topic contains this lesson.
     const topicIndex = topics.findIndex(topic =>
         topic.lessons.some(lesson => lesson.id === id)
     );
@@ -847,6 +1068,22 @@ function openLesson(id) {
     }
 
     window.location.href = "lesson.html?lesson=" + encodeURIComponent(id);
+}
+
+function openSentenceLesson(id) {
+    const index = sentenceLessons.findIndex(lesson => lesson.id === id);
+
+    if (index === -1) {
+        alert("This sentence lesson could not be found.");
+        return;
+    }
+
+    if (!isSentenceUnlocked(index)) {
+        alert("🔒 Complete the previous sentence lesson to unlock this one.");
+        return;
+    }
+
+    window.location.href = "sentence.html?lesson=" + encodeURIComponent(id);
 }
 
 function getNextLesson() {
@@ -1008,7 +1245,7 @@ function renderRecommendation() {
     if (!nextLesson) {
         container.innerHTML = `
             <div class="recommendation-label">🎉 Learning path complete</div>
-            <h3>You've completed every available lesson!</h3>
+            <h3>You've completed every available vocabulary lesson!</h3>
             <p>Excellent work. Keep practising your completed lessons while we add more Cantonese content.</p>
         `;
         return;
@@ -1036,6 +1273,94 @@ function renderRecommendation() {
 }
 
 
+/* SENTENCE COURSE DISPLAY */
+
+function renderSentences() {
+    const completedCount = sentenceLessons.filter(lesson =>
+        isSentenceCompleted(lesson.id)
+    ).length;
+
+    const percentage = Math.round(
+        (completedCount / sentenceLessons.length) * 100
+    );
+
+    document.getElementById("sentenceProgressText").textContent =
+        completedCount + " of " + sentenceLessons.length +
+        " sentence lessons completed.";
+
+    document.getElementById("sentenceProgressFill").style.width =
+        percentage + "%";
+
+    document.getElementById("sentenceProgressPercent").textContent =
+        percentage + "% complete";
+
+    document.getElementById("sentenceXPDisplay").textContent =
+        "⭐ " + progress.sentenceXP + " sentence XP earned";
+
+    const nextLesson = getNextSentenceLesson();
+    const recommendation = document.getElementById("sentenceRecommendation");
+
+    if (nextLesson) {
+        recommendation.innerHTML = `
+            <div class="recommendation-label">⭐ Recommended next sentence lesson</div>
+            <h3>${nextLesson.title}</h3>
+            <p>${nextLesson.description}</p>
+            <button class="unit-button" onclick="openSentenceLesson('${nextLesson.id}')">
+                Start sentence lesson →
+            </button>
+        `;
+    } else {
+        recommendation.innerHTML = `
+            <div class="recommendation-label">🎉 Sentence course complete!</div>
+            <h3>You've completed all 10 sentence lessons!</h3>
+            <p>Excellent work. Keep practising to make your Cantonese sentences more natural.</p>
+        `;
+    }
+
+    document.getElementById("sentenceLessonsList").innerHTML =
+        sentenceLessons.map((lesson, index) => {
+
+            const unlocked = isSentenceUnlocked(index);
+            const completed = isSentenceCompleted(lesson.id);
+
+            let status = "Not started";
+
+            if (completed) {
+                status = "✓ Completed";
+            } else if (!unlocked) {
+                status = "🔒 Complete the previous lesson to unlock";
+            } else {
+                status = "⭐ Ready to start";
+            }
+
+            return `
+                <div class="sentence-card ${!unlocked ? "locked" : ""}">
+                    <div class="sentence-card-info">
+                        <h4>${lesson.title}</h4>
+                        <p>${lesson.description}</p>
+                        <div class="sentence-status ${!unlocked ? "locked-status" : ""}">
+                            ${status}
+                        </div>
+                    </div>
+
+                    <button
+                        class="unit-button ${completed && unlocked ? "completed" : ""}"
+                        onclick="openSentenceLesson('${lesson.id}')"
+                        ${!unlocked ? "disabled" : ""}>
+                        ${
+                            !unlocked
+                                ? "🔒 Locked"
+                                : completed
+                                    ? "Practise again"
+                                    : "Start →"
+                        }
+                    </button>
+                </div>
+            `;
+        }).join("");
+}
+
+
 /* TOPIC COLLAPSING */
 
 function toggleTopic(topicId, button) {
@@ -1056,6 +1381,7 @@ function toggleTopic(topicId, button) {
 
 function showTab(tab, button) {
     document.getElementById("learnTab").classList.add("hidden");
+    document.getElementById("sentencesTab").classList.add("hidden");
     document.getElementById("revisionTab").classList.add("hidden");
     document.getElementById("progressTab").classList.add("hidden");
 
@@ -1067,6 +1393,7 @@ function showTab(tab, button) {
 
     button.classList.add("active");
 
+    if (tab === "sentences") renderSentences();
     if (tab === "revision") renderRevision();
     if (tab === "progress") renderProgress();
 }
@@ -1076,6 +1403,7 @@ function showTab(tab, button) {
 
 function renderRevision() {
     const list = document.getElementById("revisionList");
+    const sentenceList = document.getElementById("sentenceRevisionList");
     const checkpointList = document.getElementById("checkpointRevisionList");
 
     const completedUnits = units.filter(unit => isCompleted(unit.id));
@@ -1085,7 +1413,7 @@ function renderRevision() {
             <div class="empty">
                 <div class="empty-icon">📖</div>
                 <h3>Nothing to revise yet</h3>
-                <p>Complete your first lesson and it will appear here.</p>
+                <p>Complete your first vocabulary lesson and it will appear here.</p>
                 <button class="secondary-button" onclick="showLearnFromRevision()">Start learning</button>
             </div>
         `;
@@ -1097,6 +1425,33 @@ function renderRevision() {
                     <p>${unit.topic}</p>
                 </div>
                 <button class="unit-button completed" onclick="openLesson('${unit.id}')">
+                    Practise again
+                </button>
+            </div>
+        `).join("");
+    }
+
+    const completedSentences = sentenceLessons.filter(lesson =>
+        isSentenceCompleted(lesson.id)
+    );
+
+    if (completedSentences.length === 0) {
+        sentenceList.innerHTML = `
+            <div class="empty">
+                <div class="empty-icon">🧩</div>
+                <h3>No sentence lessons completed yet</h3>
+                <p>Complete a sentence lesson and it will appear here.</p>
+                <button class="secondary-button" onclick="showSentencesFromRevision()">Start sentence practice</button>
+            </div>
+        `;
+    } else {
+        sentenceList.innerHTML = completedSentences.map(lesson => `
+            <div class="revision-card">
+                <div>
+                    <h4>${lesson.title}</h4>
+                    <p>${lesson.description}</p>
+                </div>
+                <button class="unit-button completed" onclick="openSentenceLesson('${lesson.id}')">
                     Practise again
                 </button>
             </div>
@@ -1135,44 +1490,76 @@ function showLearnFromRevision() {
     showTab("learn", buttons[0]);
 }
 
+function showSentencesFromRevision() {
+    const buttons = document.querySelectorAll(".tab");
+    showTab("sentences", buttons[1]);
+}
+
 
 /* PROGRESS */
 
 function renderProgress() {
-    const completedCount = units.filter(unit => isCompleted(unit.id)).length;
-    const percentage = Math.round((completedCount / totalUnits) * 100);
+    const completedVocabulary = units.filter(unit =>
+        isCompleted(unit.id)
+    ).length;
+
+    const completedSentences = sentenceLessons.filter(lesson =>
+        isSentenceCompleted(lesson.id)
+    ).length;
+
+    const completedCount = completedVocabulary + completedSentences;
+    const percentage = Math.round((completedCount / totalLessons) * 100);
 
     document.getElementById("progressSummary").textContent =
-        "You've earned " + progress.xp + " XP and completed " +
-        completedCount + " out of " + totalUnits + " available lessons.";
+        "You've earned " + getTotalXP() + " total XP and completed " +
+        completedCount + " out of " + totalLessons + " available lessons. " +
+        completedVocabulary + " vocabulary lessons and " +
+        completedSentences + " sentence lessons.";
 
     document.getElementById("progressTabFill").style.width = percentage + "%";
     document.getElementById("progressTabPercent").textContent = percentage + "% complete";
+
     document.getElementById("progressTabAvailable").textContent =
-        totalUnits + " available lessons";
+        totalLessons + " available lessons";
+
+    document.getElementById("sentenceStatsSummary").textContent =
+        completedSentences + " of " + sentenceLessons.length +
+        " sentence lessons completed. You've earned " +
+        progress.sentenceXP + " sentence XP.";
 }
 
 
 /* HOMEPAGE UPDATE */
 
 function updateHomepage() {
-    const completedCount = units.filter(unit => isCompleted(unit.id)).length;
-    const percentage = Math.round((completedCount / totalUnits) * 100);
+    const completedVocabulary = units.filter(unit =>
+        isCompleted(unit.id)
+    ).length;
 
-    document.getElementById("xp").textContent = progress.xp || 0;
+    const completedSentences = sentenceLessons.filter(lesson =>
+        isSentenceCompleted(lesson.id)
+    ).length;
+
+    const completedCount = completedVocabulary + completedSentences;
+    const percentage = Math.round((completedCount / totalLessons) * 100);
+
+    document.getElementById("xp").textContent = getTotalXP();
     document.getElementById("streak").textContent = progress.currentStreak || 0;
     document.getElementById("completed").textContent = completedCount;
 
     document.getElementById("overallText").textContent =
-        "You've completed " + completedCount + " of " + totalUnits + " available lessons.";
+        "You've completed " + completedCount + " of " +
+        totalLessons + " available lessons.";
 
     document.getElementById("overallFill").style.width = percentage + "%";
     document.getElementById("progressPercent").textContent = percentage + "% complete";
+
     document.getElementById("availableLessons").textContent =
-        totalUnits + " lessons available";
+        totalLessons + " lessons available";
 
     renderTopics();
     renderRecommendation();
+    renderSentences();
     renderProgress();
 }
 
@@ -1188,12 +1575,12 @@ function runSearchCommand() {
     if (command === "JYUTIFY-TESTER") {
         testerMode = true;
         localStorage.setItem(TESTER_MODE_KEY, "true");
-        message.textContent = "✓ Tester mode activated! All topics unlocked.";
+        message.textContent = "✓ Tester mode activated! All lessons unlocked.";
 
     } else if (command === "JYUTIFY-LOCK") {
         testerMode = false;
         localStorage.removeItem(TESTER_MODE_KEY);
-        message.textContent = "🔒 Tester mode disabled. Normal topic locks restored.";
+        message.textContent = "🔒 Tester mode disabled. Normal lesson locks restored.";
 
     } else {
         message.textContent = "Command not recognised: " + command;
@@ -1223,7 +1610,9 @@ function resetProgress() {
         xp: 0,
         currentStreak: 0,
         lastActiveDate: null,
-        completedLessons: []
+        completedLessons: [],
+        sentenceXP: 0,
+        completedSentences: []
     };
 
     saveProgress();
@@ -1235,6 +1624,7 @@ function resetProgress() {
 
 /* START */
 
+saveProgress();
 updateHomepage();
 
 </script>
