@@ -1,14 +1,14 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
 
-\<html lang="en">
-\<head>
-\<meta charset="UTF-8">
-\<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-\<title>Jyutify - Custom Topics\</title>
+<title>Jyutify - Custom Topics</title>
 
-\<style>
-\* {
+<style>
+* {
 &#x20;   margin: 0;
 &#x20;   padding: 0;
 &#x20;   box-sizing: border-box;
@@ -47,7 +47,7 @@ header {
 &#x20;   border-radius: 9px;
 }
 
-.back-button\:hover {
+.back-button:hover {
 &#x20;   background: #cf5555;
 }
 
@@ -108,7 +108,7 @@ header {
 &#x20;   transition: 0.2s;
 }
 
-.lesson-card\:hover {
+.lesson-card:hover {
 &#x20;   transform: translateY(-3px);
 &#x20;   box-shadow: 0 5px 14px rgba(143, 37, 37, 0.12);
 }
@@ -150,7 +150,7 @@ header {
 &#x20;   font-weight: bold;
 }
 
-.lesson-button\:hover {
+.lesson-button:hover {
 &#x20;   background: #812323;
 }
 
@@ -196,7 +196,7 @@ input, textarea, select {
 &#x20;   background: white;
 }
 
-input\:focus, textarea\:focus, select\:focus {
+input:focus, textarea:focus, select:focus {
 &#x20;   outline: 2px solid #d77b7b;
 &#x20;   border-color: #a52f2f;
 }
@@ -217,11 +217,11 @@ textarea {
 &#x20;   cursor: pointer;
 }
 
-.submit-button\:hover {
+.submit-button:hover {
 &#x20;   background: #812323;
 }
 
-.submit-button\:disabled {
+.submit-button:disabled {
 &#x20;   opacity: 0.6;
 &#x20;   cursor: not-allowed;
 }
@@ -264,20 +264,20 @@ footer {
 &#x20;       padding: 20px;
 &#x20;   }
 }
-\</style>
+</style>
 
-\</head>
+</head>
 
-\<body>
+<body>
 
-\<header>
-&#x20;   \<div class="header-content">
-&#x20;       \<div class="logo">Jyutify\</div>
-&#x20;       \<a class="back-button" href="../index.html">← Home\</a>
-&#x20;   \</div>
-\</header>
+<header>
+&#x20;   <div class="header-content">
+&#x20;       <div class="logo">Jyutify</div>
+&#x20;       <a class="back-button" href="../index.html">← Home</a>
+&#x20;   </div>
+</header>
 
-\<main class="container">
+<main class="container">
 
 ```
 <div class="intro">
@@ -364,14 +364,14 @@ footer {
 </section>
 ```
 
-\</main>
+</main>
 
-\<footer>
+<footer>
 &#x20;   Jyutify · Learn Cantonese your way.
-\</footer>
+</footer>
 
-\<script src="[https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2](https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2)">\</script>
+<script src="[https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2](https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2)"></script>
 
-\<script>  // SUPABASE CONNECTION  const SUPABASE_URL = "[https://bzndnaullzpsnrkcsfse.supabase.co](https://bzndnaullzpsnrkcsfse.supabase.co)";  const SUPABASE_KEY = "sb_publishable_VKt-W4fnWBSRvL8_ztSlkg_V5IIermd";  const supabaseClient = window\.supabase.createClient(     SUPABASE_URL,     SUPABASE_KEY );   // LOAD PUBLISHED CUSTOM LESSONS  async function loadCustomLessons() {      const lessonList = document.getElementById("lessonList");      try {          const { data, error } = await supabaseClient             .from("custom_lessons")             .select("id, title, description, category, lesson_url")             .eq("is_published", true)             .order("created_at", { ascending: false });          if (error) {             throw error;         }          if (!data || data.length === 0) {              lessonList.innerHTML = \`                 \<div class="empty-state">                     \<div class="icon">📖\</div>                     \<h3>No custom lessons yet\</h3>                     \<p>Approved and published custom topics will appear here.\</p>                 \</div>             \`;              return;         }          lessonList.innerHTML = "";         lessonList.className = "lesson-list";          data.forEach(lesson => {              const card = document.createElement("article");             card.className = "lesson-card";              const category = document.createElement("span");             category.className = "lesson-category";             category.textContent = lesson.category;              const title = document.createElement("h3");             title.textContent = lesson.title;              const description = document.createElement("p");             description.textContent = lesson.description;              const button = document.createElement("a");             button.className = "lesson-button";             button.textContent = "Start Learning →";              // Only allow links to this website.             try {                  const lessonURL = new URL(                     lesson.lesson_url,                     window\.location.href                 );                  if (lessonURL.origin !== window\.location.origin) {                     throw new Error("Invalid lesson link");                 }                  button.href = lessonURL.href;              } catch (error) {                  console.error("Invalid lesson link:", error);                 button.textContent = "Lesson unavailable";                 button.style.opacity = "0.5";                 button.style.pointerEvents = "none";              }              card.appendChild(category);             card.appendChild(title);             card.appendChild(description);             card.appendChild(button);              lessonList.appendChild(card);          });      } catch (error) {          console.error("Could not load custom lessons:", error);          lessonList.className = "empty-state";          lessonList.innerHTML = \`             \<div class="icon">⚠️\</div>             \<h3>Couldn't load lessons\</h3>             \<p>Please refresh the page and try again.\</p>         \`;      }  }   // FORM SUBMISSION  const form = document.getElementById("requestForm"); const submitButton = document.getElementById("submitButton"); const message = document.getElementById("message");  form.addEventListener("submit", async function(event) {      event.preventDefault();      const topicName = document.getElementById("topic").value.trim();     const category = document.getElementById("category").value;     const description = document.getElementById("description").value.trim();      if (!topicName || !category || !description) {         showMessage("Please complete every field.", "error");         return;     }      submitButton.disabled = true;     submitButton.textContent = "Submitting...";      message.className = "notice";     message.textContent = "";      try {          const { error } = await supabaseClient             .from("topic_requests")             .insert([                 {                     topic_name: topicName,                     category: category,                     description: description                 }             ]);          if (error) {             throw error;         }          showMessage(             "🎉 Your topic request has been submitted successfully! Thank you for helping improve Jyutify.",             "success"         );          form.reset();      } catch (error) {          console.error("Submission error:", error);          showMessage(             "Something went wrong. Your request could not be submitted. Please try again.",             "error"         );      }      submitButton.disabled = false;     submitButton.textContent = "Submit Topic Request";  });   function showMessage(text, type) {      message.textContent = text;     message.className = "notice " + type;  }   // START  loadCustomLessons();  \</script>
+<script>  // SUPABASE CONNECTION  const SUPABASE_URL = "[https://bzndnaullzpsnrkcsfse.supabase.co](https://bzndnaullzpsnrkcsfse.supabase.co)";  const SUPABASE_KEY = "sb_publishable_VKt-W4fnWBSRvL8_ztSlkg_V5IIermd";  const supabaseClient = window.supabase.createClient(     SUPABASE_URL,     SUPABASE_KEY );   // LOAD PUBLISHED CUSTOM LESSONS  async function loadCustomLessons() {      const lessonList = document.getElementById("lessonList");      try {          const { data, error } = await supabaseClient             .from("custom_lessons")             .select("id, title, description, category, lesson_url")             .eq("is_published", true)             .order("created_at", { ascending: false });          if (error) {             throw error;         }          if (!data || data.length === 0) {              lessonList.innerHTML = `                 <div class="empty-state">                     <div class="icon">📖</div>                     <h3>No custom lessons yet</h3>                     <p>Approved and published custom topics will appear here.</p>                 </div>             `;              return;         }          lessonList.innerHTML = "";         lessonList.className = "lesson-list";          data.forEach(lesson => {              const card = document.createElement("article");             card.className = "lesson-card";              const category = document.createElement("span");             category.className = "lesson-category";             category.textContent = lesson.category;              const title = document.createElement("h3");             title.textContent = lesson.title;              const description = document.createElement("p");             description.textContent = lesson.description;              const button = document.createElement("a");             button.className = "lesson-button";             button.textContent = "Start Learning →";              // Only allow links to this website.             try {                  const lessonURL = new URL(                     lesson.lesson_url,                     window.location.href                 );                  if (lessonURL.origin !== window.location.origin) {                     throw new Error("Invalid lesson link");                 }                  button.href = lessonURL.href;              } catch (error) {                  console.error("Invalid lesson link:", error);                 button.textContent = "Lesson unavailable";                 button.style.opacity = "0.5";                 button.style.pointerEvents = "none";              }              card.appendChild(category);             card.appendChild(title);             card.appendChild(description);             card.appendChild(button);              lessonList.appendChild(card);          });      } catch (error) {          console.error("Could not load custom lessons:", error);          lessonList.className = "empty-state";          lessonList.innerHTML = `             <div class="icon">⚠️</div>             <h3>Couldn't load lessons</h3>             <p>Please refresh the page and try again.</p>         `;      }  }   // FORM SUBMISSION  const form = document.getElementById("requestForm"); const submitButton = document.getElementById("submitButton"); const message = document.getElementById("message");  form.addEventListener("submit", async function(event) {      event.preventDefault();      const topicName = document.getElementById("topic").value.trim();     const category = document.getElementById("category").value;     const description = document.getElementById("description").value.trim();      if (!topicName || !category || !description) {         showMessage("Please complete every field.", "error");         return;     }      submitButton.disabled = true;     submitButton.textContent = "Submitting...";      message.className = "notice";     message.textContent = "";      try {          const { error } = await supabaseClient             .from("topic_requests")             .insert([                 {                     topic_name: topicName,                     category: category,                     description: description                 }             ]);          if (error) {             throw error;         }          showMessage(             "🎉 Your topic request has been submitted successfully! Thank you for helping improve Jyutify.",             "success"         );          form.reset();      } catch (error) {          console.error("Submission error:", error);          showMessage(             "Something went wrong. Your request could not be submitted. Please try again.",             "error"         );      }      submitButton.disabled = false;     submitButton.textContent = "Submit Topic Request";  });   function showMessage(text, type) {      message.textContent = text;     message.className = "notice " + type;  }   // START  loadCustomLessons();  </script>
 
-\</body> \</html>
+</body> </html>
