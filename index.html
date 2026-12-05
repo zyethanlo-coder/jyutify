@@ -1751,7 +1751,13 @@ function showTab(tab, button) {
     if (tab === "revision") renderRevision();
     if (tab === "progress") renderProgress();
 }
+function comingSoon(section) {
+    alert(section + " is coming soon! We'll build this section later.");
+}
 
+function showProgressFromSidebar() {
+    showTab("progress", null);
+}
 
 /* REVISION CENTRE */
 
