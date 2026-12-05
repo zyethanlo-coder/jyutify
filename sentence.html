@@ -668,6 +668,11 @@ function loadLesson() {
     const script = document.createElement("script");
 
     script.src = "sentences/" + lessonId + ".js";
+    if (lessonId === "s1s5r1") {
+        document.getElementById("progressText").textContent = "Revision";
+        startQuiz();
+        return;
+    }
 
     script.onload = function() {
         if (
@@ -852,14 +857,18 @@ function startQuiz() {
         return;
     }
 
-    questions = shuffle([...sentenceData.questionPlan]);
+    if (lessonId === "s1s5r1") {
+        questions = [...sentenceData.questionPlan];
+    } else {
+        questions = shuffle([...sentenceData.questionPlan]);
+    }
+
     reviewQueue = [];
     questionIndex = 0;
     quizXP = 0;
 
     renderQuestion();
 }
-
 function shuffle(array) {
     const copy = [...array];
 
