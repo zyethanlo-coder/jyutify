@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jyutify - Learn Cantonese</title>
@@ -692,15 +693,39 @@ footer {
         margin-left: 12px;
     }
 }
+body.auth-checking {
+    visibility: hidden;
+}
+
+body.auth-ready {
+    visibility: visible;
+}
 </style>
 </head>
 
-<body>
+<body class="auth-checking">
 
 <header>
     <div class="header-content">
         <div class="logo">Jyutify</div>
-        <div class="header-right">🇭🇰 Cantonese learning</div>
+
+        <div style="display:flex; align-items:center; gap:15px;">
+            <span id="loggedInUser" style="font-size:13px;">
+                Loading...
+            </span>
+
+            <button onclick="logout()" style="
+                background:white;
+                color:#16834a;
+                border:none;
+                padding:9px 13px;
+                border-radius:8px;
+                font-weight:bold;
+                cursor:pointer;
+            ">
+                Log out
+            </button>
+        </div>
     </div>
 </header>
 
@@ -990,6 +1015,63 @@ footer {
 <footer>Jyutify · Learn Cantonese step by step 🇭🇰</footer>
 
 <script>
+
+// ===================================
+// SUPABASE AUTHENTICATION
+// ===================================
+
+const SUPABASE_URL = "https://bzndnaullzpsnrkcsfse.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_VKt-W4fnWBSRvL8_ztSlkg_V5IIermd";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+let currentUser = null;
+
+async function initialiseAuthentication() {
+
+    const { data, error } = await supabaseClient.auth.getSession();
+
+    if (error || !data.session) {
+        window.location.replace("login.html");
+        return;
+    }
+
+    currentUser = data.session.user;
+
+    let username = currentUser.user_metadata?.username;
+
+    if (!username) {
+        username = currentUser.email.split("@")[0];
+    }
+
+    document.getElementById("loggedInUser").textContent =
+        "👤 " + username;
+
+    document.body.classList.remove("auth-checking");
+    document.body.classList.add("auth-ready");
+}
+
+async function logout() {
+
+    const confirmed = confirm("Are you sure you want to log out?");
+
+    if (!confirmed) return;
+
+    await supabaseClient.auth.signOut();
+
+    window.location.replace("login.html");
+}
+
+initialiseAuthentication();
+
+
+// ===================================
+// EXISTING JYUTIFY PROGRESS SYSTEM
+// ===================================
 
 const STORAGE_KEY = "jyutify_progress_v1";
 const TESTER_MODE_KEY = "jyutify_tester_mode";
