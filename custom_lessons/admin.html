@@ -110,6 +110,7 @@ button {
 .request p {
     line-height: 1.6;
     margin-bottom: 8px;
+    overflow-wrap: anywhere;
 }
 
 .request-date {
@@ -165,6 +166,16 @@ button {
     color: #4055a0;
 }
 
+.restore {
+    background: #e7f0ff;
+    color: #2456a6;
+}
+
+.delete {
+    background: #fff0ef;
+    color: #b42318;
+}
+
 #dashboard {
     display: none;
 }
@@ -195,10 +206,53 @@ button {
     flex-wrap: wrap;
 }
 
+.view-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.view-tab {
+    background: #e9efeb;
+    color: #52645a;
+    flex: 1;
+    padding: 14px;
+}
+
+.view-tab.active {
+    background: #315b43;
+    color: white;
+}
+
+.bin-info {
+    background: #fff8e9;
+    border: 1px solid #f0dfb7;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    color: #765b24;
+    line-height: 1.5;
+}
+
 footer {
     text-align: center;
     padding: 25px;
     color: #89958d;
+}
+
+@media(max-width: 500px) {
+    .panel {
+        padding: 18px;
+    }
+
+    .view-tabs {
+        gap: 7px;
+    }
+
+    .view-tab {
+        padding: 12px 6px;
+        font-size: 13px;
+    }
 }
 </style>
 </head>
@@ -259,10 +313,34 @@ footer {
         </div>
 
         <div class="panel">
-            <h2>All Requests</h2>
+
+            <div class="view-tabs">
+
+                <button
+                    class="view-tab active"
+                    id="pendingTab"
+                    onclick="switchView('pending')">
+                    📬 Pending
+                </button>
+
+                <button
+                    class="view-tab"
+                    id="binTab"
+                    onclick="switchView('bin')">
+                    🗑️ Bin
+                </button>
+
+            </div>
+
+            <div id="binInfo" class="bin-info" style="display:none;">
+                Approved, rejected and completed requests are stored here.
+                You can restore them or permanently delete them.
+            </div>
+
             <div id="requestsList">
                 <p class="empty">Loading requests...</p>
             </div>
+
         </div>
 
     </section>
@@ -296,13 +374,19 @@ const loginForm = document.getElementById("loginForm");
 const loginMessage = document.getElementById("loginMessage");
 const requestsList = document.getElementById("requestsList");
 
+let currentView = "pending";
+
 
 // SAFE TEXT DISPLAY
 
 function addText(parent, tag, value) {
+
     const element = document.createElement(tag);
+
     element.textContent = value ?? "";
+
     parent.appendChild(element);
+
     return element;
 }
 
@@ -325,8 +409,12 @@ loginForm.addEventListener("submit", async function(event) {
     });
 
     if (error) {
-        loginMessage.textContent = "Login failed. Check your email and password.";
+
+        loginMessage.textContent =
+            "Login failed. Check your email and password.";
+
         loginMessage.className = "error";
+
         return;
     }
 
@@ -360,6 +448,7 @@ async function checkAdmin() {
         loginMessage.className = "error";
 
         showLogin();
+
         return;
     }
 
@@ -374,8 +463,30 @@ async function checkAdmin() {
 // SHOW LOGIN
 
 function showLogin() {
+
     dashboard.style.display = "none";
     loginPanel.style.display = "block";
+
+}
+
+
+// SWITCH BETWEEN PENDING AND BIN
+
+function switchView(view) {
+
+    currentView = view;
+
+    document.getElementById("pendingTab")
+        .classList.toggle("active", view === "pending");
+
+    document.getElementById("binTab")
+        .classList.toggle("active", view === "bin");
+
+    document.getElementById("binInfo").style.display =
+        view === "bin" ? "block" : "none";
+
+    loadRequests();
+
 }
 
 
@@ -396,24 +507,41 @@ async function loadRequests() {
             "Could not load requests. Please refresh and try again.";
 
         console.error(error);
+
         return;
     }
 
     requestsList.replaceChildren();
 
-    if (!data || data.length === 0) {
+    const filteredRequests = data.filter(request => {
+
+        if (currentView === "pending") {
+            return request.status === "pending";
+        }
+
+        return request.status !== "pending";
+
+    });
+
+    if (filteredRequests.length === 0) {
 
         const empty = document.createElement("p");
+
         empty.className = "empty";
-        empty.textContent = "No topic requests yet.";
+
+        empty.textContent = currentView === "pending"
+            ? "🎉 No pending requests. You're all caught up!"
+            : "Your bin is empty.";
 
         requestsList.appendChild(empty);
+
         return;
     }
 
-    data.forEach(request => {
+    filteredRequests.forEach(request => {
 
         const card = document.createElement("div");
+
         card.className = "request";
 
         addText(card, "h3", request.topic_name);
@@ -441,44 +569,62 @@ async function loadRequests() {
         dateText.className = "request-date";
 
         const actions = document.createElement("div");
+
         actions.className = "actions";
 
-        if (request.status !== "approved" &&
-            request.status !== "completed") {
 
-            const approveButton = createButton(
+        // PENDING REQUEST ACTIONS
+
+        if (request.status === "pending") {
+
+            actions.appendChild(createButton(
                 "✓ Approve",
                 "approve",
                 () => updateStatus(request.id, "approved")
-            );
+            ));
 
-            actions.appendChild(approveButton);
-        }
-
-        if (request.status !== "rejected" &&
-            request.status !== "completed") {
-
-            const rejectButton = createButton(
+            actions.appendChild(createButton(
                 "✕ Reject",
                 "reject",
                 () => updateStatus(request.id, "rejected")
-            );
+            ));
 
-            actions.appendChild(rejectButton);
         }
+
+
+        // APPROVED REQUEST ACTION
 
         if (request.status === "approved") {
 
-            const completeButton = createButton(
+            actions.appendChild(createButton(
                 "★ Mark Complete",
                 "complete",
                 () => updateStatus(request.id, "completed")
-            );
+            ));
 
-            actions.appendChild(completeButton);
+        }
+
+
+        // BIN ACTIONS
+
+        if (currentView === "bin") {
+
+            actions.appendChild(createButton(
+                "↩ Restore",
+                "restore",
+                () => updateStatus(request.id, "pending")
+            ));
+
+            actions.appendChild(createButton(
+                "🗑️ Delete Permanently",
+                "delete",
+                () => deleteRequest(request.id, request.topic_name)
+            ));
+
         }
 
         card.appendChild(actions);
+
         requestsList.appendChild(card);
 
     });
@@ -493,11 +639,13 @@ function createButton(text, className, action) {
     const button = document.createElement("button");
 
     button.textContent = text;
+
     button.className = className;
 
     button.addEventListener("click", action);
 
     return button;
+
 }
 
 
@@ -515,6 +663,38 @@ async function updateStatus(id, status) {
         alert("Could not update the request. Please try again.");
 
         console.error(error);
+
+        return;
+    }
+
+    loadRequests();
+
+}
+
+
+// PERMANENTLY DELETE REQUEST
+
+async function deleteRequest(id, topicName) {
+
+    const confirmed = confirm(
+        'Are you sure you want to permanently delete "' +
+        topicName +
+        '"? This cannot be undone.'
+    );
+
+    if (!confirmed) return;
+
+    const { error } = await supabaseClient
+        .from("topic_requests")
+        .delete()
+        .eq("id", id);
+
+    if (error) {
+
+        alert("Could not delete the request. Please try again.");
+
+        console.error(error);
+
         return;
     }
 
