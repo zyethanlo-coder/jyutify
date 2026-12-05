@@ -519,8 +519,6 @@ footer {
     top: 20px;
 }
 
-/* Expandable menu heading */
-
 .sidebar-toggle {
     width: 100%;
     display: flex;
@@ -555,8 +553,6 @@ footer {
 .sidebar-toggle[aria-expanded="true"] .sidebar-toggle-arrow {
     transform: rotate(180deg);
 }
-
-/* Hidden until menu is expanded */
 
 .sidebar-menu {
     display: none;
@@ -617,11 +613,15 @@ footer {
     color: #c45d08;
 }
 
-.tabs .tab:nth-child(4) { color: #16834a; }
+/* PODCASTS PURPLE THEME */
+
+.tabs .tab:nth-child(4) {
+    color: #8754c7;
+}
 
 .tabs .tab:nth-child(4).active {
-    background: #e4f4e9;
-    color: #16834a;
+    background: #f0e8fc;
+    color: #8754c7;
 }
 
 /* MOBILE */
@@ -693,6 +693,7 @@ footer {
         margin-left: 12px;
     }
 }
+
 body.auth-checking {
     visibility: hidden;
 }
@@ -832,7 +833,7 @@ body.auth-ready {
                 🔄 Revision
             </button>
 
-            <button class="tab" onclick="window.location.href='podcasts.html'">
+            <button class="tab" onclick="showTab('podcasts', this)">
                 🎧 Podcasts
             </button>
         </div>
@@ -989,10 +990,10 @@ body.auth-ready {
 
         <div id="podcastsTab" class="hidden">
 
-            <h2 class="section-title">🎧 Cantonese Podcasts</h2>
+            <h2 class="section-title" style="color:#8754c7;">🎧 Cantonese Podcasts</h2>
 
-            <div class="panel">
-                <h3>Listen and improve your Cantonese!</h3>
+            <div class="panel" style="border-left:5px solid #8754c7;">
+                <h3 style="color:#8754c7;">Listen and improve your Cantonese!</h3>
                 <p>
                     This is where your Cantonese podcast collection will eventually live.
                     You'll be able to listen to episodes and develop your listening skills.
@@ -1314,7 +1315,7 @@ const sentenceLessons = [
     {
         id: "s10",
         title: "S10: Combining Sentences",
-        description: "Combine ideas to create longer, more natural sentences."
+        description: "Combine ideas to create longer, more natural Cantonese sentences."
     }
 ];
 
@@ -1415,6 +1416,7 @@ function isSentenceCompleted(id) {
 function getTotalXP() {
     return progress.xp;
 }
+
 
 /* TOPIC UNLOCKING */
 
@@ -2114,7 +2116,6 @@ function resetProgress() {
 
 /* START */
 
-saveProgress();
 updateHomepage();
 
 </script>
