@@ -43,6 +43,8 @@ header {
     padding: 10px 17px;
     border-radius: 12px;
     font-weight: bold;
+    border: none;
+    cursor: pointer;
 }
 
 .container {
@@ -63,14 +65,47 @@ h1 {
     margin-bottom: 30px;
 }
 
-/* PODCAST CARD */
-
 .podcast-card {
     background: white;
     border-radius: 24px;
     padding: 30px;
     box-shadow: 0 5px 20px #00000008;
     text-align: center;
+}
+
+/* EPISODE SELECTION */
+
+.episode-card {
+    background: #fffafa;
+    border: 2px solid #f1dada;
+    border-radius: 20px;
+    padding: 25px;
+    margin-top: 25px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: 0.2s;
+}
+
+.episode-card.available {
+    cursor: pointer;
+}
+
+.episode-card.available:hover {
+    border-color: #e05252;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px #e0525215;
+}
+
+.episode-icon {
+    font-size: 55px;
+    min-width: 75px;
+    text-align: center;
+}
+
+.episode-info {
+    flex: 1;
 }
 
 .episode-label {
@@ -80,6 +115,75 @@ h1 {
     letter-spacing: 1px;
     margin-bottom: 8px;
 }
+
+.episode-info h2 {
+    margin-bottom: 8px;
+}
+
+.episode-info p {
+    color: #987777;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.episode-status {
+    margin-top: 12px;
+    font-weight: bold;
+    color: #c45a5a;
+    font-size: 14px;
+}
+
+.episode-card.available .episode-status {
+    color: #29934a;
+}
+
+.tester-box {
+    margin-top: 30px;
+    background: #fff5f5;
+    border-radius: 17px;
+    padding: 20px;
+    text-align: left;
+}
+
+.tester-box h3 {
+    margin-bottom: 8px;
+    color: #b83e3e;
+}
+
+.tester-box p {
+    color: #987777;
+    font-size: 14px;
+    margin-bottom: 13px;
+    line-height: 1.5;
+}
+
+.tester-input-row {
+    display: flex;
+    gap: 10px;
+}
+
+.tester-input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 2px solid #f1dada;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+}
+
+.tester-input:focus {
+    border-color: #e05252;
+}
+
+.tester-message {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    min-height: 18px;
+}
+
+/* PODCAST PLAYER */
 
 .panda-area {
     height: 230px;
@@ -282,30 +386,18 @@ button {
     transition: width 0.3s;
 }
 
-.locked {
-    text-align: center;
-    padding: 40px 20px;
-}
-
-.lock-icon {
-    font-size: 65px;
-    margin-bottom: 15px;
-}
-
-.locked h2 {
-    margin-bottom: 12px;
-}
-
-.locked p {
-    color: #987777;
-    line-height: 1.6;
-}
-
 .score {
     font-size: 30px;
     color: #e05252;
     font-weight: bold;
     margin: 20px;
+}
+
+.voice-notice {
+    font-size: 12px;
+    color: #987777;
+    margin-top: 12px;
+    line-height: 1.5;
 }
 
 @media(max-width: 600px) {
@@ -319,6 +411,20 @@ button {
 
     h1 {
         font-size: 26px;
+    }
+
+    .episode-card {
+        padding: 17px;
+        gap: 10px;
+    }
+
+    .episode-icon {
+        font-size: 40px;
+        min-width: 50px;
+    }
+
+    .tester-input-row {
+        flex-direction: column;
     }
 }
 </style>
@@ -338,15 +444,86 @@ button {
 
     <div class="podcast-card">
 
-        <div id="lockedScreen" class="locked" style="display:none;">
-            <div class="lock-icon">🔒</div>
-            <h2>Podcast 1 is locked</h2>
-            <p>Complete Topic 1 in Learn to unlock your first podcast!</p>
-            <br>
-            <a href="index.html" class="back-button">Go to Learn</a>
+        <!-- EPISODE SELECTION SCREEN -->
+
+        <div id="episodeSelection">
+
+            <h2>Available Episodes</h2>
+            <p style="color:#987777; margin-top:8px;">
+                Choose an episode to begin listening.
+            </p>
+
+            <div
+                class="episode-card"
+                id="episodeOneCard"
+                onclick="openEpisode()"
+            >
+
+                <div class="episode-icon">🐼</div>
+
+                <div class="episode-info">
+
+                    <div class="episode-label">EPISODE 01</div>
+
+                    <h2>Let's Introduce Ourselves!</h2>
+
+                    <p>
+                        Topic 2: Introductions<br>
+                        Listening and translation practice.
+                    </p>
+
+                    <div class="episode-status" id="episodeStatus">
+                        🔒 Complete Topic 2 to unlock
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="tester-box">
+
+                <h3>🔑 Tester access</h3>
+
+                <p>
+                    Have a tester code? Enter it below to unlock the podcast.
+                </p>
+
+                <div class="tester-input-row">
+
+                    <input
+                        type="text"
+                        id="testerCode"
+                        class="tester-input"
+                        placeholder="Enter tester code"
+                        autocomplete="off"
+                    >
+
+                    <button
+                        class="main-button"
+                        onclick="checkTesterCode()"
+                    >
+                        Unlock
+                    </button>
+
+                </div>
+
+                <div class="tester-message" id="testerMessage"></div>
+
+            </div>
+
         </div>
 
+        <!-- PODCAST PLAYER SCREEN -->
+
         <div id="podcastContent" style="display:none;">
+
+            <button
+                class="secondary-button"
+                onclick="backToEpisodes()"
+                style="margin-bottom:20px;"
+            >
+                ← Back to Episodes
+            </button>
 
             <div class="episode-label">EPISODE 01</div>
 
@@ -362,6 +539,8 @@ button {
             <div class="speech-box" id="speechBox">
                 Welcome to Jyutify Podcast!
             </div>
+
+            <div class="voice-notice" id="voiceNotice"></div>
 
             <div class="progress-bar">
                 <div class="progress-fill" id="progressFill"></div>
@@ -379,13 +558,11 @@ button {
 
                 <div class="controls">
 
-                    <button class="secondary-button"
-                    onclick="speakCurrent()">
+                    <button class="secondary-button" onclick="speakCurrent()">
                         🔊 Listen Again
                     </button>
 
-                    <button class="secondary-button"
-                    onclick="toggleSubtitles()">
+                    <button class="secondary-button" onclick="toggleSubtitles()">
                         👀 Reveal Subtitles
                     </button>
 
@@ -398,10 +575,12 @@ button {
                 </div>
 
                 <div class="controls">
-                    <button class="main-button"
-                    id="nextButton"
-                    onclick="nextQuestion()"
-                    style="display:none;">
+                    <button
+                        class="main-button"
+                        id="nextButton"
+                        onclick="nextQuestion()"
+                        style="display:none;"
+                    >
                         Next →
                     </button>
                 </div>
@@ -409,13 +588,19 @@ button {
             </div>
 
             <div id="finishScreen" style="display:none;">
+
                 <h2>Podcast completed! 🎉</h2>
+
                 <div class="score" id="finalScore"></div>
+
                 <p id="finishMessage"></p>
+
                 <br>
+
                 <button class="main-button" onclick="restartPodcast()">
                     Listen Again
                 </button>
+
             </div>
 
         </div>
@@ -439,6 +624,9 @@ const supabaseClient = window.supabase.createClient(
 let currentUser = null;
 let progressData = {};
 
+const TESTER_CODE = "JYUTIFY-TESTER#";
+const TESTER_STORAGE_KEY = "jyutifyPodcastTesterUnlock";
+
 // PODCAST QUESTIONS
 
 const questions = [
@@ -454,8 +642,7 @@ const questions = [
         "Welcome to my house! I'm your teacher!",
         "Hello! I'm here to teach you English!"
     ],
-    correct: 0,
-    intro: true
+    correct: 0
 },
 
 {
@@ -533,6 +720,8 @@ const questions = [
 let currentQuestion = 0;
 let score = 0;
 let answered = false;
+let selectedVoice = null;
+let voiceMessage = "";
 
 // CHECK LOGIN AND PROGRESS
 
@@ -562,29 +751,246 @@ async function initialise() {
 
     progressData = progress?.progress || {};
 
+    updateEpisodeAccess();
+
+    prepareVoice();
+
+}
+
+// CHECK WHETHER EPISODE IS UNLOCKED
+
+function hasTesterAccess() {
+
+    return localStorage.getItem(TESTER_STORAGE_KEY) === "true";
+
+}
+
+function hasCompletedTopic2() {
+
     const completed = progressData.completedLessons || [];
 
-    // Topic 1 completion check
-    const unlocked =
-        completed.includes("t1u1") ||
-        completed.includes("unit1-part1");
+    // These are the Topic 2 completion IDs currently checked.
+    return (
+        completed.includes("t1u2") ||
+        completed.includes("unit1-part2") ||
+        completed.includes("topic2")
+    );
 
-    if (unlocked) {
-        document.getElementById("podcastContent").style.display = "block";
-        startPodcast();
+}
+
+function isEpisodeUnlocked() {
+
+    return hasTesterAccess() || hasCompletedTopic2();
+
+}
+
+// UPDATE EPISODE CARD
+
+function updateEpisodeAccess() {
+
+    const card = document.getElementById("episodeOneCard");
+    const status = document.getElementById("episodeStatus");
+
+    if (isEpisodeUnlocked()) {
+
+        card.classList.add("available");
+
+        status.textContent = "▶ Unlocked! Click to start";
+
     } else {
-        document.getElementById("lockedScreen").style.display = "block";
+
+        card.classList.remove("available");
+
+        status.textContent = "🔒 Complete Topic 2 to unlock";
+
     }
 
 }
 
-// TEXT TO SPEECH
+// TESTER CODE
+
+function checkTesterCode() {
+
+    const input = document.getElementById("testerCode");
+    const message = document.getElementById("testerMessage");
+
+    const enteredCode = input.value.trim();
+
+    if (enteredCode === TESTER_CODE) {
+
+        localStorage.setItem(TESTER_STORAGE_KEY, "true");
+
+        message.style.color = "#29934a";
+        message.textContent = "✓ Tester access activated! Episode 1 is unlocked.";
+
+        input.value = "";
+
+        updateEpisodeAccess();
+
+    } else {
+
+        message.style.color = "#c94343";
+        message.textContent = "That code isn't correct. Try again.";
+
+    }
+
+}
+
+// ALLOW ENTER KEY FOR TESTER CODE
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const input = document.getElementById("testerCode");
+
+    input.addEventListener("keydown", event => {
+
+        if (event.key === "Enter") {
+            checkTesterCode();
+        }
+
+    });
+
+});
+
+// OPEN EPISODE
+
+function openEpisode() {
+
+    if (!isEpisodeUnlocked()) {
+
+        alert("Complete Topic 2 in Learn to unlock Episode 1!");
+
+        return;
+
+    }
+
+    document.getElementById("episodeSelection").style.display = "none";
+    document.getElementById("podcastContent").style.display = "block";
+
+    startPodcast();
+
+}
+
+// BACK TO EPISODES
+
+function backToEpisodes() {
+
+    speechSynthesis.cancel();
+
+    document.getElementById("panda").classList.remove("talking");
+
+    document.getElementById("podcastContent").style.display = "none";
+    document.getElementById("episodeSelection").style.display = "block";
+
+}
+
+// TEXT TO SPEECH - PRIORITISE MALE CANTONESE VOICES
+
+function prepareVoice() {
+
+    if (!("speechSynthesis" in window)) {
+
+        voiceMessage = "Text-to-speech is not supported in this browser.";
+        return;
+
+    }
+
+    function chooseVoice() {
+
+        const voices = speechSynthesis.getVoices();
+
+        const cantoneseVoices = voices.filter(voice =>
+            voice.lang.toLowerCase().replace("_", "-") === "zh-hk"
+        );
+
+        const maleHints = [
+            "male",
+            "man",
+            "david",
+            "daniel",
+            "james",
+            "wanlung",
+            "wan lung"
+        ];
+
+        const femaleHints = [
+            "female",
+            "woman",
+            "zira",
+            "huihui",
+            "xiaoxiao",
+            "xiaoyi",
+            "tingting",
+            "meijia"
+        ];
+
+        const maleVoice = cantoneseVoices.find(voice => {
+
+            const name = voice.name.toLowerCase();
+
+            return maleHints.some(hint => name.includes(hint));
+
+        });
+
+        const otherVoice = cantoneseVoices.find(voice => {
+
+            const name = voice.name.toLowerCase();
+
+            return !femaleHints.some(hint => name.includes(hint));
+
+        });
+
+        if (maleVoice) {
+
+            selectedVoice = maleVoice;
+
+            voiceMessage = "Voice: " + maleVoice.name;
+
+        } else if (otherVoice) {
+
+            selectedVoice = otherVoice;
+
+            voiceMessage =
+                "No clearly male Cantonese voice was identified. Using: " +
+                otherVoice.name;
+
+        } else if (cantoneseVoices.length > 0) {
+
+            selectedVoice = cantoneseVoices[0];
+
+            voiceMessage =
+                "Using the available Hong Kong Cantonese voice: " +
+                selectedVoice.name;
+
+        } else {
+
+            selectedVoice = null;
+
+            voiceMessage =
+                "No Hong Kong Cantonese voice was found on this device. " +
+                "You may need to install a Cantonese voice in your system settings.";
+
+        }
+
+        document.getElementById("voiceNotice").textContent = voiceMessage;
+
+    }
+
+    chooseVoice();
+
+    speechSynthesis.onvoiceschanged = chooseVoice;
+
+}
+
+// SPEAK
 
 function speak(text) {
 
     if (!("speechSynthesis" in window)) {
+
         alert("Text-to-speech is not supported in this browser.");
         return;
+
     }
 
     speechSynthesis.cancel();
@@ -593,16 +999,10 @@ function speak(text) {
 
     utterance.lang = "zh-HK";
     utterance.rate = 0.85;
-    utterance.pitch = 1.05;
+    utterance.pitch = 0.95;
 
-    const voices = speechSynthesis.getVoices();
-
-    const cantoneseVoice = voices.find(voice =>
-        voice.lang.toLowerCase().includes("zh-hk")
-    );
-
-    if (cantoneseVoice) {
-        utterance.voice = cantoneseVoice;
+    if (selectedVoice) {
+        utterance.voice = selectedVoice;
     }
 
     const panda = document.getElementById("panda");
@@ -648,8 +1048,7 @@ function showQuestion() {
 
     document.getElementById("question").textContent = q.question;
 
-    document.getElementById("speechBox").textContent =
-        q.chinese;
+    document.getElementById("speechBox").textContent = q.chinese;
 
     document.getElementById("feedback").style.display = "none";
     document.getElementById("feedback").className = "feedback";
@@ -680,6 +1079,7 @@ function showQuestion() {
 
     document.getElementById("chinese").textContent = q.chinese;
     document.getElementById("jyutping").textContent = q.jyutping;
+
     document.getElementById("translation").textContent =
         "English: " + q.translation;
 
@@ -757,9 +1157,13 @@ function toggleSubtitles() {
     const subtitles = document.getElementById("subtitles");
 
     if (subtitles.style.display === "block") {
+
         subtitles.style.display = "none";
+
     } else {
+
         subtitles.style.display = "block";
+
     }
 
 }
@@ -779,9 +1183,13 @@ function nextQuestion() {
     currentQuestion++;
 
     if (currentQuestion >= questions.length) {
+
         finishPodcast();
+
     } else {
+
         showQuestion();
+
     }
 
 }
@@ -815,8 +1223,11 @@ function finishPodcast() {
 // RESTART
 
 function restartPodcast() {
+
     speechSynthesis.cancel();
+
     startPodcast();
+
 }
 
 initialise();
