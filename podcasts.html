@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jyutify - Podcasts</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff5f5;
+    color: #382424;
+    min-height: 100vh;
+}
+
+header {
+    background: white;
+    padding: 18px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px #00000010;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #e05252;
+}
+
+.back-button {
+    text-decoration: none;
+    background: #fff0f0;
+    color: #b83e3e;
+    padding: 10px 17px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #987777;
+    margin-bottom: 30px;
+}
+
+/* PODCAST CARD */
+
+.podcast-card {
+    background: white;
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 5px 20px #00000008;
+    text-align: center;
+}
+
+.episode-label {
+    color: #e05252;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.panda-area {
+    height: 230px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 15px 0;
+}
+
+.panda {
+    position: relative;
+    font-size: 125px;
+    animation: idle 3s infinite ease-in-out;
+    transform-origin: center bottom;
+}
+
+.panda.talking {
+    animation: talking 0.55s infinite ease-in-out;
+}
+
+@keyframes idle {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-9px) rotate(2deg); }
+}
+
+@keyframes talking {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+.microphone {
+    font-size: 45px;
+    margin-left: -25px;
+    margin-top: 65px;
+}
+
+.panda-name {
+    font-size: 19px;
+    font-weight: bold;
+    color: #e05252;
+    margin-bottom: 12px;
+}
+
+.speech-box {
+    background: #fff5f5;
+    padding: 20px;
+    border-radius: 17px;
+    margin: 20px 0;
+    min-height: 75px;
+    line-height: 1.6;
+    font-size: 17px;
+}
+
+.question-number {
+    color: #d66a6a;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.question {
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 22px;
+    line-height: 1.4;
+}
+
+.options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.option {
+    background: white;
+    border: 2px solid #f1dada;
+    border-radius: 14px;
+    padding: 17px 12px;
+    cursor: pointer;
+    font-size: 15px;
+    color: #382424;
+    transition: 0.2s;
+}
+
+.option:hover:not(:disabled) {
+    border-color: #e05252;
+    background: #fff5f5;
+}
+
+.option:disabled {
+    cursor: default;
+}
+
+.option.correct {
+    background: #e5f8e9;
+    border-color: #49ad62;
+}
+
+.option.incorrect {
+    background: #ffe6e6;
+    border-color: #df6262;
+}
+
+.feedback {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 13px;
+    font-weight: bold;
+    display: none;
+    line-height: 1.5;
+}
+
+.feedback.good {
+    display: block;
+    background: #e5f8e9;
+    color: #267b3d;
+}
+
+.feedback.bad {
+    display: block;
+    background: #fff0e6;
+    color: #a85a29;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+button {
+    font-family: inherit;
+}
+
+.main-button {
+    border: none;
+    background: #e05252;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.main-button:hover {
+    background: #c94343;
+}
+
+.secondary-button {
+    border: 2px solid #f1dada;
+    background: white;
+    color: #a84d4d;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.subtitles {
+    display: none;
+    background: #fffafa;
+    border: 1px solid #f1dada;
+    border-radius: 15px;
+    padding: 17px;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+.chinese {
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.jyutping {
+    color: #c46a6a;
+    font-size: 15px;
+}
+
+.translation {
+    color: #777;
+    font-size: 14px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 9px;
+    background: #f3e1e1;
+    border-radius: 20px;
+    margin: 25px 0;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #e05252;
+    transition: width 0.3s;
+}
+
+.locked {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.lock-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.locked h2 {
+    margin-bottom: 12px;
+}
+
+.locked p {
+    color: #987777;
+    line-height: 1.6;
+}
+
+.score {
+    font-size: 30px;
+    color: #e05252;
+    font-weight: bold;
+    margin: 20px;
+}
+
+@media(max-width: 600px) {
+    .options {
+        grid-template-columns: 1fr;
+    }
+
+    .podcast-card {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Jyutify 🎙️</div>
+    <a href="index.html" class="back-button">← Back</a>
+</header>
+
+<div class="container">
+
+    <h1>Podcasts 🎙️</h1>
+    <p class="subtitle">Listen, understand and improve your Cantonese.</p>
+
+    <div class="podcast-card">
+
+        <div id="lockedScreen" class="locked" style="display:none;">
+            <div class="lock-icon">🔒</div>
+            <h2>Podcast 1 is locked</h2>
+            <p>Complete Topic 1 in Learn to unlock your first podcast!</p>
+            <br>
+            <a href="index.html" class="back-button">Go to Learn</a>
+        </div>
+
+        <div id="podcastContent" style="display:none;">
+
+            <div class="episode-label">EPISODE 01</div>
+
+            <h2>Let's Introduce Ourselves!</h2>
+
+            <div class="panda-area">
+                <div class="panda" id="panda">🐼</div>
+                <div class="microphone">🎙️</div>
+            </div>
+
+            <div class="panda-name">Your Panda Host</div>
+
+            <div class="speech-box" id="speechBox">
+                Welcome to Jyutify Podcast!
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <div id="quizArea">
+
+                <div class="question-number" id="questionNumber"></div>
+
+                <div class="question" id="question"></div>
+
+                <div class="options" id="options"></div>
+
+                <div class="feedback" id="feedback"></div>
+
+                <div class="controls">
+
+                    <button class="secondary-button"
+                    onclick="speakCurrent()">
+                        🔊 Listen Again
+                    </button>
+
+                    <button class="secondary-button"
+                    onclick="toggleSubtitles()">
+                        👀 Reveal Subtitles
+                    </button>
+
+                </div>
+
+                <div class="subtitles" id="subtitles">
+                    <div class="chinese" id="chinese"></div>
+                    <div class="jyutping" id="jyutping"></div>
+                    <div class="translation" id="translation"></div>
+                </div>
+
+                <div class="controls">
+                    <button class="main-button"
+                    id="nextButton"
+                    onclick="nextQuestion()"
+                    style="display:none;">
+                        Next →
+                    </button>
+                </div>
+
+            </div>
+
+            <div id="finishScreen" style="display:none;">
+                <h2>Podcast completed! 🎉</h2>
+                <div class="score" id="finalScore"></div>
+                <p id="finishMessage"></p>
+                <br>
+                <button class="main-button" onclick="restartPodcast()">
+                    Listen Again
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// SUPABASE
+
+const SUPABASE_URL = "https://bzndnaullzpsnrkcsfse.supabase.co";
+const SUPABASE_KEY = "sb_publishable_VKt-W4fnWBSRvL8_ztSlkg_V5IIermd";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+let currentUser = null;
+let progressData = {};
+
+// PODCAST QUESTIONS
+
+const questions = [
+
+{
+    question: "What is the panda saying?",
+    chinese: "哈喽！大家好！歡迎嚟到 Jyutify Podcast！我係你嘅熊貓主持人！",
+    jyutping: "Haa1 lou1! Daai6 gaa1 hou2! Fun1 jing4 lai4 dou3 Jyutify Podcast! Ngo5 hai6 nei5 ge3 hung4 maau1 zyu2 ci4 jan4!",
+    translation: "Hello everyone! Welcome to Jyutify Podcast! I'm your panda host!",
+    options: [
+        "Hello everyone! Welcome to Jyutify Podcast! I'm your panda host!",
+        "Good morning! Today we're learning Chinese!",
+        "Welcome to my house! I'm your teacher!",
+        "Hello! I'm here to teach you English!"
+    ],
+    correct: 0,
+    intro: true
+},
+
+{
+    question: "你叫咩名呀？",
+    chinese: "你叫咩名呀？",
+    jyutping: "Nei5 giu3 me1 meng2 aa3?",
+    translation: "What's your name?",
+    options: [
+        "Where do you live?",
+        "What's your name?",
+        "How old are you?",
+        "What do you like eating?"
+    ],
+    correct: 1
+},
+
+{
+    question: "你喺邊度嚟㗎？",
+    chinese: "你喺邊度嚟㗎？",
+    jyutping: "Nei5 hai2 bin1 dou6 lai4 gaa3?",
+    translation: "Where are you from?",
+    options: [
+        "Where are you going?",
+        "Who are you?",
+        "Where are you from?",
+        "Where do you work?"
+    ],
+    correct: 2
+},
+
+{
+    question: "你幾多歲呀？",
+    chinese: "你幾多歲呀？",
+    jyutping: "Nei5 gei2 do1 seoi3 aa3?",
+    translation: "How old are you?",
+    options: [
+        "How old are you?",
+        "What's your name?",
+        "Are you hungry?",
+        "Where do you live?"
+    ],
+    correct: 0
+},
+
+{
+    question: "你平時鍾意做啲咩呀？",
+    chinese: "你平時鍾意做啲咩呀？",
+    jyutping: "Nei5 ping4 si4 zung1 ji3 zou6 di1 me1 aa3?",
+    translation: "What do you usually like doing?",
+    options: [
+        "What are you doing right now?",
+        "What do you usually like doing?",
+        "What do you want to eat?",
+        "Where are you going?"
+    ],
+    correct: 1
+},
+
+{
+    question: "你識唔識講廣東話呀？",
+    chinese: "你識唔識講廣東話呀？",
+    jyutping: "Nei5 sik1 m4 sik1 gong2 Gwong2 dung1 waa2 aa3?",
+    translation: "Can you speak Cantonese?",
+    options: [
+        "Do you like Chinese food?",
+        "Can you read Chinese?",
+        "Are you learning English?",
+        "Can you speak Cantonese?"
+    ],
+    correct: 3
+}
+
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+// CHECK LOGIN AND PROGRESS
+
+async function initialise() {
+
+    const { data, error } = await supabaseClient.auth.getSession();
+
+    if (error || !data.session) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    currentUser = data.session.user;
+
+    const { data: progress, error: progressError } =
+        await supabaseClient
+        .from("user_progress")
+        .select("progress")
+        .eq("user_id", currentUser.id)
+        .maybeSingle();
+
+    if (progressError) {
+        alert("Couldn't load your progress. Please refresh.");
+        console.error(progressError);
+        return;
+    }
+
+    progressData = progress?.progress || {};
+
+    const completed = progressData.completedLessons || [];
+
+    // Topic 1 completion check
+    const unlocked =
+        completed.includes("t1u1") ||
+        completed.includes("unit1-part1");
+
+    if (unlocked) {
+        document.getElementById("podcastContent").style.display = "block";
+        startPodcast();
+    } else {
+        document.getElementById("lockedScreen").style.display = "block";
+    }
+
+}
+
+// TEXT TO SPEECH
+
+function speak(text) {
+
+    if (!("speechSynthesis" in window)) {
+        alert("Text-to-speech is not supported in this browser.");
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+
+    utterance.lang = "zh-HK";
+    utterance.rate = 0.85;
+    utterance.pitch = 1.05;
+
+    const voices = speechSynthesis.getVoices();
+
+    const cantoneseVoice = voices.find(voice =>
+        voice.lang.toLowerCase().includes("zh-hk")
+    );
+
+    if (cantoneseVoice) {
+        utterance.voice = cantoneseVoice;
+    }
+
+    const panda = document.getElementById("panda");
+
+    panda.classList.add("talking");
+
+    utterance.onend = () => {
+        panda.classList.remove("talking");
+    };
+
+    utterance.onerror = () => {
+        panda.classList.remove("talking");
+    };
+
+    speechSynthesis.speak(utterance);
+
+}
+
+// START PODCAST
+
+function startPodcast() {
+
+    currentQuestion = 0;
+    score = 0;
+
+    document.getElementById("quizArea").style.display = "block";
+    document.getElementById("finishScreen").style.display = "none";
+
+    showQuestion();
+
+}
+
+// SHOW QUESTION
+
+function showQuestion() {
+
+    answered = false;
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("questionNumber").textContent =
+        "QUESTION " + (currentQuestion + 1) + " / " + questions.length;
+
+    document.getElementById("question").textContent = q.question;
+
+    document.getElementById("speechBox").textContent =
+        q.chinese;
+
+    document.getElementById("feedback").style.display = "none";
+    document.getElementById("feedback").className = "feedback";
+
+    document.getElementById("nextButton").style.display = "none";
+
+    document.getElementById("subtitles").style.display = "none";
+
+    document.getElementById("progressFill").style.width =
+        (currentQuestion / questions.length * 100) + "%";
+
+    const options = document.getElementById("options");
+
+    options.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "option";
+        button.textContent = option;
+
+        button.onclick = () => chooseAnswer(index);
+
+        options.appendChild(button);
+
+    });
+
+    document.getElementById("chinese").textContent = q.chinese;
+    document.getElementById("jyutping").textContent = q.jyutping;
+    document.getElementById("translation").textContent =
+        "English: " + q.translation;
+
+    speak(q.chinese);
+
+}
+
+// ANSWER QUESTION
+
+function chooseAnswer(index) {
+
+    if (answered) return;
+
+    const q = questions[currentQuestion];
+
+    const buttons = document.querySelectorAll(".option");
+    const feedback = document.getElementById("feedback");
+
+    if (index === q.correct) {
+
+        answered = true;
+        score++;
+
+        buttons[index].classList.add("correct");
+
+        buttons.forEach(button => button.disabled = true);
+
+        const reactions = [
+            "嘩！你好叻呀！",
+            "好叻呀！繼續加油！",
+            "係呀！答得好好！",
+            "好啦！你真係識喎！"
+        ];
+
+        const reaction =
+            reactions[Math.floor(Math.random() * reactions.length)];
+
+        feedback.className = "feedback good";
+        feedback.textContent = "🐼 " + reaction + " Correct!";
+
+        document.getElementById("speechBox").textContent = reaction;
+
+        speak(reaction);
+
+        document.getElementById("nextButton").style.display = "inline-block";
+
+    } else {
+
+        buttons[index].classList.add("incorrect");
+
+        const reactions = [
+            "唔啱呀！再試吓啦！",
+            "差少少！再嚟過！",
+            "唔緊要，再試一次啦！"
+        ];
+
+        const reaction =
+            reactions[Math.floor(Math.random() * reactions.length)];
+
+        feedback.className = "feedback bad";
+        feedback.textContent = "🐼 " + reaction + " Try again!";
+
+        document.getElementById("speechBox").textContent = reaction;
+
+        speak(reaction);
+
+    }
+
+}
+
+// SUBTITLES
+
+function toggleSubtitles() {
+
+    const subtitles = document.getElementById("subtitles");
+
+    if (subtitles.style.display === "block") {
+        subtitles.style.display = "none";
+    } else {
+        subtitles.style.display = "block";
+    }
+
+}
+
+// LISTEN AGAIN
+
+function speakCurrent() {
+
+    speak(questions[currentQuestion].chinese);
+
+}
+
+// NEXT QUESTION
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+    if (currentQuestion >= questions.length) {
+        finishPodcast();
+    } else {
+        showQuestion();
+    }
+
+}
+
+// FINISH
+
+function finishPodcast() {
+
+    speechSynthesis.cancel();
+
+    document.getElementById("panda").classList.remove("talking");
+
+    document.getElementById("quizArea").style.display = "none";
+
+    document.getElementById("finishScreen").style.display = "block";
+
+    document.getElementById("progressFill").style.width = "100%";
+
+    document.getElementById("finalScore").textContent =
+        score + " / " + questions.length;
+
+    document.getElementById("finishMessage").textContent =
+        score === questions.length
+        ? "Perfect score! 嘩！你好叻呀！"
+        : "Well done for completing your first podcast! Keep practising!";
+
+    speak("好啦！今日做得好好呀！下次再見！");
+
+}
+
+// RESTART
+
+function restartPodcast() {
+    speechSynthesis.cancel();
+    startPodcast();
+}
+
+initialise();
+
+</script>
+
+</body>
+</html>
