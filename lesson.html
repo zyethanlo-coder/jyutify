@@ -487,6 +487,149 @@ button:disabled {
     margin: 10px 0;
     line-height: 1.5;
 }
+/* =================================
+   BADMINTON CUSTOM LESSON RED THEME
+================================= */
+
+body.badminton-theme {
+    background: #fff5f5;
+    color: #382323;
+}
+
+.badminton-theme header {
+    background: #c62828;
+}
+
+.badminton-theme .progress-bar {
+    background: #f2dada;
+}
+
+.badminton-theme .progress-fill {
+    background: #e53935;
+}
+
+.badminton-theme .topic-label {
+    color: #c62828;
+}
+
+.badminton-theme .primary {
+    background: #c62828;
+    color: white;
+}
+
+.badminton-theme .secondary {
+    background: #fde8e8;
+    color: #b71c1c;
+}
+
+.badminton-theme .speaker {
+    background: #fde8e8;
+    color: #c62828;
+}
+
+.badminton-theme .xp {
+    color: #c62828;
+}
+
+.badminton-theme .note {
+    background: #fff0f0;
+}
+
+.badminton-theme .answer-box {
+    background: #fff0f0;
+}
+
+.badminton-theme .natural-translation {
+    background: #fff0f0;
+}
+
+.badminton-theme .natural-translation strong {
+    color: #c62828;
+}
+
+.badminton-theme .word-part {
+    background: #fff8f8;
+    border-color: #f0d5d5;
+    color: #542323;
+}
+
+.badminton-theme .word-part .part-jyutping {
+    color: #c62828;
+}
+
+.badminton-theme .word-part.selected {
+    background: #fde8e8;
+    border-color: #c62828;
+}
+
+.badminton-theme .word-part.selected .part-chinese {
+    color: #c62828;
+}
+
+.badminton-theme .clickable-chinese {
+    border-bottom-color: #c62828;
+}
+
+.badminton-theme .clickable-chinese:hover {
+    background: #fde8e8;
+}
+
+.badminton-theme .question-chinese {
+    color: #542323;
+}
+
+.badminton-theme .popup-chinese {
+    color: #542323;
+}
+
+.badminton-theme .popup-jyutping {
+    color: #c62828;
+}
+
+.badminton-theme .popup-close {
+    background: #fde8e8;
+    color: #c62828;
+}
+
+.badminton-theme .word-order-answer {
+    background: #fff0f0;
+    border-color: #e8bcbc;
+}
+
+.badminton-theme .word-order-options {
+    background: #fff8f8;
+}
+
+.badminton-theme .word-order-answer .word-tile {
+    background: #fde8e8;
+    border-color: #c62828;
+}
+
+.badminton-theme .word-tile {
+    border-color: #f0d5d5;
+}
+
+.badminton-theme .option {
+    border-color: #f0d5d5;
+}
+
+/* Keep correct answers green */
+.badminton-theme .option.correct {
+    border-color: #20a45c;
+    background: #e8f8ed;
+}
+
+/* Keep incorrect answers red */
+.badminton-theme .option.wrong {
+    border-color: #d9534f;
+    background: #fff0ef;
+}
+
+/* Keep positive feedback green */
+.badminton-theme .feedback.good {
+    background: #e8f8ed;
+    color: #176c39;
+}
 </style>
 </head>
 
@@ -545,7 +688,10 @@ const STORAGE_KEY = "jyutify_progress_v1";
 
 const params = new URLSearchParams(window.location.search);
 const lessonId = params.get("lesson") || "t1u1";
-
+// All custom lessons use the red theme
+if (params.get("type") === "custom") {
+    document.body.classList.add("badminton-theme");
+}
 let lessonData;
 let progress;
 
