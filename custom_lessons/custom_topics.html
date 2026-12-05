@@ -138,14 +138,32 @@ textarea {
     background: #244832;
 }
 
+.submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 .notice {
-    background: #fff8e6;
-    border: 1px solid #ead9a7;
-    color: #77602b;
     padding: 13px;
     border-radius: 9px;
     font-size: 14px;
     line-height: 1.5;
+    margin-top: 18px;
+    display: none;
+}
+
+.notice.success {
+    display: block;
+    background: #e8f6ec;
+    border: 1px solid #b7ddc1;
+    color: #28633a;
+}
+
+.notice.error {
+    display: block;
+    background: #fff0ef;
+    border: 1px solid #e8b9b5;
+    color: #963c35;
 }
 
 footer {
@@ -240,16 +258,13 @@ footer {
                 ></textarea>
             </div>
 
-            <button class="submit-button" type="submit">
+            <button class="submit-button" id="submitButton" type="submit">
                 Submit Topic Request
             </button>
 
         </form>
 
-        <p class="notice" style="margin-top: 18px;">
-            The request system is currently being built.
-            Requests will not be sent or saved yet.
-        </p>
+        <p class="notice" id="message"></p>
     </section>
 
 </main>
@@ -258,12 +273,95 @@ footer {
     Jyutify · Learn Cantonese your way.
 </footer>
 
+<!-- Supabase library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-document.getElementById("requestForm").addEventListener("submit", function(event) {
+
+// SUPABASE CONNECTION
+
+const SUPABASE_URL = "https://bzndnaullzpsnrkcsfse.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_VKt-W4fnWBSRvL8_ztSlkg_V5IIermd";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+
+// FORM SUBMISSION
+
+const form = document.getElementById("requestForm");
+const submitButton = document.getElementById("submitButton");
+const message = document.getElementById("message");
+
+form.addEventListener("submit", async function(event) {
+
     event.preventDefault();
 
-    alert("The request system is not connected yet. Your request has not been saved.");
+    const topicName = document.getElementById("topic").value.trim();
+    const category = document.getElementById("category").value;
+    const description = document.getElementById("description").value.trim();
+
+    if (!topicName || !category || !description) {
+        showMessage("Please complete every field.", "error");
+        return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+
+    message.className = "notice";
+    message.textContent = "";
+
+    try {
+
+        const { error } = await supabaseClient
+            .from("topic_requests")
+            .insert([
+                {
+                    topic_name: topicName,
+                    category: category,
+                    description: description
+                }
+            ]);
+
+        if (error) {
+            throw error;
+        }
+
+        showMessage(
+            "🎉 Your topic request has been submitted successfully! Thank you for helping improve Jyutify.",
+            "success"
+        );
+
+        form.reset();
+
+    } catch (error) {
+
+        console.error("Submission error:", error);
+
+        showMessage(
+            "Something went wrong. Your request could not be submitted. Please try again.",
+            "error"
+        );
+
+    }
+
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit Topic Request";
+
 });
+
+
+function showMessage(text, type) {
+
+    message.textContent = text;
+    message.className = "notice " + type;
+
+}
+
 </script>
 
 </body>
