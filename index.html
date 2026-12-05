@@ -3279,7 +3279,764 @@ function restartPodcast() {
 
 }
 
+// ===================================
+// PODCAST EPISODE 2 UPDATE
+// ===================================
 
+// Episode tracking
+let currentPodcastEpisode = 1;
+let activePodcastQuestions = podcastQuestions;
+let dialogueIndex = 0;
+let dialogueRunning = false;
+
+const episodeTwoDialogue = [
+    {
+        speaker: "panda",
+        name: "Panda Host",
+        chinese: "喂！大家好！歡迎返嚟 Jyutify Podcast！今日我哋會傾吓興趣同埋平時鍾意做啲咩。",
+        jyutping: "Wai2! Daai6 gaa1 hou2! Fun1 jing4 faan1 lai4 Jyutify Podcast! Gam1 jat6 ngo5 dei6 wui5 king1 haa5 hing3 ceoi3 tung4 maai4 ping4 si4 zung1 ji3 zou6 di1 me1.",
+        english: "Hey everyone! Welcome back to Jyutify Podcast! Today we're talking about hobbies and the things we enjoy doing."
+    },
+    {
+        speaker: "fox",
+        name: "Fox",
+        chinese: "你好呀！我叫阿狐！我平時最鍾意聽歌，尤其係廣東歌。",
+        jyutping: "Nei5 hou2 aa3! Ngo5 giu3 Aa3 Wu4! Ngo5 ping4 si4 zeoi3 zung1 ji3 teng1 go1, jau4 kei4 hai6 Gwong2 dung1 go1.",
+        english: "Hello! My name is Fox! I usually enjoy listening to music the most, especially Cantonese songs."
+    },
+    {
+        speaker: "panda",
+        name: "Panda Host",
+        chinese: "哦？咁你每日都聽歌㗎？",
+        jyutping: "O2? Gam3 nei5 mui5 jat6 dou1 teng1 go1 gaa3?",
+        english: "Oh? So do you listen to music every day?"
+    },
+    {
+        speaker: "fox",
+        name: "Fox",
+        chinese: "係呀！我每日都會聽歌，搭車嘅時候尤其鍾意聽。",
+        jyutping: "Hai6 aa3! Ngo5 mui5 jat6 dou1 wui5 teng1 go1, daap3 ce1 ge3 si4 hau6 jau4 kei4 zung1 ji3 teng1.",
+        english: "Yes! I listen to music every day, especially when I'm travelling."
+    },
+    {
+        speaker: "fox",
+        name: "Fox",
+        chinese: "咁你呢？你平時鍾意做啲咩呀？",
+        jyutping: "Gam3 nei5 ne1? Nei5 ping4 si4 zung1 ji3 zou6 di1 me1 aa3?",
+        english: "What about you? What do you usually like doing?"
+    },
+    {
+        speaker: "panda",
+        name: "Panda Host",
+        chinese: "我平時最鍾意打羽毛球，因為好好玩，又可以做運動。",
+        jyutping: "Ngo5 ping4 si4 zeoi3 zung1 ji3 daa2 jyu5 mou4 kau4, jan1 wai6 hou2 hou2 waan2, jau6 ho2 ji5 zou6 wan6 dung6.",
+        english: "I usually enjoy playing badminton the most because it's fun and I can exercise too."
+    },
+    {
+        speaker: "fox",
+        name: "Fox",
+        chinese: "嘩！聽落好好玩喎！你成日打羽毛球㗎？",
+        jyutping: "Waa1! Teng1 lok6 hou2 hou2 waan2 wo3! Nei5 seng4 jat6 daa2 jyu5 mou4 kau4 gaa3?",
+        english: "Wow! That sounds really fun! Do you play badminton often?"
+    },
+    {
+        speaker: "panda",
+        name: "Panda Host",
+        chinese: "係呀，有時我會同朋友一齊打波，之後再去食嘢。",
+        jyutping: "Hai6 aa3, jau5 si4 ngo5 wui5 tung4 pang4 jau5 jat1 cai4 daa2 bo1, zi1 hau6 zoi3 heoi3 sik6 je5.",
+        english: "Yes! Sometimes I play sports with my friends, and afterwards we go out to eat."
+    },
+    {
+        speaker: "fox",
+        name: "Fox",
+        chinese: "聽落真係幾充實！我都想試吓打羽毛球。",
+        jyutping: "Teng1 lok6 zan1 hai6 gei2 cung1 sat6! Ngo5 dou1 soeng2 si3 haa5 daa2 jyu5 mou4 kau4.",
+        english: "That sounds really enjoyable! I'd like to try playing badminton too."
+    },
+    {
+        speaker: "panda",
+        name: "Panda Host",
+        chinese: "好呀！下次我哋可以一齊打波！",
+        jyutping: "Hou2 aa3! Haa6 ci3 ngo5 dei6 ho2 ji5 jat1 cai4 daa2 bo1!",
+        english: "Great! We can play together next time!"
+    },
+    {
+        speaker: "fox",
+        name: "Fox",
+        chinese: "好呀！今日傾得好開心！下次再見！",
+        jyutping: "Hou2 aa3! Gam1 jat6 king1 dak1 hou2 hoi1 sam1! Haa6 ci3 zoi3 gin3!",
+        english: "Sounds good! I've really enjoyed chatting today! See you next time!"
+    }
+];
+
+const episodeTwoQuestions = [
+    {
+        question: "What is Fox's favourite hobby?",
+        chinese: "我平時最鍾意聽歌，尤其係廣東歌。",
+        jyutping: "Ngo5 ping4 si4 zeoi3 zung1 ji3 teng1 go1, jau4 kei4 hai6 Gwong2 dung1 go1.",
+        translation: "I usually enjoy listening to music the most, especially Cantonese songs.",
+        options: [
+            "Playing badminton",
+            "Listening to music",
+            "Watching films",
+            "Reading books"
+        ],
+        correct: 1
+    },
+    {
+        question: "When does Fox especially enjoy listening to music?",
+        chinese: "搭車嘅時候尤其鍾意聽。",
+        jyutping: "Daap3 ce1 ge3 si4 hau6 jau4 kei4 zung1 ji3 teng1.",
+        translation: "I especially enjoy listening when travelling.",
+        options: [
+            "Before sleeping",
+            "At school",
+            "When travelling",
+            "In the morning"
+        ],
+        correct: 2
+    },
+    {
+        question: "What does Panda enjoy doing?",
+        chinese: "我平時最鍾意打羽毛球。",
+        jyutping: "Ngo5 ping4 si4 zeoi3 zung1 ji3 daa2 jyu5 mou4 kau4.",
+        translation: "I usually enjoy playing badminton the most.",
+        options: [
+            "Playing football",
+            "Swimming",
+            "Playing badminton",
+            "Listening to music"
+        ],
+        correct: 2
+    },
+    {
+        question: "Why does Panda enjoy badminton?",
+        chinese: "因為好好玩，又可以做運動。",
+        jyutping: "Jan1 wai6 hou2 hou2 waan2, jau6 ho2 ji5 zou6 wan6 dung6.",
+        translation: "Because it's fun and you can exercise too.",
+        options: [
+            "Because it's easy",
+            "Because it's fun and provides exercise",
+            "Because his friends like it",
+            "Because it is relaxing"
+        ],
+        correct: 1
+    },
+    {
+        question: "What do Panda and his friends sometimes do?",
+        chinese: "有時我會同朋友一齊打波，之後再去食嘢。",
+        jyutping: "Jau5 si4 ngo5 wui5 tung4 pang4 jau5 jat1 cai4 daa2 bo1, zi1 hau6 zoi3 heoi3 sik6 je5.",
+        translation: "Sometimes I play sports with my friends, and afterwards we go out to eat.",
+        options: [
+            "Watch a film and go home",
+            "Play sports and then go out to eat",
+            "Listen to music together",
+            "Go shopping"
+        ],
+        correct: 1
+    },
+    {
+        question: "What does Fox want to try?",
+        chinese: "我都想試吓打羽毛球。",
+        jyutping: "Ngo5 dou1 soeng2 si3 haa5 daa2 jyu5 mou4 kau4.",
+        translation: "I'd like to try playing badminton too.",
+        options: [
+            "Playing badminton",
+            "Learning to sing",
+            "Cooking",
+            "Playing football"
+        ],
+        correct: 0
+    }
+];
+
+
+// Add the second episode card automatically
+(function addEpisodeTwoCard() {
+
+    const firstCard = document.getElementById("episodeOneCard");
+
+    if (!firstCard || document.getElementById("episodeTwoCard")) return;
+
+    const card = document.createElement("div");
+
+    card.className = "episode-card";
+    card.id = "episodeTwoCard";
+    card.onclick = openPodcastEpisodeTwo;
+
+    card.innerHTML = `
+        <div class="episode-icon">🐼🦊</div>
+
+        <div class="episode-info">
+            <div class="episode-label">EPISODE 02</div>
+
+            <h2>Hobbies & Interests</h2>
+
+            <p>
+                Meet Fox and listen to a conversation about hobbies,
+                music and playing sports.
+            </p>
+
+            <div class="episode-status" id="episodeTwoStatus">
+                🔒 Complete Episode 1 to unlock
+            </div>
+        </div>
+    `;
+
+    firstCard.after(card);
+
+})();
+
+
+// Make sure older saved progress gets the new podcast field
+function ensurePodcastProgress() {
+
+    if (!Array.isArray(progress.completedPodcasts)) {
+        progress.completedPodcasts = [];
+    }
+
+}
+
+
+// Unlocking
+function isEpisodeTwoUnlocked() {
+
+    ensurePodcastProgress();
+
+    return hasPodcastTesterAccess() ||
+        progress.completedPodcasts.includes("episode1");
+
+}
+
+
+// Update both episode cards
+function updatePodcastEpisodeAccess() {
+
+    ensurePodcastProgress();
+
+    const cardOne = document.getElementById("episodeOneCard");
+    const statusOne = document.getElementById("episodeStatus");
+
+    const cardTwo = document.getElementById("episodeTwoCard");
+    const statusTwo = document.getElementById("episodeTwoStatus");
+
+    if (cardOne && statusOne) {
+
+        if (isPodcastEpisodeUnlocked()) {
+            cardOne.classList.add("available");
+            statusOne.textContent = "▶ Unlocked! Click to start";
+        } else {
+            cardOne.classList.remove("available");
+            statusOne.textContent =
+                "🔒 Complete all 7 Topic 2 lessons to unlock";
+        }
+
+    }
+
+    if (cardTwo && statusTwo) {
+
+        if (isEpisodeTwoUnlocked()) {
+            cardTwo.classList.add("available");
+            statusTwo.textContent = "▶ Unlocked! Click to start";
+        } else {
+            cardTwo.classList.remove("available");
+            statusTwo.textContent = "🔒 Complete Episode 1 to unlock";
+        }
+
+    }
+
+}
+
+
+// Episode 1
+function openPodcastEpisode() {
+
+    if (!isPodcastEpisodeUnlocked()) {
+        alert("Complete all seven Topic 2 lessons to unlock Episode 1!");
+        return;
+    }
+
+    currentPodcastEpisode = 1;
+    activePodcastQuestions = podcastQuestions;
+
+    document.getElementById("episodeSelection").style.display = "none";
+    document.getElementById("podcastContent").style.display = "block";
+
+    document.getElementById("podcastContent").querySelector(".episode-label").textContent =
+        "EPISODE 01";
+
+    document.querySelector("#podcastContent h2").textContent =
+        "Let's Introduce Ourselves!";
+
+    document.getElementById("panda").textContent = "🐼";
+    document.querySelector(".panda-name").textContent = "Your Panda Host";
+
+    const dialogueArea = document.getElementById("episodeTwoDialogueArea");
+
+    if (dialogueArea) dialogueArea.style.display = "none";
+
+    document.getElementById("quizArea").style.display = "block";
+
+    startPodcast();
+}
+
+
+// Episode 2
+function openPodcastEpisodeTwo() {
+
+    if (!isEpisodeTwoUnlocked()) {
+        alert("Complete Episode 1 to unlock Episode 2!");
+        return;
+    }
+
+    currentPodcastEpisode = 2;
+    activePodcastQuestions = episodeTwoQuestions;
+
+    document.getElementById("episodeSelection").style.display = "none";
+    document.getElementById("podcastContent").style.display = "block";
+
+    document.getElementById("podcastContent").querySelector(".episode-label").textContent =
+        "EPISODE 02";
+
+    document.querySelector("#podcastContent h2").textContent =
+        "Hobbies & Interests";
+
+    document.getElementById("quizArea").style.display = "none";
+    document.getElementById("finishScreen").style.display = "none";
+
+    startEpisodeTwoDialogue();
+}
+
+
+// Create the conversation area
+(function createEpisodeTwoDialogueArea() {
+
+    const quiz = document.getElementById("quizArea");
+
+    if (!quiz || document.getElementById("episodeTwoDialogueArea")) return;
+
+    const area = document.createElement("div");
+
+    area.id = "episodeTwoDialogueArea";
+
+    area.style.display = "none";
+
+    area.innerHTML = `
+        <div style="
+            background:#f6f0ff;
+            border-radius:15px;
+            padding:15px;
+            margin:15px 0;
+            color:#7141ad;
+            font-weight:bold;
+        ">
+            🎙️ Listen to the conversation
+            <div id="dialogueCounter" style="
+                font-size:12px;
+                margin-top:6px;
+                color:#9580ae;
+            "></div>
+        </div>
+
+        <div class="controls">
+            <button class="secondary-button" onclick="replayEpisodeTwoLine()">
+                🔊 Listen Again
+            </button>
+
+            <button class="secondary-button" onclick="togglePodcastSubtitles()">
+                👀 Reveal Subtitles
+            </button>
+        </div>
+
+        <div class="subtitles" id="dialogueSubtitles">
+            <div class="chinese" id="dialogueChinese"></div>
+            <div class="jyutping" id="dialogueJyutping"></div>
+            <div class="translation" id="dialogueEnglish"></div>
+        </div>
+    `;
+
+    quiz.before(area);
+
+})();
+
+
+// Play Episode 2 conversation
+function startEpisodeTwoDialogue() {
+
+    speechSynthesis.cancel();
+
+    dialogueIndex = 0;
+    dialogueRunning = true;
+
+    document.getElementById("finishScreen").style.display = "none";
+    document.getElementById("quizArea").style.display = "none";
+
+    document.getElementById("episodeTwoDialogueArea").style.display = "block";
+    document.getElementById("dialogueSubtitles").style.display = "none";
+
+    document.getElementById("podcastProgressFill").style.width = "0%";
+
+    playEpisodeTwoLine();
+
+}
+
+
+// Play each dialogue line
+function playEpisodeTwoLine() {
+
+    if (dialogueIndex >= episodeTwoDialogue.length) {
+
+        dialogueRunning = false;
+
+        document.getElementById("episodeTwoDialogueArea").style.display = "none";
+        document.getElementById("quizArea").style.display = "block";
+
+        podcastCurrentQuestion = 0;
+        podcastScore = 0;
+
+        showPodcastQuestion();
+
+        return;
+    }
+
+    const line = episodeTwoDialogue[dialogueIndex];
+
+    const panda = document.getElementById("panda");
+
+    panda.textContent = line.speaker === "fox" ? "🦊" : "🐼";
+
+    document.querySelector(".panda-name").textContent = line.name;
+
+    document.getElementById("speechBox").textContent = line.chinese;
+
+    document.getElementById("dialogueCounter").textContent =
+        "Conversation " + (dialogueIndex + 1) +
+        " / " + episodeTwoDialogue.length;
+
+    document.getElementById("dialogueChinese").textContent = line.chinese;
+    document.getElementById("dialogueJyutping").textContent = line.jyutping;
+    document.getElementById("dialogueEnglish").textContent =
+        "English: " + line.english;
+
+    document.getElementById("podcastProgressFill").style.width =
+        (dialogueIndex / episodeTwoDialogue.length * 50) + "%";
+
+    speakEpisodeTwoLine(line.chinese);
+
+}
+
+
+// Speak a line and automatically continue
+function speakEpisodeTwoLine(text) {
+
+    if (!("speechSynthesis" in window)) {
+        dialogueIndex++;
+        playEpisodeTwoLine();
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+
+    utterance.lang = "zh-HK";
+    utterance.rate = 0.85;
+    utterance.pitch = 0.95;
+
+    if (podcastSelectedVoice) {
+        utterance.voice = podcastSelectedVoice;
+    }
+
+    const panda = document.getElementById("panda");
+
+    panda.classList.add("talking");
+
+    utterance.onend = () => {
+
+        panda.classList.remove("talking");
+
+        if (dialogueRunning) {
+            dialogueIndex++;
+            playEpisodeTwoLine();
+        }
+
+    };
+
+    utterance.onerror = () => {
+
+        panda.classList.remove("talking");
+
+        if (dialogueRunning) {
+            dialogueIndex++;
+            playEpisodeTwoLine();
+        }
+
+    };
+
+    speechSynthesis.speak(utterance);
+
+}
+
+
+// Replay the current dialogue line
+function replayEpisodeTwoLine() {
+
+    if (!dialogueRunning) return;
+
+    const line = episodeTwoDialogue[dialogueIndex];
+
+    if (line) {
+        speakEpisodeTwoLine(line.chinese);
+    }
+
+}
+
+
+// Replace the subtitle button so it works for both parts
+function togglePodcastSubtitles() {
+
+    const dialogueArea = document.getElementById("episodeTwoDialogueArea");
+
+    if (
+        currentPodcastEpisode === 2 &&
+        dialogueArea &&
+        dialogueArea.style.display !== "none"
+    ) {
+
+        const subtitles = document.getElementById("dialogueSubtitles");
+
+        subtitles.style.display =
+            subtitles.style.display === "block" ? "none" : "block";
+
+        return;
+    }
+
+    const subtitles = document.getElementById("subtitles");
+
+    subtitles.style.display =
+        subtitles.style.display === "block" ? "none" : "block";
+
+}
+
+
+// Start quiz
+function startPodcast() {
+
+    podcastCurrentQuestion = 0;
+    podcastScore = 0;
+
+    document.getElementById("quizArea").style.display = "block";
+    document.getElementById("finishScreen").style.display = "none";
+
+    showPodcastQuestion();
+
+}
+
+
+// Show questions for whichever episode is active
+function showPodcastQuestion() {
+
+    podcastAnswered = false;
+
+    const q = activePodcastQuestions[podcastCurrentQuestion];
+
+    document.getElementById("questionNumber").textContent =
+        "QUESTION " + (podcastCurrentQuestion + 1) +
+        " / " + activePodcastQuestions.length;
+
+    document.getElementById("question").textContent = q.question;
+
+    document.getElementById("speechBox").textContent = q.chinese;
+
+    const feedback = document.getElementById("feedback");
+
+    feedback.style.display = "none";
+    feedback.className = "feedback";
+
+    document.getElementById("nextButton").style.display = "none";
+    document.getElementById("subtitles").style.display = "none";
+
+    document.getElementById("podcastProgressFill").style.width =
+        (50 + podcastCurrentQuestion / activePodcastQuestions.length * 50) + "%";
+
+    const options = document.getElementById("options");
+
+    options.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "option";
+        button.textContent = option;
+
+        button.onclick = () => choosePodcastAnswer(index);
+
+        options.appendChild(button);
+
+    });
+
+    document.getElementById("chinese").textContent = q.chinese;
+    document.getElementById("jyutping").textContent = q.jyutping;
+    document.getElementById("translation").textContent =
+        "English: " + q.translation;
+
+    podcastSpeak(q.chinese);
+
+}
+
+
+// Answers
+function choosePodcastAnswer(index) {
+
+    if (podcastAnswered) return;
+
+    const q = activePodcastQuestions[podcastCurrentQuestion];
+
+    const buttons = document.querySelectorAll("#podcastsTab .option");
+    const feedback = document.getElementById("feedback");
+
+    if (index === q.correct) {
+
+        podcastAnswered = true;
+        podcastScore++;
+
+        buttons[index].classList.add("correct");
+
+        buttons.forEach(button => button.disabled = true);
+
+        feedback.className = "feedback good";
+        feedback.textContent = "🐼 Correct! 好叻呀！";
+
+        document.getElementById("speechBox").textContent =
+            "好叻呀！答得好好！";
+
+        podcastSpeak("好叻呀！答得好好！");
+
+        document.getElementById("nextButton").style.display = "inline-block";
+
+    } else {
+
+        buttons[index].classList.add("incorrect");
+
+        feedback.className = "feedback bad";
+        feedback.textContent = "唔啱呀！再試吓啦！ Try again!";
+
+        podcastSpeak("唔緊要，再試一次啦！");
+
+    }
+
+}
+
+
+// Listen again
+function speakPodcastCurrent() {
+
+    const q = activePodcastQuestions[podcastCurrentQuestion];
+
+    if (q) {
+        podcastSpeak(q.chinese);
+    }
+
+}
+
+
+// Next question
+function nextPodcastQuestion() {
+
+    podcastCurrentQuestion++;
+
+    if (podcastCurrentQuestion >= activePodcastQuestions.length) {
+        finishPodcast();
+    } else {
+        showPodcastQuestion();
+    }
+
+}
+
+
+// Finish and save episode completion
+async function finishPodcast() {
+
+    speechSynthesis.cancel();
+
+    document.getElementById("panda").classList.remove("talking");
+
+    document.getElementById("quizArea").style.display = "none";
+    document.getElementById("episodeTwoDialogueArea").style.display = "none";
+
+    document.getElementById("finishScreen").style.display = "block";
+
+    document.getElementById("podcastProgressFill").style.width = "100%";
+
+    document.getElementById("finalScore").textContent =
+        podcastScore + " / " + activePodcastQuestions.length;
+
+    document.getElementById("finishMessage").textContent =
+        podcastScore === activePodcastQuestions.length
+            ? "Perfect score! 嘩！你好叻呀！"
+            : "Well done! You've completed this podcast. Keep practising!";
+
+    ensurePodcastProgress();
+
+    const completedId =
+        currentPodcastEpisode === 1 ? "episode1" : "episode2";
+
+    if (!progress.completedPodcasts.includes(completedId)) {
+
+        progress.completedPodcasts.push(completedId);
+
+        await saveProgress();
+
+    }
+
+    updatePodcastEpisodeAccess();
+
+    podcastSpeak(
+        currentPodcastEpisode === 1
+            ? "好啦！今日做得好好呀！下次再見！"
+            : "好啦！今日傾得好開心！下次再見！"
+    );
+
+}
+
+
+// Restart the current episode
+function restartPodcast() {
+
+    speechSynthesis.cancel();
+
+    if (currentPodcastEpisode === 2) {
+        startEpisodeTwoDialogue();
+    } else {
+        activePodcastQuestions = podcastQuestions;
+        startPodcast();
+    }
+
+}
+
+
+// Back to episodes
+function backToPodcastEpisodes() {
+
+    speechSynthesis.cancel();
+
+    dialogueRunning = false;
+
+    document.getElementById("panda").classList.remove("talking");
+
+    document.getElementById("podcastContent").style.display = "none";
+    document.getElementById("episodeSelection").style.display = "block";
+
+    document.getElementById("episodeTwoDialogueArea").style.display = "none";
+
+    updatePodcastEpisodeAccess();
+
+}
+
+
+// Update the new progress field after loading old accounts
+ensurePodcastProgress();
 // ===================================
 // START
 // ===================================
