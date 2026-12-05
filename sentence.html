@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jyutify - Sentence Practice</title>
@@ -407,13 +408,23 @@ button:disabled {
 </div>
 
 <script>
-const STORAGE_KEY = "jyutify_progress_v1";
+/* SUPABASE ACCOUNT AND PROGRESS */
+
+const SUPABASE_URL = "https://bzndnaullzpsnrkcsfse.supabase.co";
+const SUPABASE_KEY = "sb_publishable_VKt-W4fnWBSRvL8_ztSlkg_V5IIermd";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
 
 const params = new URLSearchParams(location.search);
 const lessonId = params.get("lesson") || "s1";
 
 let sentenceData;
 let progress;
+let currentUser = null;
+
 let sectionIndex = 0;
 let exampleIndex = 0;
 let questionIndex = 0;
@@ -428,42 +439,73 @@ let popupWord = null;
 let selectedWords = [];
 let currentWordBank = [];
 
-function getProgress() {
-    try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-
-        return {
-            ...saved,
-            xp: saved.xp || 0,
-            sentenceXP: saved.sentenceXP || 0,
-            completedSentences: Array.isArray(saved.completedSentences)
-                ? saved.completedSentences
-                : [],
-            currentStreak: saved.currentStreak || 0,
-            lastActiveDate: saved.lastActiveDate || null
-        };
-    } catch {
-        return {
-            xp:0,
-            sentenceXP:0,
-            completedSentences:[],
-            currentStreak:0,
-            lastActiveDate:null
-        };
-    }
+function createDefaultProgress() {
+    return {
+        xp: 0,
+        currentStreak: 0,
+        lastActiveDate: null,
+        completedLessons: [],
+        sentenceXP: 0,
+        completedSentences: []
+    };
 }
 
-progress = getProgress();
+progress = createDefaultProgress();
 
-function saveProgress() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+async function loadProgress() {
+    const { data, error } = await supabaseClient
+        .from("user_progress")
+        .select("progress")
+        .eq("user_id", currentUser.id)
+        .maybeSingle();
+
+    if (error) {
+        console.error("Could not load progress:", error);
+        alert("Could not load your progress. Please refresh.");
+        return;
+    }
+
+    progress = {
+        ...createDefaultProgress(),
+        ...(data?.progress || {})
+    };
+
+    if (!Array.isArray(progress.completedSentences)) {
+        progress.completedSentences = [];
+    }
+
+    if (!Array.isArray(progress.completedLessons)) {
+        progress.completedLessons = [];
+    }
+
     updateXP();
+}
+
+async function saveProgress() {
+    if (!currentUser) return;
+
+    const { error } = await supabaseClient
+        .from("user_progress")
+        .upsert({
+            user_id: currentUser.id,
+            progress: progress,
+            updated_at: new Date().toISOString()
+        });
+
+    if (error) {
+        console.error("Could not save progress:", error);
+        alert("Your progress could not be saved. Please try again.");
+        return false;
+    }
+
+    updateXP();
+    return true;
 }
 
 function addXP(amount) {
     progress.xp += amount;
     progress.sentenceXP += amount;
-    saveProgress();
+    updateXP();
 }
 
 function updateXP() {
@@ -1237,7 +1279,7 @@ function startReview() {
 
 /* FINISH */
 
-function finishLesson() {
+async function finishLesson() {
     if (!progress.completedSentences.includes(lessonId)) {
         progress.completedSentences.push(lessonId);
     }
@@ -1248,8 +1290,9 @@ function finishLesson() {
         if (progress.lastActiveDate) {
             const previous = new Date(progress.lastActiveDate);
             const current = new Date(today);
+
             const difference = Math.round(
-                (current-previous)/86400000
+                (current - previous) / 86400000
             );
 
             progress.currentStreak =
@@ -1263,10 +1306,13 @@ function finishLesson() {
         progress.lastActiveDate = today;
     }
 
-    saveProgress();
+    // Save everything to the learner's Supabase account.
+    const saved = await saveProgress();
+
+    if (!saved) return;
 
     document.getElementById("progressText").textContent = "Completed!";
-    updateProgress(1,1);
+    updateProgress(1, 1);
 
     document.getElementById("content").innerHTML = `
         <div class="card" style="text-align:center">
@@ -1275,6 +1321,7 @@ function finishLesson() {
             <h2>Well done!</h2>
 
             <h3>Sentence lesson completed!</h3>
+
             <p class="description">
                 You've finished ${escapeHTML(sentenceData.title)}.
             </p>
@@ -1298,8 +1345,24 @@ function finishLesson() {
         </div>
     `;
 }
+/* CHECK LOGIN BEFORE LOADING THE LESSON */
 
-loadLesson();
+async function initialiseSentenceLesson() {
+    const { data, error } = await supabaseClient.auth.getSession();
+
+    if (error || !data.session) {
+        window.location.replace("login.html");
+        return;
+    }
+
+    currentUser = data.session.user;
+
+    await loadProgress();
+
+    loadLesson();
+}
+
+initialiseSentenceLesson();
 </script>
 
 </body>
