@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -241,6 +240,7 @@ header {
 
 .checkpoint-info { flex: 1; }
 .checkpoint h4 { margin-bottom: 6px; }
+
 .checkpoint p {
     color: #718076;
     font-size: 13px;
@@ -369,8 +369,6 @@ header {
     margin-top: 3px;
 }
 
-/* SENTENCE COURSE */
-
 /* SENTENCE COURSE - BLUE THEME */
 
 .sentence-intro {
@@ -431,17 +429,9 @@ header {
     border-left: 4px solid #dbeafe;
 }
 
-.sentence-card.locked {
-    opacity: 0.7;
-}
-
-.sentence-card-info {
-    flex: 1;
-}
-
-.sentence-card-info h4 {
-    margin-bottom: 6px;
-}
+.sentence-card.locked { opacity: 0.7; }
+.sentence-card-info { flex: 1; }
+.sentence-card-info h4 { margin-bottom: 6px; }
 
 .sentence-card-info p {
     color: #718076;
@@ -456,13 +446,9 @@ header {
     margin-top: 8px;
 }
 
-.sentence-status.locked-status {
-    color: #89948c;
-}
+.sentence-status.locked-status { color: #89948c; }
 
-.sentence-card .unit-button {
-    background: #2563eb;
-}
+.sentence-card .unit-button { background: #2563eb; }
 
 .sentence-card .unit-button.completed {
     background: #e5efff;
@@ -480,6 +466,21 @@ header {
     color: #1d4ed8;
 }
 
+#sentenceRecommendation {
+    border: 1px solid #dbeafe;
+    border-left: 5px solid #2563eb;
+    background: #f8fbff;
+}
+
+#sentenceRecommendation .recommendation-label { color: #2563eb; }
+#sentenceRecommendation h3 { color: #1d4ed8; }
+
+#sentenceRecommendation .unit-button {
+    background: #2563eb;
+    color: white;
+}
+
+#sentenceRecommendation .unit-button:hover { background: #1d4ed8; }
 
 footer {
     text-align: center;
@@ -487,30 +488,7 @@ footer {
     font-size: 12px;
     padding: 25px;
 }
-/* SENTENCE RECOMMENDATION - BLUE THEME */
 
-#sentenceRecommendation {
-    border: 1px solid #dbeafe;
-    border-left: 5px solid #2563eb;
-    background: #f8fbff;
-}
-
-#sentenceRecommendation .recommendation-label {
-    color: #2563eb;
-}
-
-#sentenceRecommendation h3 {
-    color: #1d4ed8;
-}
-
-#sentenceRecommendation .unit-button {
-    background: #2563eb;
-    color: white;
-}
-
-#sentenceRecommendation .unit-button:hover {
-    background: #1d4ed8;
-}
 /* MAIN PAGE LAYOUT */
 
 .page-layout {
@@ -534,19 +512,58 @@ footer {
     flex-shrink: 0;
     background: white;
     border-radius: 16px;
-    padding: 20px 14px;
+    padding: 14px;
     box-shadow: 0 2px 9px rgba(0,0,0,0.04);
     position: sticky;
     top: 20px;
 }
 
-.sidebar-title {
-    font-size: 13px;
+/* Expandable menu heading */
+
+.sidebar-toggle {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 10px;
+    color: #526257;
+    font-size: 14px;
     font-weight: bold;
-    color: #91a096;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    padding: 5px 10px 15px;
+}
+
+.sidebar-toggle:hover {
+    background: #edf5ef;
+    color: #16834a;
+}
+
+.sidebar-toggle-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar-toggle-arrow {
+    font-size: 13px;
+    transition: transform 0.2s;
+}
+
+.sidebar-toggle[aria-expanded="true"] .sidebar-toggle-arrow {
+    transform: rotate(180deg);
+}
+
+/* Hidden until menu is expanded */
+
+.sidebar-menu {
+    display: none;
+    padding-top: 10px;
+}
+
+.sidebar-menu.expanded {
+    display: block;
 }
 
 .sidebar-button {
@@ -583,45 +600,30 @@ footer {
     margin: 12px 5px;
 }
 
-/* MAIN TABS */
+/* TAB COLOURS */
 
-.tabs .tab:nth-child(2) {
-    color: #2563eb;
-}
+.tabs .tab:nth-child(2) { color: #2563eb; }
 
 .tabs .tab:nth-child(2).active {
     background: #e5efff;
     color: #1d4ed8;
 }
 
-.tabs .tab:nth-child(3) {
-    color: #ea7b16;
-}
+.tabs .tab:nth-child(3) { color: #ea7b16; }
 
 .tabs .tab:nth-child(3).active {
     background: #fff0dc;
     color: #c45d08;
 }
 
-.tabs .tab:nth-child(4) {
-    color: #dc2626;
-}
+.tabs .tab:nth-child(4) { color: #16834a; }
 
 .tabs .tab:nth-child(4).active {
-    background: #fff0f0;
-    color: #dc2626;
-}
-
-.tabs .tab:nth-child(5) {
-    color: #16834a;
-}
-
-.tabs .tab:nth-child(5).active {
     background: #e4f4e9;
     color: #16834a;
 }
 
-/* MOBILE SIDEBAR */
+/* MOBILE */
 
 @media(max-width: 750px) {
     .page-layout {
@@ -637,11 +639,7 @@ footer {
         padding: 12px;
     }
 
-    .sidebar-title {
-        padding-bottom: 8px;
-    }
-
-    .sidebar-menu {
+    .sidebar-menu.expanded {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 4px;
@@ -653,10 +651,10 @@ footer {
         margin: 0;
     }
 
-    .container {
-        width: 100%;
-    }
-}dia(max-width: 500px) {
+    .container { width: 100%; }
+}
+
+@media(max-width: 500px) {
     .stats { gap: 8px; }
     .stat { padding: 14px 5px; }
     .stat-number { font-size: 19px; }
@@ -670,7 +668,6 @@ footer {
     .sentence-card { padding: 15px; }
     .sentence-card .unit-button { padding: 10px; }
 
-    /* Smaller search bar */
     .search-container {
         width: 90%;
         margin: 0 auto 22px;
@@ -691,34 +688,9 @@ footer {
         font-size: 13px;
     }
 
-    /* Welcome text slightly to the right */
     .welcome {
         margin-left: 12px;
     }
-}
-
-/* SENTENCES TAB - BLUE THEME */
-
-.tabs .tab:nth-child(2) {
-    color: #2563eb;
-}
-
-.tabs .tab:nth-child(2).active {
-    background: #e5efff;
-    color: #1d4ed8;
-    box-shadow: 0 2px 5px rgba(37, 99, 235, 0.12);
-}
-
-/* REVISION TAB - ORANGE THEME */
-
-.tabs .tab:nth-child(3) {
-    color: #ea7b16;
-}
-
-.tabs .tab:nth-child(3).active {
-    background: #fff0dc;
-    color: #c45d08;
-    box-shadow: 0 2px 5px rgba(234, 123, 22, 0.12);
 }
 </style>
 </head>
@@ -736,9 +708,20 @@ footer {
 
     <aside class="sidebar">
 
-        <div class="sidebar-title">Your Menu</div>
+        <button
+            class="sidebar-toggle"
+            onclick="toggleSidebarMenu()"
+            aria-expanded="false"
+            aria-controls="sidebarMenu"
+        >
+            <span class="sidebar-toggle-left">
+                <span>☰</span>
+                <span>Your Menu</span>
+            </span>
+            <span class="sidebar-toggle-arrow">▼</span>
+        </button>
 
-        <div class="sidebar-menu">
+        <div class="sidebar-menu" id="sidebarMenu">
 
             <button class="sidebar-button" onclick="comingSoon('Words/sentences found hard')">
                 📖 Words/sentences found hard
@@ -772,222 +755,233 @@ footer {
 
     <main class="container">
 
-    <div class="welcome">
-        <h2>Welcome back! 👋</h2>
-        <p>Keep building your Cantonese, one lesson at a time.</p>
-    </div>
-
-    <div class="search-container">
-        <input
-            type="text"
-            id="siteSearch"
-            placeholder="Search or enter a command..."
-            onkeydown="if(event.key === 'Enter') runSearchCommand()"
-        >
-        <button onclick="runSearchCommand()">Search</button>
-        <p id="searchMessage"></p>
-    </div>
-
-    <div class="stats">
-        <div class="stat">
-            <div class="stat-icon">⭐</div>
-            <div class="stat-number" id="xp">0</div>
-            <div class="stat-label">Total XP</div>
+        <div class="welcome">
+            <h2>Welcome back! 👋</h2>
+            <p>Keep building your Cantonese, one lesson at a time.</p>
         </div>
 
-        <div class="stat">
-            <div class="stat-icon">🔥</div>
-            <div class="stat-number" id="streak">0</div>
-            <div class="stat-label">Day streak</div>
+        <div class="search-container">
+            <input
+                type="text"
+                id="siteSearch"
+                placeholder="Search or enter a command..."
+                onkeydown="if(event.key === 'Enter') runSearchCommand()"
+            >
+            <button onclick="runSearchCommand()">Search</button>
+            <p id="searchMessage"></p>
         </div>
 
-        <div class="stat">
-            <div class="stat-icon">🏆</div>
-            <div class="stat-number" id="completed">0</div>
-            <div class="stat-label">Lessons completed</div>
-        </div>
-    </div>
-
-    <div class="tabs">
-
-    <button class="tab active" onclick="showTab('learn', this)">
-        📚 Learn
-    </button>
-
-    <button class="tab" onclick="showTab('sentences', this)">
-        🧩 Sentences
-    </button>
-
-    <button class="tab" onclick="showTab('revision', this)">
-        🔄 Revision
-    </button>
-
-    <button class="tab" onclick="window.location.href='custom_lessons/custom_topics.html'">
-        ✨ Custom Topics
-    </button>
-
-    <button class="tab" onclick="showTab('podcasts', this)">
-        🎧 Podcasts
-    </button>
-
-</div>
-<div style="margin-top: -12px; margin-bottom: 24px;">
-    <button
-        onclick="window.location.href='custom_lessons/custom_topics.html'"
-        style="
-            width: 100%;
-            background: white;
-            color: #dc2626;
-            border: 1px solid #dcebe0;
-            padding: 15px;
-            border-radius: 12px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 2px 9px rgba(0,0,0,0.04);
-        ">
-        ✨ Custom Topics →
-    </button>
-</div>
-
-    <!-- LEARN TAB -->
-
-    <div id="learnTab">
-
-        <h2 class="section-title">Your learning path</h2>
-
-        <div class="recommendation" id="recommendation"></div>
-
-        <div id="courseTopics"></div>
-
-        <div class="panel">
-            <h3>Overall course progress</h3>
-            <p id="overallText">You've completed 0 lessons so far.</p>
-            <div class="progress-bar">
-                <div class="progress-fill" id="overallFill"></div>
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-number" id="xp">0</div>
+                <div class="stat-label">Total XP</div>
             </div>
-            <div class="progress-label">
-                <span id="progressPercent">0% complete</span>
-                <span id="availableLessons">0 lessons available</span>
+
+            <div class="stat">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-number" id="streak">0</div>
+                <div class="stat-label">Day streak</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-number" id="completed">0</div>
+                <div class="stat-label">Lessons completed</div>
             </div>
         </div>
 
-    </div>
+        <!-- MAIN TABS -->
 
-    <!-- SENTENCES TAB -->
+        <div class="tabs">
 
-    <div id="sentencesTab" class="hidden">
+            <button class="tab active" onclick="showTab('learn', this)">
+                📚 Learn
+            </button>
 
-        <h2 class="section-title">Sentence practice 🧩</h2>
+            <button class="tab" onclick="showTab('sentences', this)">
+                🧩 Sentences
+            </button>
 
-        <div class="sentence-intro">
-            <h3>Build your own Cantonese sentences!</h3>
-            <p>
-                Move beyond individual vocabulary and learn how to put
-                Cantonese words together naturally. Work through each
-                lesson to develop your grammar and sentence-building skills.
-            </p>
+            <button class="tab" onclick="showTab('revision', this)">
+                🔄 Revision
+            </button>
+
+            <button class="tab" onclick="showTab('podcasts', this)">
+                🎧 Podcasts
+            </button>
+
         </div>
 
-        <div class="sentence-progress-card">
-            <h3>Your sentence course progress</h3>
-            <p id="sentenceProgressText">0 of 10 sentence lessons completed.</p>
+        <!-- CUSTOM TOPICS BUTTON -->
 
-            <div class="progress-bar">
-                <div class="progress-fill" id="sentenceProgressFill"></div>
+        <div style="margin-top: -12px; margin-bottom: 24px;">
+            <button
+                onclick="window.location.href='custom_lessons/custom_topics.html'"
+                style="
+                    width: 100%;
+                    background: white;
+                    color: #dc2626;
+                    border: 1px solid #dcebe0;
+                    padding: 15px;
+                    border-radius: 12px;
+                    font-size: 15px;
+                    font-weight: bold;
+                    cursor: pointer;
+                    box-shadow: 0 2px 9px rgba(0,0,0,0.04);
+                "
+            >
+                ✨ Custom Topics →
+            </button>
+        </div>
+
+        <!-- LEARN TAB -->
+
+        <div id="learnTab">
+
+            <h2 class="section-title">Your learning path</h2>
+
+            <div class="recommendation" id="recommendation"></div>
+
+            <div id="courseTopics"></div>
+
+            <div class="panel">
+                <h3>Overall course progress</h3>
+                <p id="overallText">You've completed 0 lessons so far.</p>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="overallFill"></div>
+                </div>
+
+                <div class="progress-label">
+                    <span id="progressPercent">0% complete</span>
+                    <span id="availableLessons">0 lessons available</span>
+                </div>
             </div>
 
-            <div class="progress-label">
-                <span id="sentenceProgressPercent">0% complete</span>
-                <span>10 lessons</span>
+        </div>
+
+        <!-- SENTENCES TAB -->
+
+        <div id="sentencesTab" class="hidden">
+
+            <h2 class="section-title">Sentence practice 🧩</h2>
+
+            <div class="sentence-intro">
+                <h3>Build your own Cantonese sentences!</h3>
+                <p>
+                    Move beyond individual vocabulary and learn how to put
+                    Cantonese words together naturally. Work through each
+                    lesson to develop your grammar and sentence-building skills.
+                </p>
             </div>
 
-            <div class="sentence-xp" id="sentenceXPDisplay">
-                ⭐ 0 sentence XP earned
+            <div class="sentence-progress-card">
+                <h3>Your sentence course progress</h3>
+                <p id="sentenceProgressText">0 of 10 sentence lessons completed.</p>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="sentenceProgressFill"></div>
+                </div>
+
+                <div class="progress-label">
+                    <span id="sentenceProgressPercent">0% complete</span>
+                    <span>10 lessons</span>
+                </div>
+
+                <div class="sentence-xp" id="sentenceXPDisplay">
+                    ⭐ 0 sentence XP earned
+                </div>
             </div>
+
+            <div class="recommendation" id="sentenceRecommendation"></div>
+
+            <h3 class="sentence-section-heading">Your sentence lessons</h3>
+
+            <div id="sentenceLessonsList"></div>
+
         </div>
 
-        <div class="recommendation" id="sentenceRecommendation"></div>
+        <!-- REVISION TAB -->
 
-        <h3 class="sentence-section-heading">Your sentence lessons</h3>
+        <div id="revisionTab" class="hidden">
 
-        <div id="sentenceLessonsList"></div>
+            <h2 class="section-title">Revision centre 🔄</h2>
 
-    </div>
-
-    <!-- REVISION TAB -->
-
-    <div id="revisionTab" class="hidden">
-        <h2 class="section-title">Revision centre 🔄</h2>
-
-        <div class="panel">
-            <h3>Keep everything fresh!</h3>
-            <p>Revisit completed lessons or complete special revision checkpoints after finishing a topic.</p>
-        </div>
-
-        <h3 class="section-title">Completed lessons</h3>
-        <div id="revisionList"></div>
-
-        <h3 class="section-title">Completed sentence lessons</h3>
-        <div id="sentenceRevisionList"></div>
-
-        <h3 class="section-title">Revision checkpoints</h3>
-        <div id="checkpointRevisionList"></div>
-    </div>
-
-    <!-- PROGRESS TAB -->
-
-    <div id="progressTab" class="hidden">
-        <h2 class="section-title">Your progress 📊</h2>
-
-        <div class="panel">
-            <h3>Learning statistics</h3>
-            <p id="progressSummary">You haven't completed any lessons yet. Start your first lesson!</p>
-        </div>
-
-        <div class="panel">
-            <h3>Course completion</h3>
-            <div class="progress-bar">
-                <div class="progress-fill" id="progressTabFill"></div>
+            <div class="panel">
+                <h3>Keep everything fresh!</h3>
+                <p>Revisit completed lessons or complete special revision checkpoints after finishing a topic.</p>
             </div>
-            <div class="progress-label">
-                <span id="progressTabPercent">0%</span>
-                <span id="progressTabAvailable">0 available lessons</span>
+
+            <h3 class="section-title">Completed lessons</h3>
+            <div id="revisionList"></div>
+
+            <h3 class="section-title">Completed sentence lessons</h3>
+            <div id="sentenceRevisionList"></div>
+
+            <h3 class="section-title">Revision checkpoints</h3>
+            <div id="checkpointRevisionList"></div>
+
+        </div>
+
+        <!-- PROGRESS TAB -->
+
+        <div id="progressTab" class="hidden">
+
+            <h2 class="section-title">Your progress 📊</h2>
+
+            <div class="panel">
+                <h3>Learning statistics</h3>
+                <p id="progressSummary">You haven't completed any lessons yet. Start your first lesson!</p>
             </div>
+
+            <div class="panel">
+                <h3>Course completion</h3>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressTabFill"></div>
+                </div>
+
+                <div class="progress-label">
+                    <span id="progressTabPercent">0%</span>
+                    <span id="progressTabAvailable">0 available lessons</span>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Sentence course</h3>
+                <p id="sentenceStatsSummary">0 of 10 sentence lessons completed.</p>
+            </div>
+
+            <div class="panel">
+                <h3>Reset your progress</h3>
+                <p>This will delete your XP, streak and completed lessons from this browser.</p>
+                <button class="danger-button" onclick="resetProgress()">Reset everything</button>
+            </div>
+
         </div>
 
-        <div class="panel">
-            <h3>Sentence course</h3>
-            <p id="sentenceStatsSummary">0 of 10 sentence lessons completed.</p>
-        </div>
-
-        <div class="panel">
-            <h3>Reset your progress</h3>
-            <p>This will delete your XP, streak and completed lessons from this browser.</p>
-            <button class="danger-button" onclick="resetProgress()">Reset everything</button>
-        </div>
         <!-- PODCASTS TAB -->
 
-<div id="podcastsTab" class="hidden">
+        <div id="podcastsTab" class="hidden">
 
-    <h2 class="section-title">🎧 Cantonese Podcasts</h2>
+            <h2 class="section-title">🎧 Cantonese Podcasts</h2>
 
-    <div class="panel">
-        <h3>Listen and improve your Cantonese!</h3>
-        <p>
-            This is where your Cantonese podcast collection will eventually live.
-            You'll be able to listen to episodes and develop your listening skills.
-        </p>
-    </div>
+            <div class="panel">
+                <h3>Listen and improve your Cantonese!</h3>
+                <p>
+                    This is where your Cantonese podcast collection will eventually live.
+                    You'll be able to listen to episodes and develop your listening skills.
+                </p>
+            </div>
 
-    <div class="empty">
-        <div class="empty-icon">🎙️</div>
-        <h3>Podcasts are coming soon!</h3>
-        <p>We're preparing something exciting for your Cantonese listening practice.</p>
-    </div>
+            <div class="empty">
+                <div class="empty-icon">🎙️</div>
+                <h3>Podcasts are coming soon!</h3>
+                <p>We're preparing something exciting for your Cantonese listening practice.</p>
+            </div>
 
-</div>
-    </div>
+        </div>
 
     </main>
 
@@ -1721,6 +1715,24 @@ function toggleTopic(topicId, button) {
 }
 
 
+/* EXPANDABLE SIDEBAR MENU */
+
+function toggleSidebarMenu() {
+    const menu = document.getElementById("sidebarMenu");
+    const button = document.querySelector(".sidebar-toggle");
+
+    const isExpanded = button.getAttribute("aria-expanded") === "true";
+
+    if (isExpanded) {
+        menu.classList.remove("expanded");
+        button.setAttribute("aria-expanded", "false");
+    } else {
+        menu.classList.add("expanded");
+        button.setAttribute("aria-expanded", "true");
+    }
+}
+
+
 /* TABS */
 
 function showTab(tab, button) {
@@ -1751,6 +1763,7 @@ function showTab(tab, button) {
     if (tab === "revision") renderRevision();
     if (tab === "progress") renderProgress();
 }
+
 function comingSoon(section) {
     alert(section + " is coming soon! We'll build this section later.");
 }
@@ -1758,6 +1771,7 @@ function comingSoon(section) {
 function showProgressFromSidebar() {
     showTab("progress", null);
 }
+
 
 /* REVISION CENTRE */
 
