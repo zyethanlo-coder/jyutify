@@ -39,10 +39,6 @@ header {
     font-weight: bold;
 }
 
-.header-right {
-    font-size: 14px;
-}
-
 .back-button {
     color: white;
     text-decoration: none;
@@ -50,10 +46,13 @@ header {
     padding: 4px 10px;
     border-radius: 9px;
     font-size: 14px;
-    display: inline-flex;
-    align-items: center;
 }
 
+.container {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
 
 .intro {
     margin-bottom: 30px;
@@ -263,7 +262,6 @@ footer {
     }
 }
 </style>
-
 </head>
 
 <body>
@@ -294,7 +292,7 @@ footer {
         </p>
 
         <div id="lessonList" class="loading">
-            Loading custom lessons...
+            Checking your account...
         </div>
 
     </section>
@@ -380,6 +378,41 @@ const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
 );
+
+let currentUser = null;
+
+
+// AUTHENTICATION
+
+async function initialisePage() {
+
+    try {
+
+        const { data, error } = await supabaseClient.auth.getSession();
+
+        if (error) {
+            throw error;
+        }
+
+        if (!data.session) {
+            window.location.replace("../login.html");
+            return;
+        }
+
+        currentUser = data.session.user;
+
+        await loadCustomLessons();
+
+    } catch (error) {
+
+        console.error("Authentication error:", error);
+
+        document.getElementById("lessonList").textContent =
+            "There was a problem checking your account. Please refresh.";
+
+    }
+
+}
 
 
 // LOAD PUBLISHED CUSTOM LESSONS
@@ -494,6 +527,11 @@ form.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
+    if (!currentUser) {
+        showMessage("Please log in before submitting a request.", "error");
+        return;
+    }
+
     const topicName = document.getElementById("topic").value.trim();
     const category = document.getElementById("category").value;
     const description = document.getElementById("description").value.trim();
@@ -515,6 +553,7 @@ form.addEventListener("submit", async function(event) {
             .from("topic_requests")
             .insert([
                 {
+                    user_id: currentUser.id,
                     topic_name: topicName,
                     category: category,
                     description: description
@@ -561,7 +600,7 @@ function showMessage(text, type) {
 
 // START
 
-loadCustomLessons();
+initialisePage();
 
 </script>
 
