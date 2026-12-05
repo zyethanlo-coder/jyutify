@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jyutify - Sentence Revision</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f7ff;
+    color: #24344d;
+}
+
+header {
+    background: #2563eb;
+    color: white;
+    padding: 18px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 { font-size: 23px; }
+
+header a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 720px;
+    margin: 30px auto;
+    padding: 0 16px 40px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 3px 14px rgba(0,0,0,.06);
+    margin-bottom: 18px;
+}
+
+.topic {
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.description {
+    color: #66758b;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.progress-bar {
+    height: 9px;
+    background: #dce7fa;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 22px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #2563eb;
+    transition: width .3s;
+}
+
+.chinese {
+    font-size: 31px;
+    font-weight: bold;
+    color: #193968;
+    margin: 20px 0 10px;
+    line-height: 1.5;
+}
+
+.jyutping {
+    font-size: 19px;
+    color: #2563eb;
+    margin-bottom: 12px;
+}
+
+.options {
+    margin-top: 20px;
+}
+
+.option {
+    display: block;
+    width: 100%;
+    background: white;
+    border: 2px solid #dce6f5;
+    text-align: left;
+    margin: 10px 0;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #f3f7ff;
+}
+
+.option.correct {
+    border-color: #20a45c;
+    background: #e8f8ed;
+}
+
+.option.wrong {
+    border-color: #d9534f;
+    background: #fff0ef;
+}
+
+.option:disabled {
+    cursor: default;
+    color: #24344d;
+}
+
+.feedback {
+    display: none;
+    padding: 16px;
+    border-radius: 12px;
+    margin-top: 18px;
+    line-height: 1.6;
+}
+
+.feedback.good {
+    display: block;
+    background: #e8f8ed;
+    color: #176c39;
+}
+
+.feedback.bad {
+    display: block;
+    background: #fff0ef;
+    color: #a52e2a;
+}
+
+button {
+    border: none;
+    border-radius: 11px;
+    padding: 14px 18px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.primary {
+    background: #2563eb;
+    color: white;
+    width: 100%;
+    margin-top: 18px;
+}
+
+.secondary {
+    background: #e5efff;
+    color: #1d4ed8;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.result-icon {
+    font-size: 65px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.score {
+    font-size: 42px;
+    font-weight: bold;
+    color: #2563eb;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.result-details {
+    background: #f3f7ff;
+    padding: 17px;
+    border-radius: 12px;
+    line-height: 2;
+    margin-top: 20px;
+}
+
+@media(max-width: 500px) {
+    .card { padding: 20px; }
+    h2 { font-size: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Jyutify</h1>
+    <a href="index.html">✕ Exit</a>
+</header>
+
+<div class="container">
+
+    <div id="intro" class="card">
+        <div class="topic">SENTENCE STRUCTURE REVISION</div>
+
+        <h2>S1–S5 Revision Quiz</h2>
+
+        <p class="description">
+            Test your understanding of the first five sentence
+            structure topics. Questions will be randomly ordered.
+        </p>
+
+        <div class="result-details">
+            📚 5 topics<br>
+            ❓ 20 questions<br>
+            ⭐ 5 XP per correct answer<br>
+            🎯 Multiple choice and translation
+        </div>
+
+        <button class="primary" onclick="startQuiz()">
+            Start revision →
+        </button>
+    </div>
+
+    <div id="quiz" class="hidden">
+
+        <div class="progress-info">
+            <span id="questionNumber">Question 1/20</span>
+            <span id="scoreDisplay">⭐ 0 XP</span>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress"></div>
+        </div>
+
+        <div class="card">
+
+            <div class="topic" id="topicLabel"></div>
+
+            <h2 id="question"></h2>
+
+            <div id="prompt"></div>
+
+            <div class="options" id="options"></div>
+
+            <div id="feedback" class="feedback"></div>
+
+            <button id="nextButton"
+                class="primary hidden"
+                onclick="nextQuestion()">
+                Continue →
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="results" class="card hidden">
+
+        <div class="topic">REVISION COMPLETE</div>
+
+        <h2 id="resultTitle">Quiz complete!</h2>
+
+        <div class="result-icon" id="resultIcon">🏆</div>
+
+        <div class="score" id="finalScore">0/20</div>
+
+        <p style="text-align:center;color:#66758b">
+            Your final score
+        </p>
+
+        <div class="result-details" id="resultDetails"></div>
+
+        <button class="primary" onclick="startQuiz()">
+            Retry quiz ↻
+        </button>
+
+        <button class="secondary"
+            style="width:100%;margin-top:10px"
+            onclick="location.href='index.html'">
+            Back home
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+const questionBank = [
+
+/* S1 - BASIC SENTENCE STRUCTURE */
+
+{
+topic: "S1 - Basic Sentence Structure",
+question: "What does 我 mean?",
+prompt: "我",
+jyutping: "ngo5",
+options: ["I / me", "You", "He / she", "We"],
+answer: "I / me",
+explanation: "我 (ngo5) means I or me."
+},
+
+{
+topic: "S1 - Basic Sentence Structure",
+question: "Choose the correct translation.",
+prompt: "I am a student.",
+options: ["我係學生", "你係學生", "我唔係學生", "佢係學生"],
+answer: "我係學生",
+explanation: "我 (I) + 係 (am) + 學生 (student)."
+},
+
+{
+topic: "S1 - Basic Sentence Structure",
+question: "What does 係 mean?",
+prompt: "係",
+jyutping: "hai6",
+options: ["Am / is / are", "Not", "Have", "Go"],
+answer: "Am / is / are",
+explanation: "係 connects a subject to a noun or identity."
+},
+
+{
+topic: "S1 - Basic Sentence Structure",
+question: "Translate into Cantonese.",
+prompt: "You are a teacher.",
+options: ["你係老師", "我係老師", "你係學生", "佢係老師"],
+answer: "你係老師",
+explanation: "你 (nei5) means you, and 老師 (lou5 si1) means teacher."
+},
+
+/* S2 - SUBJECT, VERB AND OBJECT */
+
+{
+topic: "S2 - Subject, Verb and Object",
+question: "What is the usual Cantonese word order?",
+prompt: "Choose the correct structure.",
+options: [
+"Subject + Verb + Object",
+"Object + Subject + Verb",
+"Verb + Object + Subject",
+"Subject + Object + Verb"
+],
+answer: "Subject + Verb + Object",
+explanation: "Cantonese commonly follows Subject + Verb + Object."
+},
+
+{
+topic: "S2 - Subject, Verb and Object",
+question: "What does 我食飯 mean?",
+prompt: "我食飯",
+jyutping: "ngo5 sik6 faan6",
+options: ["I eat rice / a meal", "I drink water", "You eat rice", "I go home"],
+answer: "I eat rice / a meal",
+explanation: "我 = I, 食 = eat, 飯 = rice or a meal."
+},
+
+{
+topic: "S2 - Subject, Verb and Object",
+question: "Which word means drink?",
+prompt: "飲",
+jyutping: "jam2",
+options: ["Drink", "Eat", "Go", "See"],
+answer: "Drink",
+explanation: "飲 (jam2) means drink."
+},
+
+{
+topic: "S2 - Subject, Verb and Object",
+question: "Translate into Cantonese.",
+prompt: "I drink water.",
+options: ["我飲水", "我食水", "你飲水", "我飲飯"],
+answer: "我飲水",
+explanation: "我 (I) + 飲 (drink) + 水 (water)."
+},
+
+/* S3 - NEGATIVE SENTENCES */
+
+{
+topic: "S3 - Negative Sentences",
+question: "Which word is commonly used to make a negative sentence?",
+prompt: "唔",
+jyutping: "m4",
+options: ["唔", "係", "有", "好"],
+answer: "唔",
+explanation: "唔 (m4) is used to express 'not' or 'don't' in many sentences."
+},
+
+{
+topic: "S3 - Negative Sentences",
+question: "What does 我唔食飯 mean?",
+prompt: "我唔食飯",
+jyutping: "ngo5 m4 sik6 faan6",
+options: ["I don't eat rice", "I eat rice", "You don't eat rice", "I don't drink water"],
+answer: "I don't eat rice",
+explanation: "唔 comes before the verb to make it negative."
+},
+
+{
+topic: "S3 - Negative Sentences",
+question: "Translate into Cantonese.",
+prompt: "I don't drink water.",
+options: ["我唔飲水", "我飲水", "我唔食水", "你唔飲水"],
+answer: "我唔飲水",
+explanation: "我 + 唔 + 飲 + 水."
+},
+
+{
+topic: "S3 - Negative Sentences",
+question: "What is the negative form of 我係學生?",
+prompt: "I am a student → I am NOT a student",
+options: ["我唔係學生", "我係學生", "我唔食學生", "你唔係學生"],
+answer: "我唔係學生",
+explanation: "唔 is placed before 係 to create 我唔係學生."
+},
+
+/* S4 - ASKING QUESTIONS */
+
+{
+topic: "S4 - Asking Questions",
+question: "Which ending can turn a statement into a yes/no question?",
+prompt: "嗎",
+jyutping: "maa3",
+options: ["嗎", "唔", "係", "有"],
+answer: "嗎",
+explanation: "嗎 (maa3) can be used at the end of a statement to form a question."
+},
+
+{
+topic: "S4 - Asking Questions",
+question: "What does 你係學生嗎 mean?",
+prompt: "你係學生嗎？",
+jyutping: "nei5 hai6 hok6 saang1 maa3",
+options: ["Are you a student?", "You are a teacher.", "I am a student.", "Are you eating?"],
+answer: "Are you a student?",
+explanation: "嗎 turns the statement into a yes/no question."
+},
+
+{
+topic: "S4 - Asking Questions",
+question: "What does 乜嘢 mean?",
+prompt: "乜嘢",
+jyutping: "mat1 je5",
+options: ["What", "Where", "Who", "When"],
+answer: "What",
+explanation: "乜嘢 (mat1 je5) means what."
+},
+
+{
+topic: "S4 - Asking Questions",
+question: "Translate: What do you eat?",
+prompt: "What do you eat?",
+options: ["你食乜嘢？", "你飲乜嘢？", "我食飯。", "你係學生嗎？"],
+answer: "你食乜嘢？",
+explanation: "你 (you) + 食 (eat) + 乜嘢 (what)."
+},
+
+/* S5 - DESCRIBING THINGS */
+
+{
+topic: "S5 - Describing Things",
+question: "What does 好 mean?",
+prompt: "好",
+jyutping: "hou2",
+options: ["Good / very", "Not", "Eat", "Water"],
+answer: "Good / very",
+explanation: "好 (hou2) means good and can also mean very before an adjective."
+},
+
+{
+topic: "S5 - Describing Things",
+question: "What does 好大 mean?",
+prompt: "好大",
+jyutping: "hou2 daai6",
+options: ["Very big", "Very small", "Very good", "Very fast"],
+answer: "Very big",
+explanation: "好 (very) + 大 (big)."
+},
+
+{
+topic: "S5 - Describing Things",
+question: "Translate into Cantonese.",
+prompt: "It is very good.",
+options: ["好好", "唔好", "好大", "我係好"],
+answer: "好好",
+explanation: "好 can mean very, and 好 can also mean good."
+},
+
+{
+topic: "S5 - Describing Things",
+question: "Which word means small?",
+prompt: "細",
+jyutping: "sai3",
+options: ["Small", "Big", "Good", "Fast"],
+answer: "Small",
+explanation: "細 (sai3) means small."
+}
+
+];
+
+let questions = [];
+let current = 0;
+let score = 0;
+let xp = 0;
+let answered = false;
+
+function shuffle(array) {
+    let copy = [...array];
+
+    for(let i = copy.length - 1; i > 0; i--) {
+        let j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+
+    return copy;
+}
+
+function startQuiz() {
+
+    questions = shuffle(questionBank);
+    current = 0;
+    score = 0;
+    xp = 0;
+
+    document.getElementById("intro").classList.add("hidden");
+    document.getElementById("results").classList.add("hidden");
+    document.getElementById("quiz").classList.remove("hidden");
+
+    renderQuestion();
+}
+
+function renderQuestion() {
+
+    answered = false;
+
+    let q = questions[current];
+
+    document.getElementById("questionNumber").textContent =
+        `Question ${current + 1}/20`;
+
+    document.getElementById("scoreDisplay").textContent =
+        `⭐ ${xp} XP`;
+
+    document.getElementById("progress").style.width =
+        `${current / 20 * 100}%`;
+
+    document.getElementById("topicLabel").textContent = q.topic;
+    document.getElementById("question").textContent = q.question;
+
+    let prompt = document.getElementById("prompt");
+
+    if(q.prompt) {
+        prompt.innerHTML = `
+            <div class="chinese">${q.prompt}</div>
+            ${q.jyutping ? `<div class="jyutping">${q.jyutping}</div>` : ""}
+        `;
+    } else {
+        prompt.innerHTML = "";
+    }
+
+    document.getElementById("feedback").className = "feedback";
+    document.getElementById("feedback").innerHTML = "";
+
+    document.getElementById("nextButton").classList.add("hidden");
+    document.getElementById("options").innerHTML = "";
+
+    shuffle(q.options).forEach(option => {
+
+        let button = document.createElement("button");
+
+        button.className = "option";
+        button.textContent = option;
+
+        button.onclick = () => checkAnswer(button, option);
+
+        document.getElementById("options").appendChild(button);
+
+    });
+}
+
+function checkAnswer(button, answer) {
+
+    if(answered) return;
+
+    answered = true;
+
+    let q = questions[current];
+    let correct = answer === q.answer;
+
+    let buttons = document.querySelectorAll(".option");
+
+    buttons.forEach(btn => {
+
+        btn.disabled = true;
+
+        if(btn.textContent === q.answer) {
+            btn.classList.add("correct");
+        }
+
+    });
+
+    let feedback = document.getElementById("feedback");
+
+    if(correct) {
+
+        score++;
+        xp += 5;
+
+        feedback.className = "feedback good";
+
+        feedback.innerHTML =
+            `<strong>✓ Correct! +5 XP</strong><br>${q.explanation}`;
+
+    } else {
+
+        button.classList.add("wrong");
+
+        feedback.className = "feedback bad";
+
+        feedback.innerHTML =
+            `<strong>✗ Not quite!</strong><br>
+            Correct answer: <strong>${q.answer}</strong><br>
+            ${q.explanation}`;
+
+    }
+
+    document.getElementById("scoreDisplay").textContent =
+        `⭐ ${xp} XP`;
+
+    document.getElementById("nextButton").classList.remove("hidden");
+
+    document.getElementById("nextButton").textContent =
+        current === 19 ? "See results →" : "Continue →";
+
+}
+
+function nextQuestion() {
+
+    current++;
+
+    if(current >= questions.length) {
+        finishQuiz();
+    } else {
+        renderQuestion();
+    }
+
+}
+
+function finishQuiz() {
+
+    document.getElementById("quiz").classList.add("hidden");
+    document.getElementById("results").classList.remove("hidden");
+
+    let percentage = Math.round(score / 20 * 100);
+
+    let rating;
+    let icon;
+
+    if(percentage >= 90) {
+        rating = "Excellent!";
+        icon = "🏆";
+    } else if(percentage >= 75) {
+        rating = "Great work!";
+        icon = "🌟";
+    } else if(percentage >= 60) {
+        rating = "Good effort!";
+        icon = "👏";
+    } else if(percentage >= 40) {
+        rating = "Keep practising!";
+        icon = "📚";
+    } else {
+        rating = "Time to revise!";
+        icon = "💪";
+    }
+
+    document.getElementById("resultTitle").textContent = rating;
+    document.getElementById("resultIcon").textContent = icon;
+
+    document.getElementById("finalScore").textContent =
+        `${score}/20`;
+
+    document.getElementById("resultDetails").innerHTML = `
+        Correct answers: ${score}/20<br>
+        Accuracy: ${percentage}%<br>
+        XP earned: ⭐ ${xp}<br>
+        Topics covered: S1, S2, S3, S4 and S5
+    `;
+
+    document.getElementById("progress").style.width = "100%";
+
+}
+
+</script>
+
+</body>
+</html>
