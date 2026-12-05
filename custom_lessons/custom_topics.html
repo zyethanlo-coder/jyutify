@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jyutify - Custom Topics</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f8f5;
+    color: #24352a;
+}
+
+header {
+    background: #243f32;
+    color: white;
+    padding: 22px;
+}
+
+.header-content {
+    max-width: 1000px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.back-button {
+    color: white;
+    text-decoration: none;
+    background: #3d604c;
+    padding: 10px 16px;
+    border-radius: 9px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.intro {
+    margin-bottom: 30px;
+}
+
+.intro h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.intro p {
+    color: #647469;
+    line-height: 1.6;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.section h2 {
+    margin-bottom: 12px;
+}
+
+.section-description {
+    color: #718076;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.empty-state {
+    background: #f4f8f5;
+    border: 2px dashed #cbd8ce;
+    padding: 35px 20px;
+    text-align: center;
+    border-radius: 12px;
+    color: #718076;
+}
+
+.empty-state .icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d5dfd7;
+    border-radius: 9px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    margin-top: 7px;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.submit-button {
+    background: #315b43;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit-button:hover {
+    background: #244832;
+}
+
+.notice {
+    background: #fff8e6;
+    border: 1px solid #ead9a7;
+    color: #77602b;
+    padding: 13px;
+    border-radius: 9px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #89958d;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="logo">Jyutify</div>
+        <a class="back-button" href="../index.html">← Home</a>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="intro">
+        <h1>✨ Custom Topics</h1>
+        <p>
+            Explore additional Cantonese topics created for Jyutify.
+            Have an idea for a new topic? Send us a request!
+        </p>
+    </div>
+
+    <section class="section">
+        <h2>📚 Available Custom Lessons</h2>
+
+        <p class="section-description">
+            These are additional topics that have been approved
+            and added to Jyutify.
+        </p>
+
+        <div class="empty-state">
+            <div class="icon">📖</div>
+            <h3>No custom lessons yet</h3>
+            <p>Approved custom topics will appear here.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>💡 Request a Topic</h2>
+
+        <p class="section-description">
+            What would you like to learn in Cantonese?
+            Submit an idea and it could become a future Jyutify lesson!
+        </p>
+
+        <form id="requestForm">
+
+            <div>
+                <label for="topic">Topic name</label>
+                <input
+                    type="text"
+                    id="topic"
+                    placeholder="e.g. Talking about badminton"
+                    required
+                    maxlength="100"
+                >
+            </div>
+
+            <div>
+                <label for="category">Topic category</label>
+
+                <select id="category" required>
+                    <option value="">Choose a category</option>
+                    <option>Everyday conversation</option>
+                    <option>School and education</option>
+                    <option>Food and restaurants</option>
+                    <option>Travel and transport</option>
+                    <option>Sports and hobbies</option>
+                    <option>Work and careers</option>
+                    <option>Hong Kong culture</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="description">
+                    What would you like included?
+                </label>
+
+                <textarea
+                    id="description"
+                    placeholder="Describe the vocabulary, phrases or situations you'd like to learn..."
+                    required
+                    maxlength="1000"
+                ></textarea>
+            </div>
+
+            <button class="submit-button" type="submit">
+                Submit Topic Request
+            </button>
+
+        </form>
+
+        <p class="notice" style="margin-top: 18px;">
+            The request system is currently being built.
+            Requests will not be sent or saved yet.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    Jyutify · Learn Cantonese your way.
+</footer>
+
+<script>
+document.getElementById("requestForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    alert("The request system is not connected yet. Your request has not been saved.");
+});
+</script>
+
+</body>
+</html>
