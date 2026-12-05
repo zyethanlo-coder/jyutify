@@ -1051,6 +1051,8 @@ async function initialiseAuthentication() {
     document.getElementById("loggedInUser").textContent =
         "👤 " + username;
 
+    await loadProgress();
+
     document.body.classList.remove("auth-checking");
     document.body.classList.add("auth-ready");
 }
@@ -1318,55 +1320,89 @@ const sentenceLessons = [
 ];
 
 
-/* PROGRESS */
+/* PROGRESS — SUPABASE */
 
-function getProgress() {
-    try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
-            xp: 0,
-            currentStreak: 0,
-            completedLessons: [],
-            sentenceXP: 0,
-            completedSentences: []
-        };
-    } catch {
-        return {
-            xp: 0,
-            currentStreak: 0,
-            completedLessons: [],
-            sentenceXP: 0,
-            completedSentences: []
-        };
+function createDefaultProgress() {
+    return {
+        xp: 0,
+        currentStreak: 0,
+        lastActiveDate: null,
+        completedLessons: [],
+        sentenceXP: 0,
+        completedSentences: []
+    };
+}
+
+let progress = createDefaultProgress();
+
+async function loadProgress() {
+    const { data, error } = await supabaseClient
+        .from("user_progress")
+        .select("progress")
+        .eq("user_id", currentUser.id)
+        .maybeSingle();
+
+    if (error) {
+        console.error("Could not load progress:", error);
+        alert("There was a problem loading your progress. Please refresh.");
+        return;
     }
+
+    if (data) {
+        progress = {
+            ...createDefaultProgress(),
+            ...data.progress
+        };
+    } else {
+        progress = createDefaultProgress();
+
+        const { error: insertError } = await supabaseClient
+            .from("user_progress")
+            .insert({
+                user_id: currentUser.id,
+                progress: progress
+            });
+
+        if (insertError) {
+            console.error("Could not create progress:", insertError);
+            alert("There was a problem setting up your progress.");
+            return;
+        }
+    }
+
+    if (!Array.isArray(progress.completedLessons)) {
+        progress.completedLessons = [];
+    }
+
+    if (!Array.isArray(progress.completedSentences)) {
+        progress.completedSentences = [];
+    }
+
+    if (typeof progress.sentenceXP !== "number") {
+        progress.sentenceXP = 0;
+    }
+
+    if (typeof progress.xp !== "number") {
+        progress.xp = 0;
+    }
+
+    updateHomepage();
 }
 
-let progress = getProgress();
+async function saveProgress() {
+    if (!currentUser) return;
 
-if (!Array.isArray(progress.completedLessons)) {
-    progress.completedLessons = [];
-}
+    const { error } = await supabaseClient
+        .from("user_progress")
+        .upsert({
+            user_id: currentUser.id,
+            progress: progress,
+            updated_at: new Date().toISOString()
+        });
 
-if (!Array.isArray(progress.completedSentences)) {
-    progress.completedSentences = [];
-}
-
-if (typeof progress.sentenceXP !== "number") {
-    progress.sentenceXP = 0;
-}
-
-if (typeof progress.xp !== "number") {
-    progress.xp = 0;
-}
-
-if (
-    progress.completedLessons.includes("unit1-part1") &&
-    !progress.completedLessons.includes("t1u1")
-) {
-    progress.completedLessons.push("t1u1");
-}
-
-function saveProgress() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    if (error) {
+        console.error("Could not save progress:", error);
+    }
 }
 
 function isCompleted(id) {
