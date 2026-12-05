@@ -424,7 +424,55 @@ button:disabled {
         padding: 10px;
     }
 }
+/* WORD ORDER QUESTIONS */
 
+.word-order-area {
+    margin: 20px 0;
+}
+
+.word-order-answer,
+.word-order-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    min-height: 55px;
+    padding: 12px;
+    border-radius: 12px;
+    margin: 12px 0;
+}
+
+.word-order-answer {
+    background: #eff8f1;
+    border: 2px dashed #b8d8c1;
+}
+
+.word-order-options {
+    background: #f5f6f8;
+}
+
+.word-tile {
+    background: white;
+    color: #183e29;
+    border: 2px solid #dce8df;
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 19px;
+}
+
+.word-tile:disabled {
+    opacity: 0.35;
+}
+
+.word-order-answer .word-tile {
+    background: #e8f8ed;
+    border-color: #20a45c;
+}
+
+.word-order-instruction {
+    color: #718076;
+    font-size: 14px;
+    margin: 10px 0;
+}
 .chinese {
     font-size: 30px;
     font-weight: bold;
@@ -518,7 +566,8 @@ let popupWord = null;
 
 let listeningEnabled = true;
 let speakingEnabled = true;
-
+let wordOrderSelection = [];
+let wordOrderParts = [];
 /* BROWSER BACK BUTTON */
 
 history.pushState({ jyutifyLesson: true }, "", location.href);
@@ -774,8 +823,11 @@ function speakPopupWord() {
 
 function loadLesson() {
     const script = document.createElement("script");
-    script.src = "lessons/" + lessonId + ".js";
+    const isCustomLesson = params.get("type") === "custom";
 
+    script.src = isCustomLesson
+        ? "custom_lessons/approved/" + lessonId + ".js"
+        : "lessons/" + lessonId + ".js";
     script.onload = function() {
         if (
             !window.lessonData ||
@@ -1289,7 +1341,9 @@ function renderQuestion() {
             </div>
         `;
     }
-
+    else if (type === "wordOrder") {
+        html = makeWordOrderQuestion(word);
+    }
     else if (type === "scenario") {
         html = makeMultipleChoice(
             scenario || "What would you say?",
@@ -1371,7 +1425,157 @@ function makeOptions(word, field) {
         `;
     }).join("");
 }
+/* WORD ORDER QUESTIONS */
 
+function makeWordOrderQuestion(word) {
+    if (!Array.isArray(word.wordOrderParts) ||
+        word.wordOrderParts.length < 2) {
+        return "<p>This word-order question is missing its sentence parts.</p>";
+    }
+
+    wordOrderParts = shuffle(word.wordOrderParts);
+    wordOrderSelection = [];
+
+    return `
+        <h3>Put the words in the correct order.</h3>
+
+        <p class="description">
+            ${escapeHTML(word.naturalEnglish || word.english)}
+        </p>
+
+        <p class="word-order-instruction">
+            Tap the words below to build the Cantonese sentence.
+        </p>
+
+        <div id="wordOrderAnswer" class="word-order-answer">
+            <span class="small-text">Your sentence will appear here...</span>
+        </div>
+
+        <div id="wordOrderOptions" class="word-order-options">
+            ${wordOrderParts.map((part, index) => `
+                <button class="word-tile"
+                    id="wordTile${index}"
+                    onclick="selectWordTile(${index})">
+                    ${renderClickableChinese(part)}
+                </button>
+            `).join("")}
+        </div>
+
+        <button class="secondary"
+            style="width:100%;margin-top:10px"
+            onclick="resetWordOrder()">
+            ↻ Reset sentence
+        </button>
+
+        <button class="primary"
+            id="checkWordOrderButton"
+            onclick="checkWordOrder()"
+            disabled>
+            Check answer
+        </button>
+    `;
+}
+
+function selectWordTile(index) {
+    if (answered) return;
+
+    const tile = document.getElementById("wordTile" + index);
+
+    if (!tile || tile.disabled) return;
+
+    wordOrderSelection.push({
+        index: index,
+        text: wordOrderParts[index]
+    });
+
+    tile.disabled = true;
+
+    updateWordOrderDisplay();
+}
+
+function updateWordOrderDisplay() {
+    const answerArea = document.getElementById("wordOrderAnswer");
+
+    if (wordOrderSelection.length === 0) {
+        answerArea.innerHTML =
+            '<span class="small-text">Your sentence will appear here...</span>';
+    } else {
+        answerArea.innerHTML = wordOrderSelection.map((item, index) => `
+            <button class="word-tile"
+                onclick="removeWordTile(${index})">
+                ${renderClickableChinese(item.text)}
+            </button>
+        `).join("");
+    }
+
+    document.getElementById("checkWordOrderButton").disabled =
+        wordOrderSelection.length !== wordOrderParts.length;
+}
+
+function removeWordTile(selectionIndex) {
+    if (answered) return;
+
+    const removed = wordOrderSelection.splice(selectionIndex, 1)[0];
+
+    document.getElementById("wordTile" + removed.index).disabled = false;
+
+    updateWordOrderDisplay();
+}
+
+function resetWordOrder() {
+    if (answered) return;
+
+    wordOrderSelection = [];
+
+    wordOrderParts.forEach((part, index) => {
+        document.getElementById("wordTile" + index).disabled = false;
+    });
+
+    updateWordOrderDisplay();
+}
+
+function checkWordOrder() {
+    if (answered) return;
+
+    if (wordOrderSelection.length !== wordOrderParts.length) return;
+
+    answered = true;
+
+    const selectedSentence = wordOrderSelection
+        .map(item => item.text);
+
+    const correctSentence = currentWord.wordOrderParts;
+
+    const correct = selectedSentence.every(
+        (part, index) => part === correctSentence[index]
+    );
+
+    document.querySelectorAll("#wordOrderOptions button, #wordOrderAnswer button")
+        .forEach(button => button.disabled = true);
+
+    if (correct) {
+        playAnswerSound(true);
+
+        addXP(10);
+        quizXP += 10;
+
+        showFeedback(true, "Perfect sentence! +10 XP");
+
+    } else {
+        playAnswerSound(false);
+
+        reviewQueue.push(currentQuestion);
+
+        showFeedback(
+            false,
+            "Not quite! The correct sentence is: " +
+            correctSentence.join("") +
+            ". You'll practise it again."
+        );
+    }
+
+    showNextButton();
+}
 /* ANSWER CHECKING */
 
 function checkAnswer(button, selectedIndex) {
