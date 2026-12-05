@@ -511,8 +511,152 @@ footer {
 #sentenceRecommendation .unit-button:hover {
     background: #1d4ed8;
 }
+/* MAIN PAGE LAYOUT */
 
-@media(max-width: 500px) {
+.page-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    max-width: 1250px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.container {
+    flex: 1;
+    min-width: 0;
+}
+
+/* LEFT SIDEBAR */
+
+.sidebar {
+    width: 235px;
+    flex-shrink: 0;
+    background: white;
+    border-radius: 16px;
+    padding: 20px 14px;
+    box-shadow: 0 2px 9px rgba(0,0,0,0.04);
+    position: sticky;
+    top: 20px;
+}
+
+.sidebar-title {
+    font-size: 13px;
+    font-weight: bold;
+    color: #91a096;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 5px 10px 15px;
+}
+
+.sidebar-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: transparent;
+    border: none;
+    padding: 13px 11px;
+    border-radius: 10px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: bold;
+    color: #526257;
+    cursor: pointer;
+    margin-bottom: 5px;
+    transition: 0.2s;
+}
+
+.sidebar-button:hover {
+    background: #edf5ef;
+    color: #16834a;
+}
+
+.sidebar-button.active {
+    background: #e4f4e9;
+    color: #16834a;
+}
+
+.sidebar-divider {
+    height: 1px;
+    background: #e8eee9;
+    margin: 12px 5px;
+}
+
+/* MAIN TABS */
+
+.tabs .tab:nth-child(2) {
+    color: #2563eb;
+}
+
+.tabs .tab:nth-child(2).active {
+    background: #e5efff;
+    color: #1d4ed8;
+}
+
+.tabs .tab:nth-child(3) {
+    color: #ea7b16;
+}
+
+.tabs .tab:nth-child(3).active {
+    background: #fff0dc;
+    color: #c45d08;
+}
+
+.tabs .tab:nth-child(4) {
+    color: #dc2626;
+}
+
+.tabs .tab:nth-child(4).active {
+    background: #fff0f0;
+    color: #dc2626;
+}
+
+.tabs .tab:nth-child(5) {
+    color: #16834a;
+}
+
+.tabs .tab:nth-child(5).active {
+    background: #e4f4e9;
+    color: #16834a;
+}
+
+/* MOBILE SIDEBAR */
+
+@media(max-width: 750px) {
+    .page-layout {
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 18px;
+        padding: 0 12px;
+    }
+
+    .sidebar {
+        width: 100%;
+        position: static;
+        padding: 12px;
+    }
+
+    .sidebar-title {
+        padding-bottom: 8px;
+    }
+
+    .sidebar-menu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 4px;
+    }
+
+    .sidebar-button {
+        font-size: 12px;
+        padding: 11px 7px;
+        margin: 0;
+    }
+
+    .container {
+        width: 100%;
+    }
+}dia(max-width: 500px) {
     .stats { gap: 8px; }
     .stat { padding: 14px 5px; }
     .stat-number { font-size: 19px; }
@@ -588,7 +732,45 @@ footer {
     </div>
 </header>
 
-<div class="container">
+<div class="page-layout">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-title">Your Menu</div>
+
+        <div class="sidebar-menu">
+
+            <button class="sidebar-button" onclick="comingSoon('Words/sentences found hard')">
+                📖 Words/sentences found hard
+            </button>
+
+            <button class="sidebar-button" onclick="comingSoon('My Pet')">
+                🐾 My Pet
+            </button>
+
+            <button class="sidebar-button" onclick="comingSoon('Games')">
+                🎮 Games
+            </button>
+
+            <button class="sidebar-button" onclick="comingSoon('Paragraph Analysis')">
+                📝 Paragraph Analysis
+            </button>
+
+            <button class="sidebar-button" onclick="comingSoon('Writing')">
+                ✍️ Writing
+            </button>
+
+            <div class="sidebar-divider"></div>
+
+            <button class="sidebar-button" onclick="showProgressFromSidebar()">
+                📊 Progress
+            </button>
+
+        </div>
+
+    </aside>
+
+    <main class="container">
 
     <div class="welcome">
         <h2>Welcome back! 👋</h2>
@@ -627,12 +809,28 @@ footer {
     </div>
 
     <div class="tabs">
-    <button class="tab active" onclick="showTab('learn', this)">📚 Learn</button>
-    <button class="tab" onclick="showTab('sentences', this)">🧩 Sentences</button>
-    <button class="tab" onclick="showTab('revision', this)">🔄 Revision</button>
-    <button class="tab" onclick="showTab('progress', this)">📊 Progress</button>
-</div>
 
+    <button class="tab active" onclick="showTab('learn', this)">
+        📚 Learn
+    </button>
+
+    <button class="tab" onclick="showTab('sentences', this)">
+        🧩 Sentences
+    </button>
+
+    <button class="tab" onclick="showTab('revision', this)">
+        🔄 Revision
+    </button>
+
+    <button class="tab" onclick="window.location.href='custom_lessons/custom_topics.html'">
+        ✨ Custom Topics
+    </button>
+
+    <button class="tab" onclick="showTab('podcasts', this)">
+        🎧 Podcasts
+    </button>
+
+</div>
 <div style="margin-top: -12px; margin-bottom: 24px;">
     <button
         onclick="window.location.href='custom_lessons/custom_topics.html'"
@@ -768,7 +966,30 @@ footer {
             <p>This will delete your XP, streak and completed lessons from this browser.</p>
             <button class="danger-button" onclick="resetProgress()">Reset everything</button>
         </div>
+        <!-- PODCASTS TAB -->
+
+<div id="podcastsTab" class="hidden">
+
+    <h2 class="section-title">🎧 Cantonese Podcasts</h2>
+
+    <div class="panel">
+        <h3>Listen and improve your Cantonese!</h3>
+        <p>
+            This is where your Cantonese podcast collection will eventually live.
+            You'll be able to listen to episodes and develop your listening skills.
+        </p>
     </div>
+
+    <div class="empty">
+        <div class="empty-icon">🎙️</div>
+        <h3>Podcasts are coming soon!</h3>
+        <p>We're preparing something exciting for your Cantonese listening practice.</p>
+    </div>
+
+</div>
+    </div>
+
+    </main>
 
 </div>
 
@@ -1503,10 +1724,18 @@ function toggleTopic(topicId, button) {
 /* TABS */
 
 function showTab(tab, button) {
-    document.getElementById("learnTab").classList.add("hidden");
-    document.getElementById("sentencesTab").classList.add("hidden");
-    document.getElementById("revisionTab").classList.add("hidden");
-    document.getElementById("progressTab").classList.add("hidden");
+
+    const tabs = [
+        "learn",
+        "sentences",
+        "revision",
+        "progress",
+        "podcasts"
+    ];
+
+    tabs.forEach(name => {
+        document.getElementById(name + "Tab").classList.add("hidden");
+    });
 
     document.getElementById(tab + "Tab").classList.remove("hidden");
 
@@ -1514,7 +1743,9 @@ function showTab(tab, button) {
         item.classList.remove("active");
     });
 
-    button.classList.add("active");
+    if (button) {
+        button.classList.add("active");
+    }
 
     if (tab === "sentences") renderSentences();
     if (tab === "revision") renderRevision();
