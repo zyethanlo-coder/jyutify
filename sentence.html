@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,12 +10,12 @@
 
 body {
     font-family:Arial,sans-serif;
-    background:#f4f8f5;
-    color:#24352a;
+    background:#f3f7ff;
+    color:#24344d;
 }
 
 header {
-    background:#16834a;
+    background:#2563eb;
     color:white;
     padding:18px 20px;
     display:flex;
@@ -47,7 +46,7 @@ header a {
 }
 
 .topic-label {
-    color:#16834a;
+    color:#2563eb;
     font-size:13px;
     font-weight:bold;
     margin-bottom:8px;
@@ -57,7 +56,7 @@ h2 { font-size:25px; margin-bottom:12px; }
 h3 { font-size:19px; margin-bottom:12px; }
 
 .description {
-    color:#66756b;
+    color:#66758b;
     line-height:1.6;
     margin-bottom:18px;
 }
@@ -67,12 +66,12 @@ h3 { font-size:19px; margin-bottom:12px; }
     justify-content:space-between;
     margin-bottom:8px;
     font-size:14px;
-    color:#52665a;
+    color:#52647d;
 }
 
 .progress-bar {
     height:9px;
-    background:#dce8df;
+    background:#dce7fa;
     border-radius:20px;
     overflow:hidden;
     margin-bottom:22px;
@@ -81,12 +80,12 @@ h3 { font-size:19px; margin-bottom:12px; }
 .progress-fill {
     height:100%;
     width:0%;
-    background:#20a45c;
+    background:#2563eb;
     transition:width .3s;
 }
 
 .example {
-    background:#f5f8f5;
+    background:#f3f7ff;
     padding:16px;
     border-radius:12px;
     margin:12px 0;
@@ -96,18 +95,18 @@ h3 { font-size:19px; margin-bottom:12px; }
 .example-chinese {
     font-size:27px;
     font-weight:bold;
-    color:#183e29;
+    color:#193968;
     margin:8px 0;
 }
 
 .example-jyutping {
-    color:#16834a;
+    color:#2563eb;
     font-size:17px;
     margin:6px 0;
 }
 
 .example-english {
-    color:#66756b;
+    color:#66758b;
     font-size:14px;
 }
 
@@ -126,20 +125,24 @@ button:disabled {
 }
 
 .primary {
-    background:#16834a;
+    background:#2563eb;
     color:white;
     width:100%;
     margin-top:18px;
 }
 
+.primary:hover {
+    background:#1d4ed8;
+}
+
 .secondary {
-    background:#e8f3eb;
-    color:#16834a;
+    background:#e5efff;
+    color:#1d4ed8;
 }
 
 .speaker {
-    background:#e8f3eb;
-    color:#16834a;
+    background:#e5efff;
+    color:#1d4ed8;
     border-radius:50px;
     padding:10px 15px;
     margin:8px 0;
@@ -149,7 +152,7 @@ button:disabled {
     display:block;
     width:100%;
     background:white;
-    border:2px solid #e1e9e3;
+    border:2px solid #dce6f5;
     text-align:left;
     margin:10px 0;
     padding:16px;
@@ -189,7 +192,7 @@ button:disabled {
 
 .small-text {
     font-size:13px;
-    color:#718076;
+    color:#718096;
     margin-top:12px;
 }
 
@@ -199,13 +202,13 @@ button:disabled {
     font-size:30px;
     font-weight:bold;
     margin:12px 0;
-    color:#183e29;
+    color:#193968;
     line-height:1.5;
 }
 
 .jyutping {
     font-size:19px;
-    color:#16834a;
+    color:#2563eb;
     margin:10px 0;
     line-height:1.5;
 }
@@ -213,19 +216,19 @@ button:disabled {
 .clickable-chinese {
     display:inline;
     cursor:pointer;
-    border-bottom:2px dotted #16834a;
+    border-bottom:2px dotted #2563eb;
     border-radius:3px;
 }
 
 .clickable-chinese:hover {
-    background:#e8f5eb;
+    background:#e5efff;
 }
 
 /* WORD ORDER */
 
 .order-area {
-    background:#f5f8f5;
-    border:2px dashed #cbdccf;
+    background:#f3f7ff;
+    border:2px dashed #bfd2f5;
     border-radius:13px;
     padding:15px;
     min-height:75px;
@@ -234,7 +237,7 @@ button:disabled {
 
 .order-area-title {
     font-size:13px;
-    color:#718076;
+    color:#718096;
     font-weight:bold;
     margin-bottom:12px;
 }
@@ -254,9 +257,9 @@ button:disabled {
 }
 
 .word-chip {
-    background:#e8f3eb;
-    color:#176c39;
-    border:2px solid #d5e9da;
+    background:#e5efff;
+    color:#1d4ed8;
+    border:2px solid #cbdcfb;
     padding:12px 16px;
     border-radius:10px;
     font-size:19px;
@@ -264,9 +267,9 @@ button:disabled {
 }
 
 .word-chip.selected {
-    background:#16834a;
+    background:#2563eb;
     color:white;
-    border-color:#16834a;
+    border-color:#2563eb;
 }
 
 .word-chip:disabled {
@@ -307,18 +310,18 @@ button:disabled {
 .popup-chinese {
     font-size:38px;
     font-weight:bold;
-    color:#183e29;
+    color:#193968;
     margin:10px 0;
 }
 
 .popup-jyutping {
-    color:#16834a;
+    color:#2563eb;
     font-size:19px;
     margin-bottom:12px;
 }
 
 .popup-meaning {
-    color:#52665a;
+    color:#52647d;
     font-size:16px;
     line-height:1.5;
     margin-bottom:15px;
@@ -326,8 +329,8 @@ button:disabled {
 
 .popup-close {
     width:100%;
-    background:#e8f3eb;
-    color:#16834a;
+    background:#e5efff;
+    color:#1d4ed8;
     margin-top:8px;
 }
 
@@ -337,7 +340,7 @@ button:disabled {
 }
 
 .answer-box {
-    background:#eff8f1;
+    background:#eff5ff;
     padding:18px;
     border-radius:12px;
     margin:18px 0;
@@ -480,9 +483,6 @@ function escapeHTML(value) {
 
 /* AUDIO */
 
-
-/* AUDIO */
-
 let soundContext = null;
 
 function speak(text) {
@@ -501,7 +501,6 @@ function speak(text) {
     window.speechSynthesis.speak(utterance);
 }
 
-// Short cheerful sound for correct answers
 function playCorrectSound() {
     try {
         const AudioContextClass =
@@ -524,7 +523,10 @@ function playCorrectSound() {
             const gain = soundContext.createGain();
 
             oscillator.type = "sine";
-            oscillator.frequency.setValueAtTime(frequency, now + index * 0.12);
+            oscillator.frequency.setValueAtTime(
+                frequency,
+                now + index * 0.12
+            );
 
             gain.gain.setValueAtTime(0.001, now + index * 0.12);
             gain.gain.exponentialRampToValueAtTime(
@@ -544,25 +546,6 @@ function playCorrectSound() {
         console.log("Correct sound unavailable:", error);
     }
 }
-
-// Big WOOOOOOHOO voice at the end of a lesson!
-function playWoohooSound() {
-    if (!("speechSynthesis" in window)) return;
-
-    window.speechSynthesis.cancel();
-
-    const woohoo = new SpeechSynthesisUtterance(
-        "Woooooohooooo!"
-    );
-
-    woohoo.lang = "en-GB";
-    woohoo.rate = 0.85;
-    woohoo.pitch = 1.25;
-    woohoo.volume = 1;
-
-    window.speechSynthesis.speak(woohoo);
-}
-
 
 /* DICTIONARY */
 
@@ -864,7 +847,6 @@ function renderQuestion() {
 
     const prompt = currentQuestion.prompt || "";
 
-    // Listening questions never display the Chinese answer.
     const promptHTML = questionType === "listening"
         ? `<p class="description">${escapeHTML(prompt)}</p>`
         : /[\u3400-\u9fff]/.test(prompt)
@@ -995,7 +977,6 @@ function renderQuestion() {
 
 function speakQuestion() {
     if (currentQuestion.type === "listening") {
-        // Use a separate audio field, never the answer field.
         if (!currentQuestion.audio) {
             alert("This listening question needs an audio field in its lesson data.");
             return;
@@ -1283,7 +1264,6 @@ function finishLesson() {
     }
 
     saveProgress();
-    playWoohooSound();
 
     document.getElementById("progressText").textContent = "Completed!";
     updateProgress(1,1);
@@ -1292,15 +1272,15 @@ function finishLesson() {
         <div class="card" style="text-align:center">
             <div class="result-icon">🎉</div>
 
-            <h2>WOOOOOOHOO!!! 🎉</h2>
-            
+            <h2>Well done!</h2>
+
             <h3>Sentence lesson completed!</h3>
             <p class="description">
                 You've finished ${escapeHTML(sentenceData.title)}.
             </p>
 
             <div class="answer-box">
-                <h2 style="color:#16834a">
+                <h2 style="color:#2563eb">
                     ⭐ ${quizXP} XP earned
                 </h2>
 
