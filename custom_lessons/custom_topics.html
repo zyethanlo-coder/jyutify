@@ -1,368 +1,377 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+\<!DOCTYPE html>
 
-<title>Jyutify - Custom Topics</title>
+\<html lang="en">
+\<head>
+\<meta charset="UTF-8">
+\<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+\<title>Jyutify - Custom Topics\</title>
+
+\<style>
+\* {
+&#x20;   margin: 0;
+&#x20;   padding: 0;
+&#x20;   box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #f4f8f5;
-    color: #24352a;
+&#x20;   font-family: Arial, sans-serif;
+&#x20;   background: #fff5f5;
+&#x20;   color: #382424;
 }
 
 header {
-    background: #243f32;
-    color: white;
-    padding: 22px;
+&#x20;   background: #8f2525;
+&#x20;   color: white;
+&#x20;   padding: 22px;
 }
 
 .header-content {
-    max-width: 1000px;
-    margin: auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+&#x20;   max-width: 1000px;
+&#x20;   margin: auto;
+&#x20;   display: flex;
+&#x20;   justify-content: space-between;
+&#x20;   align-items: center;
 }
 
 .logo {
-    font-size: 25px;
-    font-weight: bold;
+&#x20;   font-size: 25px;
+&#x20;   font-weight: bold;
 }
 
 .back-button {
-    color: white;
-    text-decoration: none;
-    background: #3d604c;
-    padding: 10px 16px;
-    border-radius: 9px;
+&#x20;   color: white;
+&#x20;   text-decoration: none;
+&#x20;   background: #b84343;
+&#x20;   padding: 10px 16px;
+&#x20;   border-radius: 9px;
+}
+
+.back-button\:hover {
+&#x20;   background: #cf5555;
 }
 
 .container {
-    max-width: 1000px;
-    margin: 35px auto;
-    padding: 0 20px;
+&#x20;   max-width: 1000px;
+&#x20;   margin: 35px auto;
+&#x20;   padding: 0 20px;
 }
 
 .intro {
-    margin-bottom: 30px;
+&#x20;   margin-bottom: 30px;
 }
 
 .intro h1 {
-    font-size: 32px;
-    margin-bottom: 10px;
+&#x20;   font-size: 32px;
+&#x20;   margin-bottom: 10px;
+&#x20;   color: #8f2525;
 }
 
 .intro p {
-    color: #647469;
-    line-height: 1.6;
+&#x20;   color: #806666;
+&#x20;   line-height: 1.6;
 }
 
 .section {
-    background: white;
-    padding: 25px;
-    border-radius: 15px;
-    margin-bottom: 25px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+&#x20;   background: white;
+&#x20;   padding: 25px;
+&#x20;   border-radius: 15px;
+&#x20;   margin-bottom: 25px;
+&#x20;   box-shadow: 0 3px 12px rgba(120, 30, 30, 0.07);
+&#x20;   border: 1px solid #f2dddd;
 }
 
 .section h2 {
-    margin-bottom: 12px;
+&#x20;   margin-bottom: 12px;
+&#x20;   color: #8f2525;
 }
 
 .section-description {
-    color: #718076;
-    margin-bottom: 20px;
-    line-height: 1.5;
+&#x20;   color: #806666;
+&#x20;   margin-bottom: 20px;
+&#x20;   line-height: 1.5;
+}
+
+.lesson-list {
+&#x20;   display: grid;
+&#x20;   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+&#x20;   gap: 16px;
+}
+
+.lesson-card {
+&#x20;   background: #fffafa;
+&#x20;   border: 1px solid #edcccc;
+&#x20;   border-radius: 12px;
+&#x20;   padding: 20px;
+&#x20;   display: flex;
+&#x20;   flex-direction: column;
+&#x20;   transition: 0.2s;
+}
+
+.lesson-card\:hover {
+&#x20;   transform: translateY(-3px);
+&#x20;   box-shadow: 0 5px 14px rgba(143, 37, 37, 0.12);
+}
+
+.lesson-category {
+&#x20;   display: inline-block;
+&#x20;   background: #ffe4e4;
+&#x20;   color: #9c3030;
+&#x20;   padding: 5px 9px;
+&#x20;   border-radius: 20px;
+&#x20;   font-size: 12px;
+&#x20;   font-weight: bold;
+&#x20;   margin-bottom: 12px;
+&#x20;   align-self: flex-start;
+}
+
+.lesson-card h3 {
+&#x20;   color: #792323;
+&#x20;   margin-bottom: 9px;
+&#x20;   font-size: 19px;
+}
+
+.lesson-card p {
+&#x20;   color: #806666;
+&#x20;   line-height: 1.5;
+&#x20;   font-size: 14px;
+&#x20;   margin-bottom: 18px;
+&#x20;   flex-grow: 1;
+}
+
+.lesson-button {
+&#x20;   display: block;
+&#x20;   text-align: center;
+&#x20;   background: #a52f2f;
+&#x20;   color: white;
+&#x20;   padding: 12px;
+&#x20;   border-radius: 9px;
+&#x20;   text-decoration: none;
+&#x20;   font-weight: bold;
+}
+
+.lesson-button\:hover {
+&#x20;   background: #812323;
 }
 
 .empty-state {
-    background: #f4f8f5;
-    border: 2px dashed #cbd8ce;
-    padding: 35px 20px;
-    text-align: center;
-    border-radius: 12px;
-    color: #718076;
+&#x20;   background: #fff7f7;
+&#x20;   border: 2px dashed #e6bebe;
+&#x20;   padding: 35px 20px;
+&#x20;   text-align: center;
+&#x20;   border-radius: 12px;
+&#x20;   color: #806666;
 }
 
 .empty-state .icon {
-    font-size: 38px;
-    margin-bottom: 12px;
+&#x20;   font-size: 38px;
+&#x20;   margin-bottom: 12px;
+}
+
+.loading {
+&#x20;   text-align: center;
+&#x20;   padding: 25px;
+&#x20;   color: #806666;
 }
 
 form {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+&#x20;   display: flex;
+&#x20;   flex-direction: column;
+&#x20;   gap: 15px;
 }
 
 label {
-    font-weight: bold;
+&#x20;   font-weight: bold;
+&#x20;   color: #542d2d;
 }
 
 input, textarea, select {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #d5dfd7;
-    border-radius: 9px;
-    font-family: Arial, sans-serif;
-    font-size: 15px;
-    margin-top: 7px;
+&#x20;   width: 100%;
+&#x20;   padding: 13px;
+&#x20;   border: 1px solid #e2caca;
+&#x20;   border-radius: 9px;
+&#x20;   font-family: Arial, sans-serif;
+&#x20;   font-size: 15px;
+&#x20;   margin-top: 7px;
+&#x20;   background: white;
+}
+
+input\:focus, textarea\:focus, select\:focus {
+&#x20;   outline: 2px solid #d77b7b;
+&#x20;   border-color: #a52f2f;
 }
 
 textarea {
-    min-height: 110px;
-    resize: vertical;
+&#x20;   min-height: 110px;
+&#x20;   resize: vertical;
 }
 
 .submit-button {
-    background: #315b43;
-    color: white;
-    border: none;
-    padding: 14px;
-    border-radius: 9px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
+&#x20;   background: #a52f2f;
+&#x20;   color: white;
+&#x20;   border: none;
+&#x20;   padding: 14px;
+&#x20;   border-radius: 9px;
+&#x20;   font-size: 16px;
+&#x20;   font-weight: bold;
+&#x20;   cursor: pointer;
 }
 
-.submit-button:hover {
-    background: #244832;
+.submit-button\:hover {
+&#x20;   background: #812323;
 }
 
-.submit-button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+.submit-button\:disabled {
+&#x20;   opacity: 0.6;
+&#x20;   cursor: not-allowed;
 }
 
 .notice {
-    padding: 13px;
-    border-radius: 9px;
-    font-size: 14px;
-    line-height: 1.5;
-    margin-top: 18px;
-    display: none;
+&#x20;   padding: 13px;
+&#x20;   border-radius: 9px;
+&#x20;   font-size: 14px;
+&#x20;   line-height: 1.5;
+&#x20;   margin-top: 18px;
+&#x20;   display: none;
 }
 
 .notice.success {
-    display: block;
-    background: #e8f6ec;
-    border: 1px solid #b7ddc1;
-    color: #28633a;
+&#x20;   display: block;
+&#x20;   background: #e8f6ec;
+&#x20;   border: 1px solid #b7ddc1;
+&#x20;   color: #28633a;
 }
 
 .notice.error {
-    display: block;
-    background: #fff0ef;
-    border: 1px solid #e8b9b5;
-    color: #963c35;
+&#x20;   display: block;
+&#x20;   background: #fff0ef;
+&#x20;   border: 1px solid #e8b9b5;
+&#x20;   color: #963c35;
 }
 
 footer {
-    text-align: center;
-    padding: 25px;
-    color: #89958d;
+&#x20;   text-align: center;
+&#x20;   padding: 25px;
+&#x20;   color: #a58b8b;
 }
-</style>
-</head>
 
-<body>
+@media (max-width: 600px) {
+&#x20;   .intro h1 {
+&#x20;       font-size: 27px;
+&#x20;   }
 
-<header>
-    <div class="header-content">
-        <div class="logo">Jyutify</div>
-        <a class="back-button" href="../index.html">← Home</a>
+&#x20;   .section {
+&#x20;       padding: 20px;
+&#x20;   }
+}
+\</style>
+
+\</head>
+
+\<body>
+
+\<header>
+&#x20;   \<div class="header-content">
+&#x20;       \<div class="logo">Jyutify\</div>
+&#x20;       \<a class="back-button" href="../index.html">← Home\</a>
+&#x20;   \</div>
+\</header>
+
+\<main class="container">
+
+```
+<div class="intro">
+    <h1>✨ Custom Topics</h1>
+    <p>
+        Explore additional Cantonese topics created for Jyutify.
+        Have an idea for a new topic? Send us a request!
+    </p>
+</div>
+
+<section class="section">
+
+    <h2>📚 Available Custom Lessons</h2>
+
+    <p class="section-description">
+        Explore extra Cantonese lessons created from topic requests.
+    </p>
+
+    <div id="lessonList" class="loading">
+        Loading custom lessons...
     </div>
-</header>
 
-<main class="container">
+</section>
 
-    <div class="intro">
-        <h1>✨ Custom Topics</h1>
-        <p>
-            Explore additional Cantonese topics created for Jyutify.
-            Have an idea for a new topic? Send us a request!
-        </p>
-    </div>
+<section class="section">
 
-    <section class="section">
-        <h2>📚 Available Custom Lessons</h2>
+    <h2>💡 Request a Topic</h2>
 
-        <p class="section-description">
-            These are additional topics that have been approved
-            and added to Jyutify.
-        </p>
+    <p class="section-description">
+        What would you like to learn in Cantonese?
+        Submit an idea and it could become a future Jyutify lesson!
+    </p>
 
-        <div class="empty-state">
-            <div class="icon">📖</div>
-            <h3>No custom lessons yet</h3>
-            <p>Approved custom topics will appear here.</p>
+    <form id="requestForm">
+
+        <div>
+            <label for="topic">Topic name</label>
+            <input
+                type="text"
+                id="topic"
+                placeholder="e.g. Talking about badminton"
+                required
+                maxlength="100"
+            >
         </div>
-    </section>
 
-    <section class="section">
-        <h2>💡 Request a Topic</h2>
+        <div>
+            <label for="category">Topic category</label>
 
-        <p class="section-description">
-            What would you like to learn in Cantonese?
-            Submit an idea and it could become a future Jyutify lesson!
-        </p>
+            <select id="category" required>
+                <option value="">Choose a category</option>
+                <option>Everyday conversation</option>
+                <option>School and education</option>
+                <option>Food and restaurants</option>
+                <option>Travel and transport</option>
+                <option>Sports and hobbies</option>
+                <option>Work and careers</option>
+                <option>Hong Kong culture</option>
+                <option>Other</option>
+            </select>
+        </div>
 
-        <form id="requestForm">
+        <div>
+            <label for="description">
+                What would you like included?
+            </label>
 
-            <div>
-                <label for="topic">Topic name</label>
-                <input
-                    type="text"
-                    id="topic"
-                    placeholder="e.g. Talking about badminton"
-                    required
-                    maxlength="100"
-                >
-            </div>
+            <textarea
+                id="description"
+                placeholder="Describe the vocabulary, phrases or situations you'd like to learn..."
+                required
+                maxlength="1000"
+            ></textarea>
+        </div>
 
-            <div>
-                <label for="category">Topic category</label>
+        <button class="submit-button" id="submitButton" type="submit">
+            Submit Topic Request
+        </button>
 
-                <select id="category" required>
-                    <option value="">Choose a category</option>
-                    <option>Everyday conversation</option>
-                    <option>School and education</option>
-                    <option>Food and restaurants</option>
-                    <option>Travel and transport</option>
-                    <option>Sports and hobbies</option>
-                    <option>Work and careers</option>
-                    <option>Hong Kong culture</option>
-                    <option>Other</option>
-                </select>
-            </div>
+    </form>
 
-            <div>
-                <label for="description">
-                    What would you like included?
-                </label>
+    <p class="notice" id="message"></p>
 
-                <textarea
-                    id="description"
-                    placeholder="Describe the vocabulary, phrases or situations you'd like to learn..."
-                    required
-                    maxlength="1000"
-                ></textarea>
-            </div>
+</section>
+```
 
-            <button class="submit-button" id="submitButton" type="submit">
-                Submit Topic Request
-            </button>
+\</main>
 
-        </form>
+\<footer>
+&#x20;   Jyutify · Learn Cantonese your way.
+\</footer>
 
-        <p class="notice" id="message"></p>
-    </section>
+\<script src="[https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2](https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2)">\</script>
 
-</main>
+\<script>  // SUPABASE CONNECTION  const SUPABASE_URL = "[https://bzndnaullzpsnrkcsfse.supabase.co](https://bzndnaullzpsnrkcsfse.supabase.co)";  const SUPABASE_KEY = "sb_publishable_VKt-W4fnWBSRvL8_ztSlkg_V5IIermd";  const supabaseClient = window\.supabase.createClient(     SUPABASE_URL,     SUPABASE_KEY );   // LOAD PUBLISHED CUSTOM LESSONS  async function loadCustomLessons() {      const lessonList = document.getElementById("lessonList");      try {          const { data, error } = await supabaseClient             .from("custom_lessons")             .select("id, title, description, category, lesson_url")             .eq("is_published", true)             .order("created_at", { ascending: false });          if (error) {             throw error;         }          if (!data || data.length === 0) {              lessonList.innerHTML = \`                 \<div class="empty-state">                     \<div class="icon">📖\</div>                     \<h3>No custom lessons yet\</h3>                     \<p>Approved and published custom topics will appear here.\</p>                 \</div>             \`;              return;         }          lessonList.innerHTML = "";         lessonList.className = "lesson-list";          data.forEach(lesson => {              const card = document.createElement("article");             card.className = "lesson-card";              const category = document.createElement("span");             category.className = "lesson-category";             category.textContent = lesson.category;              const title = document.createElement("h3");             title.textContent = lesson.title;              const description = document.createElement("p");             description.textContent = lesson.description;              const button = document.createElement("a");             button.className = "lesson-button";             button.textContent = "Start Learning →";              // Only allow links to this website.             try {                  const lessonURL = new URL(                     lesson.lesson_url,                     window\.location.href                 );                  if (lessonURL.origin !== window\.location.origin) {                     throw new Error("Invalid lesson link");                 }                  button.href = lessonURL.href;              } catch (error) {                  console.error("Invalid lesson link:", error);                 button.textContent = "Lesson unavailable";                 button.style.opacity = "0.5";                 button.style.pointerEvents = "none";              }              card.appendChild(category);             card.appendChild(title);             card.appendChild(description);             card.appendChild(button);              lessonList.appendChild(card);          });      } catch (error) {          console.error("Could not load custom lessons:", error);          lessonList.className = "empty-state";          lessonList.innerHTML = \`             \<div class="icon">⚠️\</div>             \<h3>Couldn't load lessons\</h3>             \<p>Please refresh the page and try again.\</p>         \`;      }  }   // FORM SUBMISSION  const form = document.getElementById("requestForm"); const submitButton = document.getElementById("submitButton"); const message = document.getElementById("message");  form.addEventListener("submit", async function(event) {      event.preventDefault();      const topicName = document.getElementById("topic").value.trim();     const category = document.getElementById("category").value;     const description = document.getElementById("description").value.trim();      if (!topicName || !category || !description) {         showMessage("Please complete every field.", "error");         return;     }      submitButton.disabled = true;     submitButton.textContent = "Submitting...";      message.className = "notice";     message.textContent = "";      try {          const { error } = await supabaseClient             .from("topic_requests")             .insert([                 {                     topic_name: topicName,                     category: category,                     description: description                 }             ]);          if (error) {             throw error;         }          showMessage(             "🎉 Your topic request has been submitted successfully! Thank you for helping improve Jyutify.",             "success"         );          form.reset();      } catch (error) {          console.error("Submission error:", error);          showMessage(             "Something went wrong. Your request could not be submitted. Please try again.",             "error"         );      }      submitButton.disabled = false;     submitButton.textContent = "Submit Topic Request";  });   function showMessage(text, type) {      message.textContent = text;     message.className = "notice " + type;  }   // START  loadCustomLessons();  \</script>
 
-<footer>
-    Jyutify · Learn Cantonese your way.
-</footer>
-
-<!-- Supabase library -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
-
-// SUPABASE CONNECTION
-
-const SUPABASE_URL = "https://bzndnaullzpsnrkcsfse.supabase.co";
-
-const SUPABASE_KEY = "sb_publishable_VKt-W4fnWBSRvL8_ztSlkg_V5IIermd";
-
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
-
-
-// FORM SUBMISSION
-
-const form = document.getElementById("requestForm");
-const submitButton = document.getElementById("submitButton");
-const message = document.getElementById("message");
-
-form.addEventListener("submit", async function(event) {
-
-    event.preventDefault();
-
-    const topicName = document.getElementById("topic").value.trim();
-    const category = document.getElementById("category").value;
-    const description = document.getElementById("description").value.trim();
-
-    if (!topicName || !category || !description) {
-        showMessage("Please complete every field.", "error");
-        return;
-    }
-
-    submitButton.disabled = true;
-    submitButton.textContent = "Submitting...";
-
-    message.className = "notice";
-    message.textContent = "";
-
-    try {
-
-        const { error } = await supabaseClient
-            .from("topic_requests")
-            .insert([
-                {
-                    topic_name: topicName,
-                    category: category,
-                    description: description
-                }
-            ]);
-
-        if (error) {
-            throw error;
-        }
-
-        showMessage(
-            "🎉 Your topic request has been submitted successfully! Thank you for helping improve Jyutify.",
-            "success"
-        );
-
-        form.reset();
-
-    } catch (error) {
-
-        console.error("Submission error:", error);
-
-        showMessage(
-            "Something went wrong. Your request could not be submitted. Please try again.",
-            "error"
-        );
-
-    }
-
-    submitButton.disabled = false;
-    submitButton.textContent = "Submit Topic Request";
-
-});
-
-
-function showMessage(text, type) {
-
-    message.textContent = text;
-    message.className = "notice " + type;
-
-}
-
-</script>
-
-</body>
-</html>
+\</body> \</html>
