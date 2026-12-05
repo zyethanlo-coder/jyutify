@@ -668,22 +668,27 @@ function loadLesson() {
     const script = document.createElement("script");
 
     script.src = "sentences/" + lessonId + ".js";
-    if (lessonId === "s1s5r1") {
-        document.getElementById("progressText").textContent = "Revision";
-        startQuiz();
-        return;
-    }
 
     script.onload = function() {
-        if (
-            !window.sentenceData ||
-            !Array.isArray(window.sentenceData.lessons)
-        ) {
+        if (!window.sentenceData) {
             showError("Your sentence file doesn't contain valid lesson data.");
             return;
         }
 
         sentenceData = window.sentenceData;
+
+        if (lessonId === "s1s5r1") {
+            startLesson();
+            document.getElementById("progressText").textContent = "Revision";
+            startQuiz();
+            return;
+        }
+
+        if (!Array.isArray(sentenceData.lessons)) {
+            showError("Your sentence file doesn't contain valid lesson data.");
+            return;
+        }
+
         startLesson();
     };
 
@@ -695,7 +700,6 @@ function loadLesson() {
 
     document.body.appendChild(script);
 }
-
 function showError(message) {
     document.getElementById("loading").innerHTML = `
         <h2>Lesson couldn't load</h2>
