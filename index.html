@@ -613,8 +613,6 @@ footer {
     color: #c45d08;
 }
 
-/* PODCASTS PURPLE THEME */
-
 .tabs .tab:nth-child(4) {
     color: #8754c7;
 }
@@ -624,7 +622,363 @@ footer {
     color: #8754c7;
 }
 
-/* MOBILE */
+/* PODCAST DESIGN - PURPLE THEME */
+/* All styles are restricted to the Podcasts tab. */
+
+#podcastsTab {
+    color: #302044;
+}
+
+#podcastsTab .podcast-heading {
+    color: #563184;
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+#podcastsTab .podcast-subtitle {
+    text-align: center;
+    color: #9580ae;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+#podcastsTab .podcast-card {
+    background: white;
+    border-radius: 24px;
+    padding: 25px;
+    box-shadow: 0 5px 20px #00000008;
+    text-align: center;
+}
+
+#podcastsTab .episode-card {
+    background: #faf7ff;
+    border: 2px solid #e7d9fa;
+    border-radius: 20px;
+    padding: 25px;
+    margin-top: 25px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: 0.2s;
+}
+
+#podcastsTab .episode-card.available {
+    cursor: pointer;
+}
+
+#podcastsTab .episode-card.available:hover {
+    border-color: #9560d1;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px #8754c720;
+}
+
+#podcastsTab .episode-icon {
+    font-size: 55px;
+    min-width: 75px;
+    text-align: center;
+}
+
+#podcastsTab .episode-info {
+    flex: 1;
+}
+
+#podcastsTab .episode-label {
+    color: #8754c7;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+#podcastsTab .episode-info h2 {
+    margin-bottom: 8px;
+    color: #493064;
+}
+
+#podcastsTab .episode-info p {
+    color: #9580ae;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+#podcastsTab .episode-status {
+    margin-top: 12px;
+    font-weight: bold;
+    color: #9560d1;
+    font-size: 14px;
+}
+
+#podcastsTab .episode-card.available .episode-status {
+    color: #29934a;
+}
+
+#podcastsTab .tester-box {
+    margin-top: 30px;
+    background: #f6f0ff;
+    border-radius: 17px;
+    padding: 20px;
+    text-align: left;
+}
+
+#podcastsTab .tester-box h3 {
+    margin-bottom: 8px;
+    color: #7141ad;
+}
+
+#podcastsTab .tester-box p {
+    color: #9580ae;
+    font-size: 14px;
+    margin-bottom: 13px;
+    line-height: 1.5;
+}
+
+#podcastsTab .tester-input-row {
+    display: flex;
+    gap: 10px;
+}
+
+#podcastsTab .tester-input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 2px solid #e7d9fa;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+}
+
+#podcastsTab .tester-input:focus {
+    border-color: #9560d1;
+}
+
+#podcastsTab .tester-message {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    min-height: 18px;
+}
+
+#podcastsTab .panda-area {
+    height: 230px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 15px 0;
+}
+
+#podcastsTab .panda {
+    position: relative;
+    font-size: 125px;
+    animation: podcastIdle 3s infinite ease-in-out;
+    transform-origin: center bottom;
+}
+
+#podcastsTab .panda.talking {
+    animation: podcastTalking 0.55s infinite ease-in-out;
+}
+
+@keyframes podcastIdle {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-9px) rotate(2deg); }
+}
+
+@keyframes podcastTalking {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+#podcastsTab .microphone {
+    font-size: 45px;
+    margin-left: -25px;
+    margin-top: 65px;
+}
+
+#podcastsTab .panda-name {
+    font-size: 19px;
+    font-weight: bold;
+    color: #8754c7;
+    margin-bottom: 12px;
+}
+
+#podcastsTab .speech-box {
+    background: #f6f0ff;
+    padding: 20px;
+    border-radius: 17px;
+    margin: 20px 0;
+    min-height: 75px;
+    line-height: 1.6;
+    font-size: 17px;
+}
+
+#podcastsTab .question-number {
+    color: #9560d1;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+#podcastsTab .question {
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 22px;
+    line-height: 1.4;
+    color: #493064;
+}
+
+#podcastsTab .options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+#podcastsTab .option {
+    background: white;
+    border: 2px solid #e7d9fa;
+    border-radius: 14px;
+    padding: 17px 12px;
+    cursor: pointer;
+    font-size: 15px;
+    color: #302044;
+    transition: 0.2s;
+}
+
+#podcastsTab .option:hover:not(:disabled) {
+    border-color: #9560d1;
+    background: #faf7ff;
+}
+
+#podcastsTab .option:disabled {
+    cursor: default;
+}
+
+#podcastsTab .option.correct {
+    background: #e5f8e9;
+    border-color: #49ad62;
+}
+
+#podcastsTab .option.incorrect {
+    background: #ffe6e6;
+    border-color: #df6262;
+}
+
+#podcastsTab .feedback {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 13px;
+    font-weight: bold;
+    display: none;
+    line-height: 1.5;
+}
+
+#podcastsTab .feedback.good {
+    display: block;
+    background: #e5f8e9;
+    color: #267b3d;
+}
+
+#podcastsTab .feedback.bad {
+    display: block;
+    background: #fff0e6;
+    color: #a85a29;
+}
+
+#podcastsTab .controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+#podcastsTab button {
+    font-family: inherit;
+}
+
+#podcastsTab .main-button {
+    border: none;
+    background: #8754c7;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#podcastsTab .main-button:hover {
+    background: #7141ad;
+}
+
+#podcastsTab .secondary-button {
+    border: 2px solid #e7d9fa;
+    background: white;
+    color: #7141ad;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#podcastsTab .secondary-button:hover {
+    background: #f6f0ff;
+}
+
+#podcastsTab .subtitles {
+    display: none;
+    background: #faf7ff;
+    border: 1px solid #e7d9fa;
+    border-radius: 15px;
+    padding: 17px;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+#podcastsTab .chinese {
+    font-size: 21px;
+    font-weight: bold;
+}
+
+#podcastsTab .jyutping {
+    color: #9560d1;
+    font-size: 15px;
+}
+
+#podcastsTab .translation {
+    color: #777;
+    font-size: 14px;
+}
+
+#podcastsTab .podcast-progress-bar {
+    width: 100%;
+    height: 9px;
+    background: #eee4fa;
+    border-radius: 20px;
+    margin: 25px 0;
+    overflow: hidden;
+}
+
+#podcastsTab .podcast-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #9560d1;
+    transition: width 0.3s;
+}
+
+#podcastsTab .score {
+    font-size: 30px;
+    color: #8754c7;
+    font-weight: bold;
+    margin: 20px;
+}
+
+#podcastsTab .voice-notice {
+    font-size: 12px;
+    color: #9580ae;
+    margin-top: 12px;
+    line-height: 1.5;
+}
 
 @media(max-width: 750px) {
     .page-layout {
@@ -653,6 +1007,34 @@ footer {
     }
 
     .container { width: 100%; }
+}
+
+@media(max-width: 600px) {
+    #podcastsTab .options {
+        grid-template-columns: 1fr;
+    }
+
+    #podcastsTab .podcast-card {
+        padding: 18px;
+    }
+
+    #podcastsTab .podcast-heading {
+        font-size: 26px;
+    }
+
+    #podcastsTab .episode-card {
+        padding: 17px;
+        gap: 10px;
+    }
+
+    #podcastsTab .episode-icon {
+        font-size: 40px;
+        min-width: 50px;
+    }
+
+    #podcastsTab .tester-input-row {
+        flex-direction: column;
+    }
 }
 
 @media(max-width: 500px) {
@@ -711,9 +1093,7 @@ body.auth-ready {
         <div class="logo">Jyutify</div>
 
         <div style="display:flex; align-items:center; gap:15px;">
-            <span id="loggedInUser" style="font-size:13px;">
-                Loading...
-            </span>
+            <span id="loggedInUser" style="font-size:13px;">Loading...</span>
 
             <button onclick="logout()" style="
                 background:white;
@@ -836,6 +1216,7 @@ body.auth-ready {
             <button class="tab" onclick="showTab('podcasts', this)">
                 🎧 Podcasts
             </button>
+
         </div>
 
         <!-- CUSTOM TOPICS BUTTON -->
@@ -990,20 +1371,176 @@ body.auth-ready {
 
         <div id="podcastsTab" class="hidden">
 
-            <h2 class="section-title" style="color:#8754c7;">🎧 Cantonese Podcasts</h2>
+            <h1 class="podcast-heading">Podcasts 🎙️</h1>
 
-            <div class="panel" style="border-left:5px solid #8754c7;">
-                <h3 style="color:#8754c7;">Listen and improve your Cantonese!</h3>
-                <p>
-                    This is where your Cantonese podcast collection will eventually live.
-                    You'll be able to listen to episodes and develop your listening skills.
-                </p>
-            </div>
+            <p class="podcast-subtitle">
+                Listen, understand and improve your Cantonese.
+            </p>
 
-            <div class="empty">
-                <div class="empty-icon">🎙️</div>
-                <h3>Podcasts are coming soon!</h3>
-                <p>We're preparing something exciting for your Cantonese listening practice.</p>
+            <div class="podcast-card">
+
+                <!-- EPISODE SELECTION -->
+
+                <div id="episodeSelection">
+
+                    <h2>Available Episodes</h2>
+
+                    <p style="color:#9580ae; margin-top:8px;">
+                        Choose an episode to begin listening.
+                    </p>
+
+                    <div
+                        class="episode-card"
+                        id="episodeOneCard"
+                        onclick="openPodcastEpisode()"
+                    >
+
+                        <div class="episode-icon">🐼</div>
+
+                        <div class="episode-info">
+
+                            <div class="episode-label">EPISODE 01</div>
+
+                            <h2>Let's Introduce Ourselves!</h2>
+
+                            <p>
+                                Topic 2: Introductions<br>
+                                Listening and translation practice.
+                            </p>
+
+                            <div class="episode-status" id="episodeStatus">
+                                🔒 Complete Topic 2 to unlock
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="tester-box">
+
+                        <h3>🔑 Tester access</h3>
+
+                        <p>
+                            Have a tester code? Enter it below to unlock the podcast.
+                        </p>
+
+                        <div class="tester-input-row">
+
+                            <input
+                                type="text"
+                                id="testerCode"
+                                class="tester-input"
+                                placeholder="Enter tester code"
+                                autocomplete="off"
+                            >
+
+                            <button
+                                class="main-button"
+                                onclick="checkPodcastTesterCode()"
+                            >
+                                Unlock
+                            </button>
+
+                        </div>
+
+                        <div class="tester-message" id="testerMessage"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- PODCAST PLAYER -->
+
+                <div id="podcastContent" style="display:none;">
+
+                    <button
+                        class="secondary-button"
+                        onclick="backToPodcastEpisodes()"
+                        style="margin-bottom:20px;"
+                    >
+                        ← Back to Episodes
+                    </button>
+
+                    <div class="episode-label">EPISODE 01</div>
+
+                    <h2>Let's Introduce Ourselves!</h2>
+
+                    <div class="panda-area">
+                        <div class="panda" id="panda">🐼</div>
+                        <div class="microphone">🎙️</div>
+                    </div>
+
+                    <div class="panda-name">Your Panda Host</div>
+
+                    <div class="speech-box" id="speechBox">
+                        Welcome to Jyutify Podcast!
+                    </div>
+
+                    <div class="voice-notice" id="voiceNotice"></div>
+
+                    <div class="podcast-progress-bar">
+                        <div class="podcast-progress-fill" id="podcastProgressFill"></div>
+                    </div>
+
+                    <div id="quizArea">
+
+                        <div class="question-number" id="questionNumber"></div>
+
+                        <div class="question" id="question"></div>
+
+                        <div class="options" id="options"></div>
+
+                        <div class="feedback" id="feedback"></div>
+
+                        <div class="controls">
+
+                            <button class="secondary-button" onclick="speakPodcastCurrent()">
+                                🔊 Listen Again
+                            </button>
+
+                            <button class="secondary-button" onclick="togglePodcastSubtitles()">
+                                👀 Reveal Subtitles
+                            </button>
+
+                        </div>
+
+                        <div class="subtitles" id="subtitles">
+                            <div class="chinese" id="chinese"></div>
+                            <div class="jyutping" id="jyutping"></div>
+                            <div class="translation" id="translation"></div>
+                        </div>
+
+                        <div class="controls">
+                            <button
+                                class="main-button"
+                                id="nextButton"
+                                onclick="nextPodcastQuestion()"
+                                style="display:none;"
+                            >
+                                Next →
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <div id="finishScreen" style="display:none;">
+
+                        <h2>Podcast completed! 🎉</h2>
+
+                        <div class="score" id="finalScore"></div>
+
+                        <p id="finishMessage"></p>
+
+                        <br>
+
+                        <button class="main-button" onclick="restartPodcast()">
+                            Listen Again
+                        </button>
+
+                    </div>
+
+                </div>
+
             </div>
 
         </div>
@@ -1053,6 +1590,8 @@ async function initialiseAuthentication() {
 
     await loadProgress();
 
+    preparePodcastVoice();
+
     document.body.classList.remove("auth-checking");
     document.body.classList.add("auth-ready");
 }
@@ -1063,12 +1602,14 @@ async function logout() {
 
     if (!confirmed) return;
 
+    if ("speechSynthesis" in window) {
+        speechSynthesis.cancel();
+    }
+
     await supabaseClient.auth.signOut();
 
     window.location.replace("login.html");
 }
-
-initialiseAuthentication();
 
 
 // ===================================
@@ -1336,6 +1877,7 @@ function createDefaultProgress() {
 let progress = createDefaultProgress();
 
 async function loadProgress() {
+
     const { data, error } = await supabaseClient
         .from("user_progress")
         .select("progress")
@@ -1387,9 +1929,11 @@ async function loadProgress() {
     }
 
     updateHomepage();
+    updatePodcastEpisodeAccess();
 }
 
 async function saveProgress() {
+
     if (!currentUser) return;
 
     const { error } = await supabaseClient
@@ -1421,6 +1965,7 @@ function getTotalXP() {
 /* TOPIC UNLOCKING */
 
 function isTopicUnlocked(topicIndex) {
+
     if (testerMode || topicIndex === 0) {
         return true;
     }
@@ -1472,6 +2017,7 @@ function getNextCheckpoint() {
 /* SENTENCE UNLOCKING */
 
 function isSentenceUnlocked(index) {
+
     if (testerMode || index === 0) {
         return true;
     }
@@ -1480,13 +2026,16 @@ function isSentenceUnlocked(index) {
 }
 
 function getNextSentenceLesson() {
+
     for (let i = 0; i < sentenceLessons.length; i++) {
+
         if (
             isSentenceUnlocked(i) &&
             !isSentenceCompleted(sentenceLessons[i].id)
         ) {
             return sentenceLessons[i];
         }
+
     }
 
     return null;
@@ -1496,9 +2045,11 @@ function getNextSentenceLesson() {
 /* NAVIGATION */
 
 function openLesson(id) {
+
     const checkpoint = checkpoints.find(item => item.id === id);
 
     if (checkpoint) {
+
         if (!isCheckpointUnlocked(checkpoint)) {
             alert("Complete the required lessons before starting this revision checkpoint.");
             return;
@@ -1518,8 +2069,10 @@ function openLesson(id) {
     }
 
     if (!isTopicUnlocked(topicIndex)) {
+
         alert("🔒 Complete Topic " + topics[topicIndex - 1].number +
             " before unlocking this topic.");
+
         return;
     }
 
@@ -1527,6 +2080,7 @@ function openLesson(id) {
 }
 
 function openSentenceLesson(id) {
+
     const index = sentenceLessons.findIndex(lesson => lesson.id === id);
 
     if (index === -1) {
@@ -1543,7 +2097,9 @@ function openSentenceLesson(id) {
 }
 
 function getNextLesson() {
+
     for (let i = 0; i < topics.length; i++) {
+
         if (!isTopicUnlocked(i)) {
             continue;
         }
@@ -1567,6 +2123,7 @@ function getNextLesson() {
 /* TOPIC GENERATION */
 
 function renderTopics() {
+
     const container = document.getElementById("courseTopics");
 
     container.innerHTML = topics.map((topic, topicIndex) => {
@@ -1574,6 +2131,7 @@ function renderTopics() {
         const topicUnlocked = isTopicUnlocked(topicIndex);
 
         const lessonCards = topic.lessons.map(lesson => {
+
             const completed = isCompleted(lesson.id);
             const locked = !topicUnlocked;
 
@@ -1608,9 +2166,11 @@ function renderTopics() {
                     </button>
                 </div>
             `;
+
         }).join("");
 
         const checkpointCards = (topic.checkpoints || []).map(checkpoint => {
+
             const unlocked = isCheckpointUnlocked(checkpoint);
             const completed = isCompleted(checkpoint.id);
 
@@ -1639,6 +2199,7 @@ function renderTopics() {
                     </button>
                 </div>
             `;
+
         }).join("");
 
         return `
@@ -1674,6 +2235,7 @@ function renderTopics() {
                 </div>
             </div>
         `;
+
     }).join("");
 }
 
@@ -1681,12 +2243,14 @@ function renderTopics() {
 /* RECOMMENDATION */
 
 function renderRecommendation() {
+
     const container = document.getElementById("recommendation");
 
     const nextCheckpoint = getNextCheckpoint();
     const nextLesson = getNextLesson();
 
     if (nextCheckpoint) {
+
         container.innerHTML = `
             <div class="recommendation-label">🔄 Revision checkpoint unlocked!</div>
             <h3>${nextCheckpoint.title}</h3>
@@ -1695,15 +2259,18 @@ function renderRecommendation() {
                 Start revision →
             </button>
         `;
+
         return;
     }
 
     if (!nextLesson) {
+
         container.innerHTML = `
             <div class="recommendation-label">🎉 Learning path complete</div>
             <h3>You've completed every available vocabulary lesson!</h3>
             <p>Excellent work. Keep practising your completed lessons while we add more Cantonese content.</p>
         `;
+
         return;
     }
 
@@ -1732,6 +2299,7 @@ function renderRecommendation() {
 /* SENTENCE COURSE DISPLAY */
 
 function renderSentences() {
+
     const completedCount = sentenceLessons.filter(lesson =>
         isSentenceCompleted(lesson.id)
     ).length;
@@ -1757,6 +2325,7 @@ function renderSentences() {
     const recommendation = document.getElementById("sentenceRecommendation");
 
     if (nextLesson) {
+
         recommendation.innerHTML = `
             <div class="recommendation-label">⭐ Recommended next sentence lesson</div>
             <h3>${nextLesson.title}</h3>
@@ -1765,12 +2334,15 @@ function renderSentences() {
                 Start sentence lesson →
             </button>
         `;
+
     } else {
+
         recommendation.innerHTML = `
             <div class="recommendation-label">🎉 Sentence course complete!</div>
             <h3>You've completed all 10 sentence lessons!</h3>
             <p>Excellent work. Keep practising to make your Cantonese sentences more natural.</p>
         `;
+
     }
 
     document.getElementById("sentenceLessonsList").innerHTML =
@@ -1813,6 +2385,7 @@ function renderSentences() {
                     </button>
                 </div>
             `;
+
         }).join("");
 }
 
@@ -1820,6 +2393,7 @@ function renderSentences() {
 /* TOPIC COLLAPSING */
 
 function toggleTopic(topicId, button) {
+
     const content = document.getElementById(topicId);
     const isExpanded = button.getAttribute("aria-expanded") === "true";
 
@@ -1836,6 +2410,7 @@ function toggleTopic(topicId, button) {
 /* EXPANDABLE SIDEBAR MENU */
 
 function toggleSidebarMenu() {
+
     const menu = document.getElementById("sidebarMenu");
     const button = document.querySelector(".sidebar-toggle");
 
@@ -1877,9 +2452,24 @@ function showTab(tab, button) {
         button.classList.add("active");
     }
 
+    // Stop the panda speaking when leaving the podcast tab.
+    if (tab !== "podcasts" && "speechSynthesis" in window) {
+        speechSynthesis.cancel();
+
+        const panda = document.getElementById("panda");
+
+        if (panda) {
+            panda.classList.remove("talking");
+        }
+    }
+
     if (tab === "sentences") renderSentences();
     if (tab === "revision") renderRevision();
     if (tab === "progress") renderProgress();
+
+    if (tab === "podcasts") {
+        updatePodcastEpisodeAccess();
+    }
 }
 
 function comingSoon(section) {
@@ -1894,6 +2484,7 @@ function showProgressFromSidebar() {
 /* REVISION CENTRE */
 
 function renderRevision() {
+
     const list = document.getElementById("revisionList");
     const sentenceList = document.getElementById("sentenceRevisionList");
     const checkpointList = document.getElementById("checkpointRevisionList");
@@ -1901,6 +2492,7 @@ function renderRevision() {
     const completedUnits = units.filter(unit => isCompleted(unit.id));
 
     if (completedUnits.length === 0) {
+
         list.innerHTML = `
             <div class="empty">
                 <div class="empty-icon">📖</div>
@@ -1909,7 +2501,9 @@ function renderRevision() {
                 <button class="secondary-button" onclick="showLearnFromRevision()">Start learning</button>
             </div>
         `;
+
     } else {
+
         list.innerHTML = completedUnits.map(unit => `
             <div class="revision-card">
                 <div>
@@ -1921,6 +2515,7 @@ function renderRevision() {
                 </button>
             </div>
         `).join("");
+
     }
 
     const completedSentences = sentenceLessons.filter(lesson =>
@@ -1928,6 +2523,7 @@ function renderRevision() {
     );
 
     if (completedSentences.length === 0) {
+
         sentenceList.innerHTML = `
             <div class="empty">
                 <div class="empty-icon">🧩</div>
@@ -1936,7 +2532,9 @@ function renderRevision() {
                 <button class="secondary-button" onclick="showSentencesFromRevision()">Start sentence practice</button>
             </div>
         `;
+
     } else {
+
         sentenceList.innerHTML = completedSentences.map(lesson => `
             <div class="revision-card">
                 <div>
@@ -1948,6 +2546,7 @@ function renderRevision() {
                 </button>
             </div>
         `).join("");
+
     }
 
     const availableCheckpoints = checkpoints.filter(checkpoint =>
@@ -1955,6 +2554,7 @@ function renderRevision() {
     );
 
     if (availableCheckpoints.length === 0) {
+
         checkpointList.innerHTML = `
             <div class="empty">
                 <div class="empty-icon">🔒</div>
@@ -1962,7 +2562,9 @@ function renderRevision() {
                 <p>Complete the required lessons to unlock your revision checkpoints.</p>
             </div>
         `;
+
     } else {
+
         checkpointList.innerHTML = availableCheckpoints.map(checkpoint => `
             <div class="revision-card">
                 <div>
@@ -1974,6 +2576,7 @@ function renderRevision() {
                 </button>
             </div>
         `).join("");
+
     }
 }
 
@@ -1991,6 +2594,7 @@ function showSentencesFromRevision() {
 /* PROGRESS */
 
 function renderProgress() {
+
     const completedVocabulary = units.filter(unit =>
         isCompleted(unit.id)
     ).length;
@@ -2024,6 +2628,7 @@ function renderProgress() {
 /* HOMEPAGE UPDATE */
 
 function updateHomepage() {
+
     const completedVocabulary = units.filter(unit =>
         isCompleted(unit.id)
     ).length;
@@ -2059,24 +2664,31 @@ function updateHomepage() {
 /* SEARCH COMMANDS */
 
 function runSearchCommand() {
+
     const input = document.getElementById("siteSearch");
     const message = document.getElementById("searchMessage");
 
     const command = input.value.trim().toUpperCase();
 
     if (command === "JYUTIFY-TESTER") {
+
         testerMode = true;
         localStorage.setItem(TESTER_MODE_KEY, "true");
+
         message.textContent = "✓ Tester mode activated! All lessons unlocked.";
 
     } else if (command === "JYUTIFY-LOCK") {
+
         testerMode = false;
         localStorage.removeItem(TESTER_MODE_KEY);
+
         message.textContent = "🔒 Tester mode disabled. Normal lesson locks restored.";
 
     } else {
+
         message.textContent = "Command not recognised: " + command;
         return;
+
     }
 
     input.value = "";
@@ -2092,6 +2704,7 @@ function runSearchCommand() {
 /* RESET */
 
 function resetProgress() {
+
     const confirmed = confirm(
         "Are you sure you want to reset all your Jyutify progress? This cannot be undone."
     );
@@ -2109,14 +2722,569 @@ function resetProgress() {
 
     saveProgress();
     updateHomepage();
+    updatePodcastEpisodeAccess();
 
     alert("Your progress has been reset!");
 }
 
 
-/* START */
+// ===================================
+// PODCAST SYSTEM
+// ===================================
 
-updateHomepage();
+const PODCAST_TESTER_CODE = "JYUTIFY-TESTER#";
+const PODCAST_TESTER_STORAGE_KEY = "jyutifyPodcastTesterUnlock";
+
+let podcastCurrentQuestion = 0;
+let podcastScore = 0;
+let podcastAnswered = false;
+let podcastSelectedVoice = null;
+
+
+/* PODCAST QUESTIONS */
+
+const podcastQuestions = [
+
+{
+    question: "What is the panda saying?",
+    chinese: "哈喽！大家好！歡迎嚟到 Jyutify Podcast！我係你嘅熊貓主持人！",
+    jyutping: "Haa1 lou1! Daai6 gaa1 hou2! Fun1 jing4 lai4 dou3 Jyutify Podcast! Ngo5 hai6 nei5 ge3 hung4 maau1 zyu2 ci4 jan4!",
+    translation: "Hello everyone! Welcome to Jyutify Podcast! I'm your panda host!",
+    options: [
+        "Hello everyone! Welcome to Jyutify Podcast! I'm your panda host!",
+        "Good morning! Today we're learning Chinese!",
+        "Welcome to my house! I'm your teacher!",
+        "Hello! I'm here to teach you English!"
+    ],
+    correct: 0
+},
+
+{
+    question: "你叫咩名呀？",
+    chinese: "你叫咩名呀？",
+    jyutping: "Nei5 giu3 me1 meng2 aa3?",
+    translation: "What's your name?",
+    options: [
+        "Where do you live?",
+        "What's your name?",
+        "How old are you?",
+        "What do you like eating?"
+    ],
+    correct: 1
+},
+
+{
+    question: "你喺邊度嚟㗎？",
+    chinese: "你喺邊度嚟㗎？",
+    jyutping: "Nei5 hai2 bin1 dou6 lai4 gaa3?",
+    translation: "Where are you from?",
+    options: [
+        "Where are you going?",
+        "Who are you?",
+        "Where are you from?",
+        "Where do you work?"
+    ],
+    correct: 2
+},
+
+{
+    question: "你幾多歲呀？",
+    chinese: "你幾多歲呀？",
+    jyutping: "Nei5 gei2 do1 seoi3 aa3?",
+    translation: "How old are you?",
+    options: [
+        "How old are you?",
+        "What's your name?",
+        "Are you hungry?",
+        "Where do you live?"
+    ],
+    correct: 0
+},
+
+{
+    question: "你平時鍾意做啲咩呀？",
+    chinese: "你平時鍾意做啲咩呀？",
+    jyutping: "Nei5 ping4 si4 zung1 ji3 zou6 di1 me1 aa3?",
+    translation: "What do you usually like doing?",
+    options: [
+        "What are you doing right now?",
+        "What do you usually like doing?",
+        "What do you want to eat?",
+        "Where are you going?"
+    ],
+    correct: 1
+},
+
+{
+    question: "你識唔識講廣東話呀？",
+    chinese: "你識唔識講廣東話呀？",
+    jyutping: "Nei5 sik1 m4 sik1 gong2 Gwong2 dung1 waa2 aa3?",
+    translation: "Can you speak Cantonese?",
+    options: [
+        "Do you like Chinese food?",
+        "Can you read Chinese?",
+        "Are you learning English?",
+        "Can you speak Cantonese?"
+    ],
+    correct: 3
+}
+
+];
+
+
+/* PODCAST UNLOCKING */
+
+function hasPodcastTesterAccess() {
+    return localStorage.getItem(PODCAST_TESTER_STORAGE_KEY) === "true";
+}
+
+function hasCompletedTopic2() {
+
+    const completed = progress.completedLessons || [];
+
+    const topic2LessonIds = [
+        "t2u1",
+        "t2u2",
+        "t2u3",
+        "t2u4",
+        "t2u4p2",
+        "t2u5",
+        "t2u5p2"
+    ];
+
+    return topic2LessonIds.every(id => completed.includes(id));
+}
+
+function isPodcastEpisodeUnlocked() {
+    return hasPodcastTesterAccess() || hasCompletedTopic2();
+}
+
+function updatePodcastEpisodeAccess() {
+
+    const card = document.getElementById("episodeOneCard");
+    const status = document.getElementById("episodeStatus");
+
+    if (!card || !status) return;
+
+    if (isPodcastEpisodeUnlocked()) {
+
+        card.classList.add("available");
+        status.textContent = "▶ Unlocked! Click to start";
+
+    } else {
+
+        card.classList.remove("available");
+        status.textContent = "🔒 Complete all 7 Topic 2 lessons to unlock";
+
+    }
+}
+
+
+/* PODCAST TESTER CODE */
+
+function checkPodcastTesterCode() {
+
+    const input = document.getElementById("testerCode");
+    const message = document.getElementById("testerMessage");
+
+    if (input.value.trim() === PODCAST_TESTER_CODE) {
+
+        localStorage.setItem(PODCAST_TESTER_STORAGE_KEY, "true");
+
+        message.style.color = "#29934a";
+        message.textContent = "✓ Tester access activated! Episode 1 is unlocked.";
+
+        input.value = "";
+
+        updatePodcastEpisodeAccess();
+
+    } else {
+
+        message.style.color = "#c94343";
+        message.textContent = "That code isn't correct. Try again.";
+
+    }
+}
+
+document.getElementById("testerCode").addEventListener("keydown", event => {
+
+    if (event.key === "Enter") {
+        checkPodcastTesterCode();
+    }
+
+});
+
+
+/* OPEN AND CLOSE PODCAST */
+
+function openPodcastEpisode() {
+
+    if (!isPodcastEpisodeUnlocked()) {
+        alert("Complete all seven Topic 2 lessons in Learn to unlock Episode 1!");
+        return;
+    }
+
+    document.getElementById("episodeSelection").style.display = "none";
+    document.getElementById("podcastContent").style.display = "block";
+
+    startPodcast();
+}
+
+function backToPodcastEpisodes() {
+
+    if ("speechSynthesis" in window) {
+        speechSynthesis.cancel();
+    }
+
+    document.getElementById("panda").classList.remove("talking");
+
+    document.getElementById("podcastContent").style.display = "none";
+    document.getElementById("episodeSelection").style.display = "block";
+}
+
+
+/* PODCAST VOICE SELECTION */
+
+function preparePodcastVoice() {
+
+    if (!("speechSynthesis" in window)) {
+
+        document.getElementById("voiceNotice").textContent =
+            "Text-to-speech is not supported in this browser.";
+
+        return;
+    }
+
+    function chooseVoice() {
+
+        const voices = speechSynthesis.getVoices();
+
+        const cantoneseVoices = voices.filter(voice =>
+            voice.lang.toLowerCase().replace("_", "-") === "zh-hk"
+        );
+
+        const maleHints = [
+            "male",
+            "man",
+            "david",
+            "daniel",
+            "james",
+            "wanlung",
+            "wan lung"
+        ];
+
+        const femaleHints = [
+            "female",
+            "woman",
+            "zira",
+            "huihui",
+            "xiaoxiao",
+            "xiaoyi",
+            "tingting",
+            "meijia"
+        ];
+
+        const maleVoice = cantoneseVoices.find(voice => {
+
+            const name = voice.name.toLowerCase();
+
+            return maleHints.some(hint => name.includes(hint));
+
+        });
+
+        const otherVoice = cantoneseVoices.find(voice => {
+
+            const name = voice.name.toLowerCase();
+
+            return !femaleHints.some(hint => name.includes(hint));
+
+        });
+
+        if (maleVoice) {
+
+            podcastSelectedVoice = maleVoice;
+
+            document.getElementById("voiceNotice").textContent =
+                "Voice: " + maleVoice.name;
+
+        } else if (otherVoice) {
+
+            podcastSelectedVoice = otherVoice;
+
+            document.getElementById("voiceNotice").textContent =
+                "No clearly male Cantonese voice was identified. Using: " +
+                otherVoice.name;
+
+        } else if (cantoneseVoices.length > 0) {
+
+            podcastSelectedVoice = cantoneseVoices[0];
+
+            document.getElementById("voiceNotice").textContent =
+                "Using the available Hong Kong Cantonese voice: " +
+                podcastSelectedVoice.name;
+
+        } else {
+
+            podcastSelectedVoice = null;
+
+            document.getElementById("voiceNotice").textContent =
+                "No Hong Kong Cantonese voice was found on this device. " +
+                "You may need to install a Cantonese voice in your system settings.";
+
+        }
+
+    }
+
+    chooseVoice();
+
+    speechSynthesis.onvoiceschanged = chooseVoice;
+}
+
+
+/* PODCAST SPEECH */
+
+function podcastSpeak(text) {
+
+    if (!("speechSynthesis" in window)) {
+        alert("Text-to-speech is not supported in this browser.");
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+
+    utterance.lang = "zh-HK";
+    utterance.rate = 0.85;
+    utterance.pitch = 0.95;
+
+    if (podcastSelectedVoice) {
+        utterance.voice = podcastSelectedVoice;
+    }
+
+    const panda = document.getElementById("panda");
+
+    panda.classList.add("talking");
+
+    utterance.onend = () => {
+        panda.classList.remove("talking");
+    };
+
+    utterance.onerror = () => {
+        panda.classList.remove("talking");
+    };
+
+    speechSynthesis.speak(utterance);
+}
+
+
+/* START PODCAST */
+
+function startPodcast() {
+
+    podcastCurrentQuestion = 0;
+    podcastScore = 0;
+
+    document.getElementById("quizArea").style.display = "block";
+    document.getElementById("finishScreen").style.display = "none";
+
+    showPodcastQuestion();
+}
+
+
+/* SHOW QUESTION */
+
+function showPodcastQuestion() {
+
+    podcastAnswered = false;
+
+    const q = podcastQuestions[podcastCurrentQuestion];
+
+    document.getElementById("questionNumber").textContent =
+        "QUESTION " + (podcastCurrentQuestion + 1) +
+        " / " + podcastQuestions.length;
+
+    document.getElementById("question").textContent = q.question;
+
+    document.getElementById("speechBox").textContent = q.chinese;
+
+    document.getElementById("feedback").style.display = "none";
+    document.getElementById("feedback").className = "feedback";
+
+    document.getElementById("nextButton").style.display = "none";
+
+    document.getElementById("subtitles").style.display = "none";
+
+    document.getElementById("podcastProgressFill").style.width =
+        (podcastCurrentQuestion / podcastQuestions.length * 100) + "%";
+
+    const options = document.getElementById("options");
+
+    options.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "option";
+        button.textContent = option;
+
+        button.onclick = () => choosePodcastAnswer(index);
+
+        options.appendChild(button);
+
+    });
+
+    document.getElementById("chinese").textContent = q.chinese;
+    document.getElementById("jyutping").textContent = q.jyutping;
+
+    document.getElementById("translation").textContent =
+        "English: " + q.translation;
+
+    podcastSpeak(q.chinese);
+}
+
+
+/* ANSWER QUESTION */
+
+function choosePodcastAnswer(index) {
+
+    if (podcastAnswered) return;
+
+    const q = podcastQuestions[podcastCurrentQuestion];
+
+    const buttons = document.querySelectorAll("#podcastsTab .option");
+    const feedback = document.getElementById("feedback");
+
+    if (index === q.correct) {
+
+        podcastAnswered = true;
+        podcastScore++;
+
+        buttons[index].classList.add("correct");
+
+        buttons.forEach(button => button.disabled = true);
+
+        const reactions = [
+            "嘩！你好叻呀！",
+            "好叻呀！繼續加油！",
+            "係呀！答得好好！",
+            "好啦！你真係識喎！"
+        ];
+
+        const reaction =
+            reactions[Math.floor(Math.random() * reactions.length)];
+
+        feedback.className = "feedback good";
+        feedback.textContent = "🐼 " + reaction + " Correct!";
+
+        document.getElementById("speechBox").textContent = reaction;
+
+        podcastSpeak(reaction);
+
+        document.getElementById("nextButton").style.display = "inline-block";
+
+    } else {
+
+        buttons[index].classList.add("incorrect");
+
+        const reactions = [
+            "唔啱呀！再試吓啦！",
+            "差少少！再嚟過！",
+            "唔緊要，再試一次啦！"
+        ];
+
+        const reaction =
+            reactions[Math.floor(Math.random() * reactions.length)];
+
+        feedback.className = "feedback bad";
+        feedback.textContent = "🐼 " + reaction + " Try again!";
+
+        document.getElementById("speechBox").textContent = reaction;
+
+        podcastSpeak(reaction);
+
+    }
+}
+
+
+/* SUBTITLES */
+
+function togglePodcastSubtitles() {
+
+    const subtitles = document.getElementById("subtitles");
+
+    subtitles.style.display =
+        subtitles.style.display === "block" ? "none" : "block";
+
+}
+
+
+/* LISTEN AGAIN */
+
+function speakPodcastCurrent() {
+    podcastSpeak(podcastQuestions[podcastCurrentQuestion].chinese);
+}
+
+
+/* NEXT QUESTION */
+
+function nextPodcastQuestion() {
+
+    podcastCurrentQuestion++;
+
+    if (podcastCurrentQuestion >= podcastQuestions.length) {
+        finishPodcast();
+    } else {
+        showPodcastQuestion();
+    }
+
+}
+
+
+/* FINISH PODCAST */
+
+function finishPodcast() {
+
+    speechSynthesis.cancel();
+
+    document.getElementById("panda").classList.remove("talking");
+
+    document.getElementById("quizArea").style.display = "none";
+
+    document.getElementById("finishScreen").style.display = "block";
+
+    document.getElementById("podcastProgressFill").style.width = "100%";
+
+    document.getElementById("finalScore").textContent =
+        podcastScore + " / " + podcastQuestions.length;
+
+    document.getElementById("finishMessage").textContent =
+        podcastScore === podcastQuestions.length
+            ? "Perfect score! 嘩！你好叻呀！"
+            : "Well done for completing your first podcast! Keep practising!";
+
+    podcastSpeak("好啦！今日做得好好呀！下次再見！");
+
+}
+
+
+/* RESTART PODCAST */
+
+function restartPodcast() {
+
+    speechSynthesis.cancel();
+
+    startPodcast();
+
+}
+
+
+// ===================================
+// START
+// ===================================
+
+initialiseAuthentication();
 
 </script>
 
