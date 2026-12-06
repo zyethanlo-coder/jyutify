@@ -1228,7 +1228,9 @@ function startQuiz() {
         lessonId === "t4r1" ||
         lessonId === "badminton/br1"
     ) {
-        questions = [...plan];
+        questions = lessonId === "badminton/br1"
+            ? shuffle([...plan])
+            : [...plan];
     }
         questions = plan.filter(item => {
             if (item[1] === "listening" && !listeningEnabled) return false;
