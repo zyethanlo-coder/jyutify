@@ -261,6 +261,57 @@ footer {
         padding: 20px;
     }
 }
+/* EXPANDABLE CUSTOM TOPICS */
+
+.custom-topic-section {
+    margin-bottom: 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: white;
+}
+
+.custom-topic-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    cursor: pointer;
+    font-size: 19px;
+    font-weight: bold;
+    list-style: none;
+}
+
+.custom-topic-heading::-webkit-details-marker {
+    display: none;
+}
+
+.custom-topic-heading::after {
+    content: "＋";
+    font-size: 22px;
+}
+
+.custom-topic-section[open] .custom-topic-heading::after {
+    content: "−";
+}
+
+.topic-count {
+    font-size: 13px;
+    font-weight: normal;
+    color: #64748b;
+    margin-left: auto;
+    margin-right: 15px;
+}
+
+.custom-topic-lessons {
+    padding: 0 16px 16px;
+    display: grid;
+    gap: 12px;
+}
+
+.custom-topic-lessons .lesson-card {
+    margin: 0;
+}
 </style>
 </head>
 
