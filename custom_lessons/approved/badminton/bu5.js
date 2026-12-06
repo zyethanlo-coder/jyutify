@@ -1,4 +1,3 @@
-
 window.lessonData = {
 
     id: "badminton/bu5",
@@ -11,7 +10,7 @@ window.lessonData = {
 
     vocabulary: [
 
-        // 1. MATCHES AND COMPETITIONS
+        // MATCHES AND COMPETITIONS
 
         {
             id: "match",
@@ -58,7 +57,7 @@ window.lessonData = {
             visual: "🏅"
         },
 
-        // 2. SCORING
+        // SCORING
 
         {
             id: "score",
@@ -105,7 +104,7 @@ window.lessonData = {
             visual: "🤝"
         },
 
-        // 3. MATCH PROGRESS
+        // MATCH PROGRESS
 
         {
             id: "game",
@@ -152,7 +151,7 @@ window.lessonData = {
             visual: "⏸️"
         },
 
-        // 4. MATCH RESULTS AND PERFORMANCE
+        // MATCH RESULTS AND PERFORMANCE
 
         {
             id: "victory",
@@ -190,7 +189,7 @@ window.lessonData = {
             visual: "💪"
         },
 
-        // 5. USEFUL SENTENCES
+        // USEFUL SENTENCES
 
         {
             id: "sentence1",
