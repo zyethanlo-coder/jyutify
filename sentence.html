@@ -677,10 +677,8 @@ function loadLesson() {
 
         sentenceData = window.sentenceData;
 
-        if (lessonId === "s1s5r1") {
+       if (lessonId === "s1s5r1") {
             startLesson();
-            document.getElementById("progressText").textContent = "Revision";
-            startQuiz();
             return;
         }
 
@@ -718,9 +716,15 @@ function startLesson() {
     document.getElementById("lessonArea").classList.remove("hidden");
 
     updateXP();
+
+    if (lessonId === "s1s5r1") {
+        document.getElementById("progressText").textContent = "Revision";
+        startQuiz();
+        return;
+    }
+
     renderIntroduction();
 }
-
 function updateProgress(current,total) {
     const percentage = total ? current / total * 100 : 0;
 
