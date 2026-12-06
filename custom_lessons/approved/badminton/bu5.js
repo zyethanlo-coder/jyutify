@@ -1,4 +1,4 @@
-```javascript
+
 window.lessonData = {
 
     id: "badminton/bu5",
@@ -339,4 +339,3 @@ window.lessonData = {
     ]
 
 };
-```
