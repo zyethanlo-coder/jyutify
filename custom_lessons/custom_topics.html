@@ -427,7 +427,7 @@ async function loadCustomLessons() {
             .from("custom_lessons")
             .select("id, title, description, category, lesson_url, created_at")
             .eq("is_published", true)
-            .order("created_at", { ascending: false });
+            .order("created_at", { ascending: true });
 
         if (error) {
             throw error;
@@ -449,54 +449,90 @@ async function loadCustomLessons() {
         lessonList.innerHTML = "";
         lessonList.className = "lesson-list";
 
+        // GROUP LESSONS BY CATEGORY
+
+        const groupedLessons = {};
+
         data.forEach(lesson => {
 
-            const card = document.createElement("article");
-            card.className = "lesson-card";
+            const category = lesson.category || "Other";
 
-            const category = document.createElement("span");
-            category.className = "lesson-category";
-            category.textContent = lesson.category;
-
-            const title = document.createElement("h3");
-            title.textContent = lesson.title;
-
-            const description = document.createElement("p");
-            description.textContent = lesson.description;
-
-            const button = document.createElement("a");
-            button.className = "lesson-button";
-            button.textContent = "Start Learning →";
-
-            try {
-
-                const lessonURL = new URL(
-                    lesson.lesson_url,
-                    window.location.href
-                );
-
-                if (lessonURL.origin !== window.location.origin) {
-                    throw new Error("Invalid lesson link");
-                }
-
-                button.href = lessonURL.href;
-
-            } catch (error) {
-
-                console.error("Invalid lesson link:", error);
-
-                button.textContent = "Lesson unavailable";
-                button.style.opacity = "0.5";
-                button.style.pointerEvents = "none";
-
+            if (!groupedLessons[category]) {
+                groupedLessons[category] = [];
             }
 
-            card.appendChild(category);
-            card.appendChild(title);
-            card.appendChild(description);
-            card.appendChild(button);
+            groupedLessons[category].push(lesson);
 
-            lessonList.appendChild(card);
+        });
+
+        // CREATE EXPANDABLE CATEGORY SECTIONS
+
+        Object.entries(groupedLessons).forEach(([category, lessons]) => {
+
+            const section = document.createElement("details");
+            section.className = "custom-topic-section";
+
+            const summary = document.createElement("summary");
+            summary.className = "custom-topic-heading";
+
+            summary.innerHTML = `
+                <span>📚 ${category}</span>
+                <span class="topic-count">${lessons.length} lessons</span>
+            `;
+
+            section.appendChild(summary);
+
+            const cardsContainer = document.createElement("div");
+            cardsContainer.className = "custom-topic-lessons";
+
+            lessons.forEach(lesson => {
+
+                const card = document.createElement("article");
+                card.className = "lesson-card";
+
+                const title = document.createElement("h3");
+                title.textContent = lesson.title;
+
+                const description = document.createElement("p");
+                description.textContent = lesson.description;
+
+                const button = document.createElement("a");
+                button.className = "lesson-button";
+                button.textContent = "Start Learning →";
+
+                try {
+
+                    const lessonURL = new URL(
+                        lesson.lesson_url,
+                        window.location.href
+                    );
+
+                    if (lessonURL.origin !== window.location.origin) {
+                        throw new Error("Invalid lesson link");
+                    }
+
+                    button.href = lessonURL.href;
+
+                } catch (error) {
+
+                    console.error("Invalid lesson link:", error);
+
+                    button.textContent = "Lesson unavailable";
+                    button.style.opacity = "0.5";
+                    button.style.pointerEvents = "none";
+
+                }
+
+                card.appendChild(title);
+                card.appendChild(description);
+                card.appendChild(button);
+
+                cardsContainer.appendChild(card);
+
+            });
+
+            section.appendChild(cardsContainer);
+            lessonList.appendChild(section);
 
         });
 
@@ -515,7 +551,6 @@ async function loadCustomLessons() {
     }
 
 }
-
 
 // FORM SUBMISSION
 
