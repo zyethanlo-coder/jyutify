@@ -1222,7 +1222,7 @@ function startQuiz() {
 
     const plan = lessonData.questionPlan || makeDefaultPlan();
 
-   if (
+    if (
         lessonId === "t2r1" ||
         lessonId === "t3r1" ||
         lessonId === "t4r1" ||
@@ -1231,7 +1231,8 @@ function startQuiz() {
         questions = lessonId === "badminton/br1"
             ? shuffle([...plan])
             : [...plan];
-    }
+
+    } else {
         questions = plan.filter(item => {
             if (item[1] === "listening" && !listeningEnabled) return false;
             if (item[1] === "speaking" && !speakingEnabled) return false;
