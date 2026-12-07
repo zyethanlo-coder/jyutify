@@ -2372,7 +2372,7 @@ function renderTopics() {
                 <button
                     class="topic-heading"
                     onclick="toggleTopic('${topic.id}', this)"
-                    aria-expanded="true">
+                    aria-expanded="false">
 
                     <span class="topic-heading-left">
                         <span class="topic-arrow">▼</span>
@@ -2387,7 +2387,7 @@ function renderTopics() {
                     </span>
                 </button>
 
-                <div class="topic-content" id="${topic.id}">
+                <div class="topic-content collapsed" id="${topic.id}">
                     ${!topicUnlocked ? `
                         <div class="panel">
                             <h3>🔒 Topic locked</h3>
