@@ -978,15 +978,13 @@ function startLesson() {
     updateXP();
 
     if (
-        lessonId === "t2r1" ||
-        lessonId === "t3r1" ||
-        lessonId === "t4r1" ||
-        lessonId === "badminton/br1"
-    ) {
-        document.getElementById("progressText").textContent = "Revision";
-        startQuiz();
-        return;
-    }
+    /^t([2-9]|1[0-2])r1$/.test(lessonId) ||
+    lessonId === "badminton/br1"
+) {
+    document.getElementById("progressText").textContent = "Revision";
+    startQuiz();
+    return;
+}
 
     renderSetup();
 }
