@@ -4917,27 +4917,6 @@ function renderCurrentFlashcard() {
                 🔊
             </button>
             ${
-                flashcardRevealed
-                    ? `
-                        <div style="font-size:20px;color:#16834a;margin-bottom:12px">
-                            ${escapeFlashcardHTML(word.jyutping)}
-                        </div>
-
-                        <div style="font-size:17px">
-                            ${escapeFlashcardHTML(word.english)}
-                        </div>
-                    `
-                    : `
-                        <div style="color:#718076;font-size:14px">
-                            Tap to reveal the answer
-                        </div>
-                    `
-            }
-
-        </button>
-
-
-        ${
     flashcardRevealed
         ? `
             <div style="
@@ -4986,16 +4965,6 @@ function renderCurrentFlashcard() {
             </button>
         `
 }
-                            ? "Finish set →"
-                            : "Next card →"}
-                    </button>
-                `
-                : `
-                    <button class="primary" onclick="flipFlashcard()">
-                        Reveal answer
-                    </button>
-                `
-        }
 
     `;
 
