@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jyutify - Sign Up</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f8f4;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.signup-card {
+    background: white;
+    width: 100%;
+    max-width: 410px;
+    padding: 38px;
+    border-radius: 20px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+    text-align: center;
+}
+
+.logo {
+    font-size: 36px;
+    font-weight: bold;
+    color: #16834a;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #718078;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+h2 {
+    color: #263b2e;
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    text-align: left;
+    font-weight: bold;
+    color: #405247;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce7df;
+    border-radius: 10px;
+    font-size: 15px;
+    margin-bottom: 18px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #16834a;
+}
+
+.signup-button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #16834a;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.signup-button:hover {
+    background: #116b3b;
+}
+
+.signup-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#message {
+    padding: 11px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-top: 17px;
+    display: none;
+}
+
+#errorMessage {
+    color: #dc2626;
+    background: #fff0f0;
+}
+
+#successMessage {
+    color: #16834a;
+    background: #e9f7ed;
+}
+
+.footer {
+    margin-top: 25px;
+    color: #9aa69e;
+    font-size: 13px;
+}
+
+.footer a {
+    color: #16834a;
+    text-decoration: none;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="signup-card">
+
+    <div class="logo">Jyutify</div>
+
+    <div class="subtitle">
+        Your Cantonese learning journey 🇭🇰
+    </div>
+
+    <h2>Create your account</h2>
+
+    <form id="signupForm">
+
+        <label for="username">Choose a username</label>
+        <input
+            type="text"
+            id="username"
+            placeholder="Choose a username"
+            autocomplete="username"
+            minlength="3"
+            maxlength="20"
+            required
+        >
+
+        <label for="password">Create a password</label>
+        <input
+            type="password"
+            id="password"
+            placeholder="At least 8 characters"
+            autocomplete="new-password"
+            minlength="8"
+            required
+        >
+
+        <label for="confirmPassword">Confirm password</label>
+        <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Enter your password again"
+            autocomplete="new-password"
+            required
+        >
+
+        <button class="signup-button" id="signupButton" type="submit">
+            Create account →
+        </button>
+
+    </form>
+
+    <div id="errorMessage"></div>
+    <div id="successMessage"></div>
+
+    <div class="footer">
+        Already have an account?
+        <a href="login.html">Log in</a>
+    </div>
+
+</div>
+
+<script>
+
+// Supabase connection
+const SUPABASE_URL = "https://bzndnaullzpsnrkcsfse.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_VKt-W4fnWBSRvL8_ztSlkg_V5IIermd";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+
+// Check whether someone is already logged in
+async function checkSession() {
+
+    const { data: { session } } =
+        await supabaseClient.auth.getSession();
+
+    if (session) {
+        window.location.href = "index.html";
+    }
+
+}
+
+checkSession();
+
+
+// Registration
+document.getElementById("signupForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const username = document.getElementById("username").value
+        .trim()
+        .toLowerCase();
+
+    const password = document.getElementById("password").value;
+
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    const errorMessage = document.getElementById("errorMessage");
+    const successMessage = document.getElementById("successMessage");
+    const signupButton = document.getElementById("signupButton");
+
+    errorMessage.style.display = "none";
+    successMessage.style.display = "none";
+
+    // Validate username
+    if (!/^[a-z0-9_]{3,20}$/.test(username)) {
+
+        errorMessage.textContent =
+            "Username must be 3–20 characters and contain only letters, numbers and underscores.";
+
+        errorMessage.style.display = "block";
+        return;
+
+    }
+
+    // Validate password
+    if (password.length < 8) {
+
+        errorMessage.textContent =
+            "Your password must contain at least 8 characters.";
+
+        errorMessage.style.display = "block";
+        return;
+
+    }
+
+    // Check passwords match
+    if (password !== confirmPassword) {
+
+        errorMessage.textContent =
+            "Your passwords do not match.";
+
+        errorMessage.style.display = "block";
+        return;
+
+    }
+
+    signupButton.disabled = true;
+    signupButton.textContent = "Creating account...";
+
+    // Convert username into the same email format as login.html
+    const email = username + "@jyutify.example.com";
+
+    const { data, error } = await supabaseClient.auth.signUp({
+
+        email: email,
+        password: password,
+
+        options: {
+            data: {
+                username: username
+            }
+        }
+
+    });
+
+    if (error) {
+
+        errorMessage.textContent =
+            error.message.includes("already registered")
+                ? "That username is already taken."
+                : error.message;
+
+        errorMessage.style.display = "block";
+
+        signupButton.disabled = false;
+        signupButton.textContent = "Create account →";
+
+        return;
+
+    }
+
+    // Confirmation is disabled, so a session should be created
+    if (data.session) {
+
+        successMessage.textContent = "Account created! Redirecting...";
+        successMessage.style.display = "block";
+
+        setTimeout(() => {
+            window.location.href = "index.html";
+        }, 1000);
+
+    } else {
+
+        successMessage.textContent =
+            "Account created, but automatic login wasn't completed. Please try logging in.";
+
+        successMessage.style.display = "block";
+
+        signupButton.disabled = false;
+        signupButton.textContent = "Create account →";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
