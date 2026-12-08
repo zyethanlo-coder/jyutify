@@ -1098,6 +1098,28 @@ body.auth-ready {
     font-size: 1.4rem;
     margin: 0;
 }
+.streak-flame {
+    filter: grayscale(1);
+    transition: filter 0.8s ease, transform 0.8s ease;
+}
+
+.streak-flame.active {
+    filter: grayscale(0);
+    transform: scale(1.2);
+    animation: flamePop 0.6s ease;
+}
+
+@keyframes flamePop {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.4);
+    }
+    100% {
+        transform: scale(1.2);
+    }
+}
 </style>
 </head>
 
@@ -1203,7 +1225,7 @@ body.auth-ready {
             </div>
 
             <div class="stat">
-                <div class="stat-icon">🔥</div>
+                <div class="stat-icon streak-flame" id="streakFlame">🔥</div>
                 <div class="stat-number" id="streak">0</div>
                 <div class="stat-label">Day streak</div>
             </div>
