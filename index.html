@@ -4576,6 +4576,373 @@ ensurePodcastProgress();
 
 initialiseAuthentication();
 
+/* =========================================
+   FLASHCARD SYSTEM
+========================================= */
+
+let flashcardVocabulary = [];
+let flashcardRemaining = [];
+let flashcardSet = [];
+let flashcardIndex = 0;
+let flashcardRevealed = false;
+let flashcardDataLoaded = false;
+let flashcardLoading = false;
+
+
+// Shuffle vocabulary randomly
+function shuffleFlashcards(array) {
+
+    const copy = [...array];
+
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+
+    return copy;
+}
+
+
+// Escape HTML safely
+function escapeFlashcardHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+
+}
+
+
+// Load vocabulary from an individual lesson
+function loadFlashcardLesson(lessonId) {
+
+    return new Promise(resolve => {
+
+        window.lessonData = null;
+
+        const script = document.createElement("script");
+
+        script.src = "lessons/" + lessonId + ".js";
+
+        script.onload = function() {
+
+            const data = window.lessonData;
+
+            const words = Array.isArray(data?.vocabulary)
+                ? data.vocabulary
+                : [];
+
+            resolve(words);
+
+            window.lessonData = null;
+            script.remove();
+
+        };
+
+        script.onerror = function() {
+
+            console.error("Could not load flashcards for:", lessonId);
+
+            resolve([]);
+
+            script.remove();
+
+        };
+
+        document.body.appendChild(script);
+
+    });
+
+}
+
+
+// Collect vocabulary from completed lessons
+async function collectFlashcardVocabulary() {
+
+    flashcardVocabulary = [];
+
+    const completedLessons = topics
+        .flatMap(topic => topic.lessons)
+        .filter(lesson => isCompleted(lesson.id));
+
+    for (const lesson of completedLessons) {
+
+        const words = await loadFlashcardLesson(lesson.id);
+
+        words.forEach(word => {
+
+            if (!word.chinese) return;
+
+            const english =
+                word.naturalEnglish ||
+                word.naturalTranslation ||
+                word.natural ||
+                word.english ||
+                "";
+
+            const duplicate = flashcardVocabulary.some(existing =>
+                existing.chinese === word.chinese &&
+                existing.jyutping === word.jyutping
+            );
+
+            if (!duplicate) {
+
+                flashcardVocabulary.push({
+                    chinese: word.chinese,
+                    jyutping: word.jyutping || "",
+                    english: english
+                });
+
+            }
+
+        });
+
+    }
+
+}
+
+
+// Open Flashcards tab
+async function renderFlashcards() {
+
+    const container = document.getElementById("flashcardContainer");
+
+    if (flashcardLoading) return;
+
+    if (!flashcardDataLoaded) {
+
+        flashcardLoading = true;
+
+        container.innerHTML = `
+            <div class="panel">
+                <h3>Preparing your flashcards...</h3>
+                <p>Collecting vocabulary from your completed lessons.</p>
+            </div>
+        `;
+
+        await collectFlashcardVocabulary();
+
+        flashcardDataLoaded = true;
+        flashcardLoading = false;
+
+        if (flashcardVocabulary.length === 0) {
+
+            container.innerHTML = `
+                <div class="empty">
+                    <div class="empty-icon">📚</div>
+                    <h3>No flashcards available yet</h3>
+                    <p>Complete a vocabulary lesson to unlock your first flashcards.</p>
+                </div>
+            `;
+
+            return;
+
+        }
+
+        flashcardRemaining = shuffleFlashcards([...flashcardVocabulary]);
+
+        startNextFlashcardSet();
+
+        return;
+
+    }
+
+    renderCurrentFlashcard();
+
+}
+
+
+// Start a new set of up to 10 cards
+function startNextFlashcardSet() {
+
+    if (flashcardRemaining.length === 0) {
+
+        const previousSet = new Set(
+            flashcardSet.map(word => word.chinese + "|" + word.jyutping)
+        );
+
+        let newWords = flashcardVocabulary.filter(word =>
+            !previousSet.has(word.chinese + "|" + word.jyutping)
+        );
+
+        if (newWords.length === 0) {
+            newWords = [...flashcardVocabulary];
+        }
+
+        flashcardRemaining = shuffleFlashcards(newWords);
+
+    }
+
+    flashcardSet = flashcardRemaining.splice(0, 10);
+
+    flashcardIndex = 0;
+    flashcardRevealed = false;
+
+    renderCurrentFlashcard();
+
+}
+
+
+// Display current card
+function renderCurrentFlashcard() {
+
+    const container = document.getElementById("flashcardContainer");
+
+    if (flashcardIndex >= flashcardSet.length) {
+
+        container.innerHTML = `
+            <div class="panel" style="text-align:center">
+
+                <div style="font-size:55px">🎉</div>
+
+                <h2>Set completed!</h2>
+
+                <p>You finished all ${flashcardSet.length} flashcards.</p>
+
+                <p style="margin-top:10px">
+                    Ready for another set?
+                </p>
+
+                <button class="primary" onclick="startNextFlashcardSet()">
+                    Next set →
+                </button>
+
+            </div>
+        `;
+
+        return;
+
+    }
+
+    const word = flashcardSet[flashcardIndex];
+
+    container.innerHTML = `
+
+        <div class="panel">
+
+            <div style="display:flex;justify-content:space-between;align-items:center">
+
+                <strong>Section 1 Flashcards</strong>
+
+                <span>${flashcardIndex + 1} / ${flashcardSet.length}</span>
+
+            </div>
+
+            <div style="
+                background:#e5eee7;
+                height:8px;
+                border-radius:20px;
+                margin-top:12px;
+                overflow:hidden;
+            ">
+
+                <div style="
+                    background:#16834a;
+                    height:100%;
+                    width:${((flashcardIndex + 1) / flashcardSet.length) * 100}%;
+                "></div>
+
+            </div>
+
+        </div>
+
+
+        <button
+            onclick="flipFlashcard()"
+            style="
+                width:100%;
+                min-height:260px;
+                background:white;
+                border:2px solid #dce8df;
+                border-radius:18px;
+                padding:30px;
+                margin-top:15px;
+                box-shadow:0 3px 14px rgba(0,0,0,0.06);
+                color:#24352a;
+            "
+        >
+
+            <div style="font-size:13px;color:#16834a;font-weight:bold">
+                ${flashcardRevealed ? "ANSWER" : "CHINESE"}
+            </div>
+
+            <div style="
+                font-size:42px;
+                font-weight:bold;
+                margin:25px 0;
+            ">
+                ${escapeFlashcardHTML(word.chinese)}
+            </div>
+
+            ${
+                flashcardRevealed
+                    ? `
+                        <div style="font-size:20px;color:#16834a;margin-bottom:12px">
+                            ${escapeFlashcardHTML(word.jyutping)}
+                        </div>
+
+                        <div style="font-size:17px">
+                            ${escapeFlashcardHTML(word.english)}
+                        </div>
+                    `
+                    : `
+                        <div style="color:#718076;font-size:14px">
+                            Tap to reveal the answer
+                        </div>
+                    `
+            }
+
+        </button>
+
+
+        ${
+            flashcardRevealed
+                ? `
+                    <button class="primary" onclick="nextFlashcard()">
+                        ${flashcardIndex === flashcardSet.length - 1
+                            ? "Finish set →"
+                            : "Next card →"}
+                    </button>
+                `
+                : `
+                    <button class="primary" onclick="flipFlashcard()">
+                        Reveal answer
+                    </button>
+                `
+        }
+
+    `;
+
+}
+
+
+// Reveal answer
+function flipFlashcard() {
+
+    if (flashcardRevealed) return;
+
+    flashcardRevealed = true;
+
+    renderCurrentFlashcard();
+
+}
+
+
+// Move to next card
+function nextFlashcard() {
+
+    flashcardIndex++;
+
+    flashcardRevealed = false;
+
+    renderCurrentFlashcard();
+
+}
+
 </script>
 
 </body>
