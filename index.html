@@ -1215,23 +1215,27 @@ body.auth-ready {
         <!-- MAIN TABS -->
 
         <div class="tabs">
-
+        
             <button class="tab active" onclick="showTab('learn', this)">
                 📚 Learn
             </button>
-
+        
             <button class="tab" onclick="showTab('sentences', this)">
                 🧩 Sentences
             </button>
-
+        
             <button class="tab" onclick="showTab('revision', this)">
                 🔄 Revision
             </button>
-
+        
+            <button class="tab" onclick="showTab('flashcards', this)">
+                🃏 Flashcards
+            </button>
+        
             <button class="tab" onclick="showTab('podcasts', this)">
                 🎧 Podcasts
             </button>
-
+        
         </div>
 
         <!-- CUSTOM TOPICS BUTTON -->
@@ -2932,10 +2936,11 @@ function toggleSidebarMenu() {
 
 function showTab(tab, button) {
 
-    const tabs = [
+   const tabs = [
         "learn",
         "sentences",
         "revision",
+        "flashcards",
         "progress",
         "podcasts"
     ];
@@ -2972,6 +2977,7 @@ function showTab(tab, button) {
     if (tab === "podcasts") {
         updatePodcastEpisodeAccess();
     }
+    if (tab === "flashcards") renderFlashcards();
 }
 
 function comingSoon(section) {
