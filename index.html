@@ -4788,6 +4788,32 @@ function startNextFlashcardSet() {
 
 
 // Display current card
+// Play Cantonese pronunciation
+function playFlashcardAudio(text) {
+
+    if (!("speechSynthesis" in window)) {
+        alert("Audio is not supported by this browser.");
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "zh-HK";
+    speech.rate = 0.85;
+
+    const voices = window.speechSynthesis.getVoices();
+
+    const cantoneseVoice = voices.find(voice =>
+        voice.lang.toLowerCase().replace("_", "-") === "zh-hk"
+    );
+
+    if (cantoneseVoice) {
+        speech.voice = cantoneseVoice;
+    }
+
+    window.speechSynthesis.speak(speech);
+}
 function renderCurrentFlashcard() {
 
     const container = document.getElementById("flashcardContainer");
@@ -4870,14 +4896,26 @@ function renderCurrentFlashcard() {
                 ${flashcardRevealed ? "ANSWER" : "CHINESE"}
             </div>
 
-            <div style="
-                font-size:42px;
-                font-weight:bold;
-                margin:25px 0;
-            ">
+            <div style="font-size:42px;font-weight:bold;margin:25px 0;">
                 ${escapeFlashcardHTML(word.chinese)}
             </div>
-
+            
+            <button
+                onclick="event.stopPropagation(); playFlashcardAudio('${escapeFlashcardHTML(word.chinese)}')"
+                style="
+                    background:#e5eee7;
+                    border:none;
+                    border-radius:50%;
+                    width:48px;
+                    height:48px;
+                    font-size:22px;
+                    cursor:pointer;
+                    margin-bottom:15px;
+                "
+                aria-label="Play Cantonese pronunciation"
+            >
+                🔊
+            </button>
             ${
                 flashcardRevealed
                     ? `
@@ -4900,10 +4938,54 @@ function renderCurrentFlashcard() {
 
 
         ${
-            flashcardRevealed
-                ? `
-                    <button class="primary" onclick="nextFlashcard()">
-                        ${flashcardIndex === flashcardSet.length - 1
+    flashcardRevealed
+        ? `
+            <div style="
+                display:flex;
+                gap:12px;
+                margin-top:15px;
+            ">
+                <button
+                    onclick="markFlashcard(true)"
+                    style="
+                        flex:1;
+                        padding:16px;
+                        border:none;
+                        border-radius:12px;
+                        background:#16834a;
+                        color:white;
+                        font-weight:bold;
+                        font-size:16px;
+                        cursor:pointer;
+                    "
+                >
+                    ✓ Got it
+                </button>
+
+                <button
+                    onclick="markFlashcard(false)"
+                    style="
+                        flex:1;
+                        padding:16px;
+                        border:none;
+                        border-radius:12px;
+                        background:#c94b4b;
+                        color:white;
+                        font-weight:bold;
+                        font-size:16px;
+                        cursor:pointer;
+                    "
+                >
+                    ✗ Got it wrong
+                </button>
+            </div>
+        `
+        : `
+            <button class="primary" onclick="flipFlashcard()">
+                Reveal answer
+            </button>
+        `
+}
                             ? "Finish set →"
                             : "Next card →"}
                     </button>
