@@ -1413,6 +1413,22 @@ body.auth-ready {
             </div>
 
         </div>
+        <!-- LEADERBOARD TAB -->
+
+        <div id="leaderboardTab" class="hidden">
+        
+            <h2 class="section-title">Leaderboard 🏆</h2>
+        
+            <div class="panel">
+                <h3>Jyutify's top learners</h3>
+                <p>See how you rank against other Cantonese learners!</p>
+        
+                <div id="leaderboardContent">
+                    <p>Loading leaderboard...</p>
+                </div>
+            </div>
+        
+        </div>
 
         <!-- PODCASTS TAB -->
 
@@ -3014,6 +3030,9 @@ function comingSoon(section) {
 
 function showProgressFromSidebar() {
     showTab("progress", null);
+}
+function showLeaderboard() {
+    showTab("leaderboard", null);
 }
 
 
