@@ -2574,7 +2574,7 @@ function renderTopics() {
 
     const container = document.getElementById("courseTopics");
 
-    container.innerHTML = topics.map((topic, topicIndex) => {
+    const topicCards = topics.map((topic, topicIndex) => {
 
         const topicUnlocked = isTopicUnlocked(topicIndex);
 
@@ -2685,9 +2685,48 @@ function renderTopics() {
         `;
 
     }).join("");
+
+    // Put all topics inside Section 1
+
+    container.innerHTML = `
+        <div class="course-section">
+
+            <button
+                class="topic-heading section-heading"
+                onclick="toggleSection(this)"
+                aria-expanded="false">
+
+                <span class="topic-heading-left">
+                    <span class="topic-arrow">▼</span>
+                    <h3>Section 1: Foundations and Everyday Life</h3>
+                </span>
+
+                <span class="topic-number">12 TOPICS</span>
+
+            </button>
+
+            <div class="section-content collapsed">
+
+                ${topicCards}
+
+            </div>
+
+        </div>
+    `;
 }
+function toggleSection(button) {
 
+    const content = button.nextElementSibling;
 
+    content.classList.toggle("collapsed");
+
+    const expanded = !content.classList.contains("collapsed");
+
+    button.setAttribute("aria-expanded", expanded);
+
+    button.querySelector(".topic-arrow").textContent =
+        expanded ? "▼" : "▶";
+}
 /* RECOMMENDATION */
 
 function renderRecommendation() {
