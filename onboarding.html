@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Important Setup | Jyutify</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f8f5;
+            margin: 0;
+            padding: 30px 15px;
+            color: #26352b;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+        }
+
+        .panel {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        h1 {
+            color: #16834a;
+            text-align: center;
+        }
+
+        .warning {
+            background: #fff3df;
+            border: 1px solid #f0cf91;
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .step {
+            border-bottom: 1px solid #e8eee9;
+            padding: 18px 0;
+        }
+
+        .step h3 {
+            color: #16834a;
+            margin-top: 0;
+        }
+
+        .note {
+            color: #718076;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            margin-top: 25px;
+            background: #16834a;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #116b3b;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .footer {
+            text-align: center;
+            color: #89958d;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="panel">
+
+            <h1>Welcome to Jyutify! 👋</h1>
+
+            <div class="warning">
+                ⚠️ IMPORTANT — DO NOT SKIP THIS SETUP!
+            </div>
+
+            <p>
+                Before you start learning, you need to install
+                the Cantonese voice on your iPhone.
+            </p>
+
+            <p>
+                This allows Jyutify to pronounce Cantonese
+                vocabulary and sentences aloud.
+            </p>
+
+            <div class="step">
+
+                <h3>Step 1 — Open Settings ⚙️</h3>
+
+                <p>
+                    Open your iPhone's Settings app.
+                </p>
+
+                <p>
+                    Navigate to:
+                    <strong>Accessibility → Read & Speak → Voices</strong>
+                </p>
+
+            </div>
+
+            <div class="step">
+
+                <h3>Step 2 — Choose Cantonese 🇭🇰</h3>
+
+                <ol>
+                    <li>Tap Chinese.</li>
+                    <li>Choose Cantonese.</li>
+                    <li>Select the <strong>Sinji</strong> voice.</li>
+                </ol>
+
+            </div>
+
+            <div class="step">
+
+                <h3>Step 3 — Turn off Silent Mode 🔊</h3>
+
+                <p>
+                    Make sure your iPhone isn't muted
+                    so you can hear the Cantonese audio.
+                </p>
+
+            </div>
+
+            <div class="step">
+
+                <h3>Step 4 — You're ready! 🎉</h3>
+
+                <p>
+                    Return to Jyutify and try playing
+                    some Cantonese audio.
+                </p>
+
+            </div>
+
+            <p class="note">
+                You can change your Cantonese voice settings
+                at any time through your iPhone Settings.
+                Menu names may vary slightly between iOS versions.
+            </p>
+
+            <button id="continueButton" onclick="completeOnboarding()">
+                I've completed the setup — Continue →
+            </button>
+
+            <p id="errorMessage" class="note"></p>
+
+        </div>
+
+        <div class="footer">
+            Jyutify · Learn Cantonese your way
+        </div>
+
+    </div>
+
+    <script>
+
+        const SUPABASE_URL =
+            "https://bzndnaullzpsnrkcsfse.supabase.co";
+
+        const SUPABASE_KEY =
+            "sb_publishable_VKt-W4fnWBSRvL8_ztSlkg_V5IIermd";
+
+        const supabaseClient =
+            supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+
+        async function completeOnboarding() {
+
+            const button =
+                document.getElementById("continueButton");
+
+            const error =
+                document.getElementById("errorMessage");
+
+            button.disabled = true;
+            button.textContent = "Saving...";
+
+            const { data: { session } } =
+                await supabaseClient.auth.getSession();
+
+            if (!session) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            const { error: updateError } =
+                await supabaseClient.auth.updateUser({
+                    data: {
+                        onboarding_completed: true
+                    }
+                });
+
+            if (updateError) {
+
+                error.textContent =
+                    "Something went wrong. Please try again.";
+
+                button.disabled = false;
+                button.textContent =
+                    "I've completed the setup — Continue →";
+
+                return;
+            }
+
+            window.location.href = "index.html";
+
+        }
+
+    </script>
+
+</body>
+</html>
