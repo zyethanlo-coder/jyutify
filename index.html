@@ -4984,16 +4984,53 @@ function flipFlashcard() {
 
 
 // Move to next card
-function nextFlashcard() {
+let flashcardWrong = [];
+let flashcardIsRetryRound = false;
+
+function markFlashcard(correct) {
+
+    const word = flashcardSet[flashcardIndex];
+
+    // Record incorrect answers
+    if (!correct) {
+        flashcardWrong.push(word);
+    }
 
     flashcardIndex++;
-
     flashcardRevealed = false;
 
-    renderCurrentFlashcard();
+    // More cards remain in this round
+    if (flashcardIndex < flashcardSet.length) {
+        renderCurrentFlashcard();
+        return;
+    }
 
+    // End of round: retry incorrect cards
+    if (flashcardWrong.length > 0) {
+
+        flashcardSet = shuffleFlashcards([...flashcardWrong]);
+        flashcardWrong = [];
+
+        flashcardIndex = 0;
+        flashcardIsRetryRound = true;
+
+        renderCurrentFlashcard();
+        return;
+    }
+
+    // Everything in this round was correct
+    document.getElementById("flashcardContainer").innerHTML = `
+        <div class="panel" style="text-align:center;padding:30px;">
+            <h2>🎉 All correct!</h2>
+            <p>You've successfully completed this flashcard session.</p>
+            <button class="primary" onclick="startNextFlashcardSet()">
+                Next set →
+            </button>
+        </div>
+    `;
+
+    flashcardIsRetryRound = false;
 }
-
 </script>
 
 </body>
