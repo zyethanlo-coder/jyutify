@@ -2019,6 +2019,7 @@ const topics = [
     id: "topic9",
     number: 9,
     title: "Weather and Seasons",
+
     lessons: [
         {
             id: "t9u1",
@@ -2049,11 +2050,22 @@ const topics = [
             id: "t9u6",
             title: "Unit 6: Weather Conversations",
             description: "Practise discussing the weather, seasons and personal preferences."
-        },
+        }
+    ],
+
+    checkpoints: [
         {
             id: "t9r1",
             title: "Topic 9 Revision 1",
-            description: "Test your knowledge of weather, temperatures, seasons, forecasts and clothing."
+            description: "Review weather, temperatures, seasons, forecasts, clothing and everyday weather conversations.",
+            requiredLessons: [
+                "t9u1",
+                "t9u2",
+                "t9u3",
+                "t9u4",
+                "t9u5",
+                "t9u6"
+            ]
         }
     ]
 },
