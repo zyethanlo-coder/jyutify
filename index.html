@@ -4919,6 +4919,23 @@ function renderCurrentFlashcard() {
             ${
     flashcardRevealed
         ? `
+            <div style="font-size:20px;color:#16834a;margin:15px 0;">
+                ${escapeFlashcardHTML(word.jyutping)}
+            </div>
+
+            <div style="font-size:17px;margin-bottom:15px;">
+                ${escapeFlashcardHTML(word.english)}
+            </div>
+        `
+        : `
+            <div style="color:#718076;font-size:14px;margin:15px 0;">
+                Tap to reveal the answer
+            </div>
+        `
+}
+            ${
+    flashcardRevealed
+        ? `
             <div style="
                 display:flex;
                 gap:12px;
