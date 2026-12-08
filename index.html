@@ -3204,6 +3204,17 @@ function renderProgress() {
 
 /* HOMEPAGE UPDATE */
 
+function getLocalDateString() {
+    const now = new Date();
+
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+function updateHomepage() {
 function updateHomepage() {
 
     const completedVocabulary = units.filter(unit =>
@@ -3219,6 +3230,12 @@ function updateHomepage() {
 
     document.getElementById("xp").textContent = getTotalXP();
     document.getElementById("streak").textContent = progress.currentStreak || 0;
+    const streakFlame = document.getElementById("streakFlame");
+
+    const completedToday =
+        progress.lastActiveDate === getLocalDateString();
+    
+    streakFlame.classList.toggle("active", completedToday);
     document.getElementById("completed").textContent = completedCount;
 
     document.getElementById("overallText").textContent =
