@@ -2577,7 +2577,7 @@ function getNextSentenceLesson() {
 
 /* NAVIGATION */
 
-function openLesson(id) {
+function openLesson(id, type = "normal") {
 
     const checkpoint = checkpoints.find(item => item.id === id);
 
@@ -2588,7 +2588,9 @@ function openLesson(id) {
             return;
         }
 
-        window.location.href = "lesson.html?lesson=" + encodeURIComponent(id);
+        window.location.href =
+            "lesson.html?lesson=" + encodeURIComponent(id) +
+            "&type=" + encodeURIComponent(type);
         return;
     }
 
@@ -2609,7 +2611,9 @@ function openLesson(id) {
         return;
     }
 
-    window.location.href = "lesson.html?lesson=" + encodeURIComponent(id);
+    window.location.href =
+        "lesson.html?lesson=" + encodeURIComponent(id) +
+        "&type=" + encodeURIComponent(type);
 }
 
 function openSentenceLesson(id) {
@@ -3134,7 +3138,7 @@ function renderRevision() {
                     <h4>${unit.title}</h4>
                     <p>${unit.topic}</p>
                 </div>
-                <button class="unit-button completed" onclick="openLesson('${unit.id}')">
+                <button class="unit-button completed" onclick="openLesson('${unit.id}', 'revision')">
                     Practise again
                 </button>
             </div>
@@ -3195,7 +3199,7 @@ function renderRevision() {
                     <h4>🔄 ${checkpoint.title}</h4>
                     <p>${checkpoint.description}</p>
                 </div>
-                <button class="unit-button completed" onclick="openLesson('${checkpoint.id}')">
+                <button class="unit-button completed" onclick="openLesson('${checkpoint.id}', 'revision')">
                     Practise again
                 </button>
             </div>
