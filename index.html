@@ -4134,7 +4134,55 @@ const episodeTwoDialogue = [
         english: "Sounds good! I've really enjoyed chatting today! See you next time!"
     }
 ];
-
+const episodeTwoVocabulary = [
+    [
+        { chinese: "歡迎", jyutping: "fun1 jing4", english: "welcome" },
+        { chinese: "今日", jyutping: "gam1 jat6", english: "today" },
+        { chinese: "興趣", jyutping: "hing3 ceoi3", english: "hobbies / interests" }
+    ],
+    [
+        { chinese: "平時", jyutping: "ping4 si4", english: "usually" },
+        { chinese: "最", jyutping: "zeoi3", english: "most" },
+        { chinese: "尤其", jyutping: "jau4 kei4", english: "especially" }
+    ],
+    [
+        { chinese: "每日", jyutping: "mui5 jat6", english: "every day" },
+        { chinese: "聽歌", jyutping: "teng1 go1", english: "listen to music" }
+    ],
+    [
+        { chinese: "搭車", jyutping: "daap3 ce1", english: "travel by vehicle" },
+        { chinese: "時候", jyutping: "si4 hau6", english: "time / when" }
+    ],
+    [
+        { chinese: "咁", jyutping: "gam3", english: "then / so" },
+        { chinese: "鍾意", jyutping: "zung1 ji3", english: "like" }
+    ],
+    [
+        { chinese: "羽毛球", jyutping: "jyu5 mou4 kau4", english: "badminton" },
+        { chinese: "因為", jyutping: "jan1 wai6", english: "because" },
+        { chinese: "運動", jyutping: "wan6 dung6", english: "exercise / sport" }
+    ],
+    [
+        { chinese: "聽落", jyutping: "teng1 lok6", english: "sound (seem)" },
+        { chinese: "成日", jyutping: "seng4 jat6", english: "often" }
+    ],
+    [
+        { chinese: "有時", jyutping: "jau5 si4", english: "sometimes" },
+        { chinese: "朋友", jyutping: "pang4 jau5", english: "friend" },
+        { chinese: "一齊", jyutping: "jat1 cai4", english: "together" }
+    ],
+    [
+        { chinese: "充實", jyutping: "cung1 sat6", english: "fulfilling" },
+        { chinese: "試吓", jyutping: "si3 haa5", english: "give it a try" }
+    ],
+    [
+        { chinese: "下次", jyutping: "haa6 ci3", english: "next time" }
+    ],
+    [
+        { chinese: "開心", jyutping: "hoi1 sam1", english: "happy" },
+        { chinese: "再見", jyutping: "zoi3 gin3", english: "goodbye" }
+    ]
+];
 const episodeTwoQuestions = [
     {
         question: "What is Fox's favourite hobby?",
@@ -4417,7 +4465,7 @@ function openPodcastEpisodeTwo() {
         <div class="subtitles" id="dialogueSubtitles">
             <div class="chinese" id="dialogueChinese"></div>
             <div class="jyutping" id="dialogueJyutping"></div>
-            <div class="translation" id="dialogueEnglish"></div>
+            <div id="dialogueVocabulary" style="margin-top:15px;"></div>
         </div>
     `;
 
@@ -4483,6 +4531,57 @@ function playEpisodeTwoLine() {
     document.getElementById("dialogueJyutping").textContent = line.jyutping;
     document.getElementById("dialogueEnglish").textContent =
         "English: " + line.english;
+        // Display vocabulary for this dialogue line
+    const vocabularyContainer =
+        document.getElementById("dialogueVocabulary");
+    
+    vocabularyContainer.innerHTML = "";
+    
+    const words = episodeTwoVocabulary[dialogueIndex] || [];
+    
+    words.forEach(word => {
+    
+        const card = document.createElement("div");
+    
+        card.style.padding = "10px";
+        card.style.margin = "8px 0";
+        card.style.background = "#f6f0ff";
+        card.style.borderRadius = "10px";
+    
+        const chinese = document.createElement("strong");
+        chinese.textContent = word.chinese;
+    
+        const jyutping = document.createElement("p");
+        jyutping.textContent = word.jyutping;
+    
+        const english = document.createElement("p");
+        english.textContent = word.english;
+    
+        const saveButton = document.createElement("button");
+        saveButton.className = "secondary-button";
+        saveButton.textContent = "📖 Save word";
+    
+        saveButton.onclick = async () => {
+    
+            await saveHardItem({
+                type: "podcast",
+                chinese: word.chinese,
+                jyutping: word.jyutping,
+                english: word.english,
+                source: "Podcast Episode " + currentPodcastEpisode
+            });
+    
+            saveButton.textContent = "✓ Saved!";
+            saveButton.disabled = true;
+        };
+    
+        card.appendChild(chinese);
+        card.appendChild(jyutping);
+        card.appendChild(english);
+        card.appendChild(saveButton);
+    
+        vocabularyContainer.appendChild(card);
+    });
 
     document.getElementById("podcastProgressFill").style.width =
         (dialogueIndex / episodeTwoDialogue.length * 50) + "%";
