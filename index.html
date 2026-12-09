@@ -1166,7 +1166,7 @@ body.auth-ready {
 
         <div class="sidebar-menu" id="sidebarMenu">
 
-            <button class="sidebar-button" onclick="comingSoon('Words/sentences found hard')">
+            <button class="sidebar-button" onclick="showTab('hardItems', null)">
                 📖 Words/sentences found hard
             </button>
 
@@ -1447,6 +1447,22 @@ body.auth-ready {
         
                 <div id="leaderboardContent">
                     <p>Loading leaderboard...</p>
+                </div>
+            </div>
+        
+        </div>
+        <!-- HARD ITEMS TAB -->
+
+        <div id="hardItemsTab" class="hidden">
+        
+            <h2 class="section-title">Words & sentences found hard 📖</h2>
+        
+            <div class="panel">
+                <h3>Your difficult items</h3>
+                <p>Save words and sentences you want to practise again.</p>
+        
+                <div id="hardItemsContent">
+                    <p>You haven't saved any difficult items yet.</p>
                 </div>
             </div>
         
@@ -2460,6 +2476,9 @@ async function loadProgress() {
     if (typeof progress.xp !== "number") {
         progress.xp = 0;
     }
+    if (!Array.isArray(progress.hardItems)) {
+        progress.hardItems = [];
+    }
     if (typeof progress.flashcardXP !== "number") {
         progress.flashcardXP = 0;
     }
@@ -2490,6 +2509,93 @@ async function saveProgress() {
     if (error) {
         console.error("Could not save progress:", error);
     }
+}
+function saveHardItem(item) {
+
+    if (!progress.hardItems) {
+        progress.hardItems = [];
+    }
+
+    const alreadySaved = progress.hardItems.some(saved =>
+        saved.chinese === item.chinese &&
+        saved.jyutping === item.jyutping &&
+        saved.type === item.type
+    );
+
+    if (alreadySaved) {
+        return;
+    }
+
+    progress.hardItems.push({
+        id: Date.now(),
+        type: item.type,
+        chinese: item.chinese,
+        jyutping: item.jyutping,
+        english: item.english,
+        source: item.source
+    });
+
+    saveProgress();
+
+    renderHardItems();
+}
+function renderHardItems() {
+
+    const container = document.getElementById("hardItemsContent");
+
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    const items = progress.hardItems || [];
+
+    if (items.length === 0) {
+        container.textContent = "You haven't saved any difficult items yet.";
+        return;
+    }
+
+    items.forEach(item => {
+
+        const card = document.createElement("div");
+        card.className = "panel";
+        card.style.marginTop = "12px";
+
+        const title = document.createElement("h3");
+        title.textContent = item.chinese;
+
+        const jyutping = document.createElement("p");
+        jyutping.textContent = item.jyutping;
+
+        const meaning = document.createElement("p");
+        meaning.textContent = item.english;
+
+        const source = document.createElement("small");
+        source.textContent = "From: " + item.source;
+
+        const removeButton = document.createElement("button");
+        removeButton.className = "secondary";
+        removeButton.textContent = "Remove";
+        removeButton.onclick = () => removeHardItem(item.id);
+
+        card.appendChild(title);
+        card.appendChild(jyutping);
+        card.appendChild(meaning);
+        card.appendChild(source);
+        card.appendChild(removeButton);
+
+        container.appendChild(card);
+    });
+}
+
+
+function removeHardItem(id) {
+
+    progress.hardItems = progress.hardItems.filter(
+        item => item.id !== id
+    );
+
+    saveProgress();
+    renderHardItems();
 }
 
 function isCompleted(id) {
@@ -3064,6 +3170,7 @@ function showTab(tab, button) {
     }
     if (tab === "flashcards") renderFlashcards();
     if (tab === "leaderboard") renderLeaderboard();
+    if (tab === "hardItems") renderHardItems();
 }
 
 function comingSoon(section) {
