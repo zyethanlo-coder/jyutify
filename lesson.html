@@ -740,6 +740,31 @@ async function saveProgress() {
     updateXP();
     return true;
 }
+async function saveHardItem(item) {
+
+    if (!Array.isArray(jyutifyProgress.hardItems)) {
+        jyutifyProgress.hardItems = [];
+    }
+
+    const alreadySaved = jyutifyProgress.hardItems.some(saved =>
+        saved.chinese === item.chinese &&
+        saved.jyutping === item.jyutping &&
+        saved.type === item.type
+    );
+
+    if (alreadySaved) return;
+
+    jyutifyProgress.hardItems.push({
+        id: Date.now(),
+        type: item.type,
+        chinese: item.chinese,
+        jyutping: item.jyutping,
+        english: item.english,
+        source: item.source
+    });
+
+    await saveProgress();
+}
 
 /* =========================================
    BROWSER BACK BUTTON
@@ -1810,10 +1835,36 @@ function answerSpeaking(correct) {
 ========================================= */
 
 function showFeedback(good, message) {
+
     const feedback = document.getElementById("feedback");
 
     feedback.className = "feedback " + (good ? "good" : "bad");
-    feedback.textContent = message;
+
+    feedback.innerHTML = "";
+
+    const messageText = document.createElement("p");
+    messageText.textContent = message;
+
+    const saveButton = document.createElement("button");
+    saveButton.className = "secondary";
+    saveButton.textContent = "📖 Save word to difficult items";
+
+    saveButton.onclick = () => {
+
+        saveHardItem({
+            type: "vocabulary",
+            chinese: currentWord.chinese,
+            jyutping: currentWord.jyutping,
+            english: currentWord.english,
+            source: "Vocabulary lesson"
+        });
+
+        saveButton.textContent = "✓ Saved!";
+        saveButton.disabled = true;
+    };
+
+    feedback.appendChild(messageText);
+    feedback.appendChild(saveButton);
 }
 
 function showNextButton() {
