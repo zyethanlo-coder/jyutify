@@ -3057,7 +3057,53 @@ function showProgressFromSidebar() {
 function showLeaderboard() {
     showTab("leaderboard", null);
 }
+async function renderLeaderboard() {
 
+    const container = document.getElementById("leaderboardContent");
+
+    container.textContent = "Loading leaderboard...";
+
+    const { data, error } = await supabaseClient
+        .rpc("get_leaderboard");
+
+    if (error) {
+        console.error("Leaderboard error:", error);
+        container.textContent = "Couldn't load the leaderboard. Please try again.";
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        container.textContent = "No learners yet!";
+        return;
+    }
+
+    container.innerHTML = "";
+
+    data.forEach((user, index) => {
+
+        const row = document.createElement("div");
+
+        row.style.cssText = `
+            display: flex;
+            justify-content: space-between;
+            padding: 14px;
+            margin: 8px 0;
+            border-radius: 10px;
+            background: #f5f7f5;
+        `;
+
+        const name = document.createElement("strong");
+        name.textContent = `#${index + 1} ${user.username}`;
+
+        const xp = document.createElement("strong");
+        xp.textContent = `${Number(user.total_xp)} XP`;
+
+        row.appendChild(name);
+        row.appendChild(xp);
+
+        container.appendChild(row);
+    });
+}
 
 /* REVISION CENTRE */
 
