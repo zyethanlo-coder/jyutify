@@ -2460,7 +2460,17 @@ async function loadProgress() {
     if (typeof progress.xp !== "number") {
         progress.xp = 0;
     }
-
+    if (typeof progress.flashcardXP !== "number") {
+        progress.flashcardXP = 0;
+    }
+    
+    if (typeof progress.revisionXP !== "number") {
+        progress.revisionXP = 0;
+    }
+    
+    if (typeof progress.customTopicXP !== "number") {
+        progress.customTopicXP = 0;
+    }
     updateHomepage();
     updatePodcastEpisodeAccess();
 }
