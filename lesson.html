@@ -1876,17 +1876,39 @@ function startReview() {
 ========================================= */
 
 function addXP(amount) {
-    jyutifyProgress.xp = (jyutifyProgress.xp || 0) + amount;
+
+    const lessonType = params.get("type") || "normal";
+
+    if (lessonType === "revision") {
+        jyutifyProgress.revisionXP =
+            (jyutifyProgress.revisionXP || 0) + amount;
+    }
+    else if (lessonType === "custom") {
+        jyutifyProgress.customTopicXP =
+            (jyutifyProgress.customTopicXP || 0) + amount;
+    }
+    else {
+        jyutifyProgress.xp =
+            (jyutifyProgress.xp || 0) + amount;
+    }
+
     updateXP();
 }
 
 function updateXP() {
     if (!jyutifyProgress) return;
 
+    const total =
+        (jyutifyProgress.xp || 0) +
+        (jyutifyProgress.sentenceXP || 0) +
+        (jyutifyProgress.revisionXP || 0) +
+        (jyutifyProgress.customTopicXP || 0) +
+        (jyutifyProgress.flashcardXP || 0);
+
     const display = document.getElementById("xpDisplay");
 
     if (display) {
-        display.textContent = "⭐ " + (jyutifyProgress.xp || 0) + " XP";
+        display.textContent = "⭐ " + total + " XP";
     }
 }
 
