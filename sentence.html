@@ -501,6 +501,31 @@ async function saveProgress() {
     updateXP();
     return true;
 }
+async function saveHardItem(item) {
+
+    if (!Array.isArray(progress.hardItems)) {
+        progress.hardItems = [];
+    }
+
+    const alreadySaved = progress.hardItems.some(saved =>
+        saved.chinese === item.chinese &&
+        saved.jyutping === item.jyutping &&
+        saved.type === item.type
+    );
+
+    if (alreadySaved) return true;
+
+    progress.hardItems.push({
+        id: Date.now(),
+        type: item.type,
+        chinese: item.chinese,
+        jyutping: item.jyutping,
+        english: item.english,
+        source: item.source
+    });
+
+    return await saveProgress();
+}
 
 function addXP(amount) {
     progress.xp += amount;
@@ -1239,13 +1264,51 @@ function answerSpeaking(correct) {
 
 /* FEEDBACK */
 
-function showFeedback(good,message) {
+function showFeedback(good, message) {
+
     const feedback = document.getElementById("feedback");
 
     feedback.className = "feedback " + (good ? "good" : "bad");
-    feedback.textContent = message;
-}
+    feedback.innerHTML = "";
 
+    const messageText = document.createElement("p");
+    messageText.textContent = message;
+
+    const saveButton = document.createElement("button");
+    saveButton.className = "secondary";
+    saveButton.textContent = "📖 Save sentence to difficult items";
+
+    saveButton.onclick = async () => {
+
+        const answer = currentQuestion.answer;
+
+        const chinese = typeof answer === "object"
+            ? answer.chinese
+            : currentQuestion.prompt;
+
+        const jyutping = typeof answer === "object"
+            ? answer.jyutping
+            : "";
+
+        const english = typeof answer === "object"
+            ? answer.english
+            : currentQuestion.question;
+
+        await saveHardItem({
+            type: "sentence",
+            chinese: chinese || "",
+            jyutping: jyutping || "",
+            english: english || "",
+            source: "Sentence lesson"
+        });
+
+        saveButton.textContent = "✓ Saved!";
+        saveButton.disabled = true;
+    };
+
+    feedback.appendChild(messageText);
+    feedback.appendChild(saveButton);
+}
 function showContinue() {
     const button = document.createElement("button");
 
