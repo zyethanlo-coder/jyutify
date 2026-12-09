@@ -1462,6 +1462,9 @@ body.auth-ready {
                 <p>Save words and sentences you want to practise again.</p>
         
                 <div id="hardItemsContent">
+                <button class="primary" onclick="startHardItemReview()">
+                    🔄 Review difficult items
+                </button>
                     <p>You haven't saved any difficult items yet.</p>
                 </div>
             </div>
@@ -2597,7 +2600,173 @@ function removeHardItem(id) {
     saveProgress();
     renderHardItems();
 }
+// DIFFICULT ITEMS REVIEW
 
+let hardReviewItems = [];
+let hardReviewIndex = 0;
+let hardReviewWrong = [];
+let hardReviewRevealed = false;
+
+function startHardItemReview() {
+
+    const items = progress.hardItems || [];
+
+    if (items.length === 0) {
+        alert("You haven't saved any difficult items yet!");
+        return;
+    }
+
+    hardReviewItems = [...items].sort(() => Math.random() - 0.5);
+    hardReviewIndex = 0;
+    hardReviewWrong = [];
+    hardReviewRevealed = false;
+
+    renderHardReview();
+}
+function renderHardReview() {
+
+    const container = document.getElementById("hardItemsContent");
+
+    const item = hardReviewItems[hardReviewIndex];
+
+    const total = hardReviewItems.length;
+
+    container.innerHTML = `
+        <div class="panel" style="text-align:center; padding:25px;">
+
+            <p>Review ${hardReviewIndex + 1} of ${total}</p>
+
+            <div class="progress-bar">
+                <div class="progress-fill"
+                    style="width:${(hardReviewIndex / total) * 100}%">
+                </div>
+            </div>
+
+            <h2 style="margin:30px 0 15px;">
+                ${item.english}
+            </h2>
+
+            <p>Translate this into Cantonese.</p>
+
+            <button class="primary"
+                onclick="revealHardReviewAnswer()">
+                Reveal answer
+            </button>
+
+            <div id="hardReviewAnswer" class="hidden"
+                style="margin-top:25px;">
+
+                <h2>${item.chinese}</h2>
+                <p>${item.jyutping || ""}</p>
+
+                <p>Did you remember it?</p>
+
+                <button class="primary"
+                    onclick="answerHardReview(true)">
+                    ✓ Got it
+                </button>
+
+                <button class="secondary"
+                    onclick="answerHardReview(false)">
+                    ✗ Need more practice
+                </button>
+
+            </div>
+
+        </div>
+    `;
+}
+
+function revealHardReviewAnswer() {
+
+    document.getElementById("hardReviewAnswer")
+        .classList.remove("hidden");
+
+    hardReviewRevealed = true;
+}
+
+
+function answerHardReview(correct) {
+
+    if (!correct) {
+        hardReviewWrong.push(
+            hardReviewItems[hardReviewIndex]
+        );
+    }
+
+    hardReviewIndex++;
+
+    if (hardReviewIndex < hardReviewItems.length) {
+        renderHardReview();
+    } else {
+        finishHardReview();
+    }
+}
+function finishHardReview() {
+
+    const container = document.getElementById("hardItemsContent");
+
+    const correctCount =
+        hardReviewItems.length - hardReviewWrong.length;
+
+    // Award revision XP once per day
+    const today = getLocalDateString();
+
+    let xpMessage = "";
+
+    if (progress.lastHardReviewXPDate !== today) {
+
+        progress.revisionXP =
+            (progress.revisionXP || 0) + 5;
+
+        progress.lastHardReviewXPDate = today;
+
+        xpMessage = "<p>⭐ You earned 5 revision XP!</p>";
+
+    } else {
+        xpMessage = "<p>You've already earned today's review XP.</p>";
+    }
+
+    saveProgress();
+
+    container.innerHTML = `
+        <div class="panel" style="text-align:center; padding:25px;">
+
+            <h2>🎉 Review complete!</h2>
+
+            <h1>${correctCount}/${hardReviewItems.length}</h1>
+
+            <p>You remembered ${correctCount} items.</p>
+
+            <p>You need to practise ${hardReviewWrong.length} more.</p>
+
+            ${xpMessage}
+
+            ${hardReviewWrong.length > 0 ? `
+                <button class="primary"
+                    onclick="retryHardReview()">
+                    🔄 Retry difficult items
+                </button>
+            ` : ""}
+
+            <button class="secondary"
+                onclick="renderHardItems()">
+                Back to saved items
+            </button>
+
+        </div>
+    `;
+}
+
+
+function retryHardReview() {
+
+    hardReviewItems = [...hardReviewWrong];
+    hardReviewWrong = [];
+    hardReviewIndex = 0;
+
+    renderHardReview();
+}
 function isCompleted(id) {
     return progress.completedLessons.includes(id);
 }
