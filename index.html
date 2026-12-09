@@ -2491,9 +2491,14 @@ function isSentenceCompleted(id) {
 }
 
 function getTotalXP() {
-    return progress.xp;
+    return (
+        (progress.xp || 0) +
+        (progress.sentenceXP || 0) +
+        (progress.revisionXP || 0) +
+        (progress.customTopicXP || 0) +
+        (progress.flashcardXP || 0)
+    );
 }
-
 
 /* TOPIC UNLOCKING */
 
