@@ -1851,12 +1851,14 @@ function showFeedback(good, message) {
 
     saveButton.onclick = () => {
 
+        const isCustom = params.get("type") === "custom";
+
         saveHardItem({
-            type: "vocabulary",
+            type: isCustom ? "custom" : "vocabulary",
             chinese: currentWord.chinese,
             jyutping: currentWord.jyutping,
             english: currentWord.english,
-            source: "Vocabulary lesson"
+            source: isCustom ? "Custom topic" : "Vocabulary lesson"
         });
 
         saveButton.textContent = "✓ Saved!";
