@@ -6237,7 +6237,26 @@ function renderWordUsage() {
                 } else {
 
                     words = await loadWordUsageTopic(topic);
-
+                
+                    const extraData = window.wordUsageDataByTopic?.[topicNumber];
+                
+                    if (extraData && extraData.lessons) {
+                
+                        words = words.map(word => {
+                
+                            const chinese = word.title || word.chinese || "";
+                
+                            const extra = extraData.lessons[chinese] || {};
+                
+                            return {
+                                ...word,
+                                ...extra
+                            };
+                
+                        });
+                
+                    }
+                
                 }
 
                 if (words.length === 0) {
