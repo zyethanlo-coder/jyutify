@@ -5632,107 +5632,129 @@ function renderWordUsage() {
 
     if (!container) return;
 
-    if (!window.wordUsageData || !window.wordUsageData.lessons) {
-        container.innerHTML = "<p>Word Usage data could not be loaded.</p>";
+    if (!Array.isArray(topics)) {
+        container.innerHTML = "<p>Course topics could not be loaded.</p>";
         return;
     }
 
-    const lessons = window.wordUsageData.lessons;
-    const words = Object.values(lessons);
+    const topicOneData = window.wordUsageData;
 
-    container.innerHTML = `
+    container.innerHTML = topics.map(topic => {
 
-        <details class="panel" style="margin-bottom:20px;">
+        const isTopicOne = topic.number === 1;
+        const lessons = isTopicOne && topicOneData
+            ? Object.values(topicOneData.lessons || {})
+            : [];
 
-            <summary style="
-                cursor:pointer;
-                font-size:20px;
-                font-weight:bold;
-                padding:10px;
-            ">
+        return `
 
-                ${escapeFlashcardHTML(window.wordUsageData.topic)}
-                (${words.length} words)
+            <details class="panel" style="margin-bottom:20px;">
 
-            </summary>
+                <summary style="
+                    cursor:pointer;
+                    font-size:20px;
+                    font-weight:bold;
+                    padding:10px;
+                ">
 
-            <div style="margin-top:15px;">
+                    Topic ${topic.number}: ${escapeFlashcardHTML(topic.title)}
 
-                ${words.map(word => `
+                    ${isTopicOne ? `(${lessons.length} words)` : ""}
 
-                    <details class="panel" style="margin-bottom:12px;">
+                </summary>
 
-                        <summary style="
-                            cursor:pointer;
-                            font-size:17px;
-                            font-weight:bold;
-                            padding:8px;
-                        ">
+                <div style="margin-top:15px;">
 
-                            ${escapeFlashcardHTML(word.title)}
-                            <span style="font-weight:normal;">
-                                – ${escapeFlashcardHTML(word.meaning)}
-                            </span>
+                    ${isTopicOne ? lessons.map(word => `
 
-                        </summary>
+                        <details class="panel" style="margin-bottom:12px;">
 
-                        <div style="padding:10px;">
+                            <summary style="
+                                cursor:pointer;
+                                font-size:17px;
+                                font-weight:bold;
+                                padding:8px;
+                            ">
 
-                            <p>
-                                <strong>${escapeFlashcardHTML(word.jyutping)}</strong>
-                                <button onclick="playFlashcardAudio('${escapeFlashcardHTML(word.title)}')">
-                                    🔊
-                                </button>
-                            </p>
+                                ${escapeFlashcardHTML(word.title)}
 
-                            <h3>How to use it</h3>
-                            <p>${escapeFlashcardHTML(word.usage)}</p>
+                                <span style="font-weight:normal;">
+                                    – ${escapeFlashcardHTML(word.meaning)}
+                                </span>
 
-                            <h3>Common combinations</h3>
+                            </summary>
 
-                            ${(word.combinations || []).map(item => `
+                            <div style="padding:10px;">
+
                                 <p>
-                                    <strong>${escapeFlashcardHTML(item.chinese)}</strong>
-                                    <button onclick="playFlashcardAudio('${escapeFlashcardHTML(item.chinese)}')">
+                                    <strong>${escapeFlashcardHTML(word.jyutping)}</strong>
+
+                                    <button onclick="playFlashcardAudio('${escapeFlashcardHTML(word.title)}')">
                                         🔊
                                     </button>
-                                    <br>
-                                    ${escapeFlashcardHTML(item.jyutping)}<br>
-                                    ${escapeFlashcardHTML(item.english)}
                                 </p>
-                            `).join("")}
 
-                            <h3>Example sentences</h3>
+                                <h3>How to use it</h3>
+                                <p>${escapeFlashcardHTML(word.usage)}</p>
 
-                            ${(word.examples || []).map(item => `
-                                <p>
-                                    <strong>${escapeFlashcardHTML(item.chinese)}</strong>
-                                    <button onclick="playFlashcardAudio('${escapeFlashcardHTML(item.chinese)}')">
-                                        🔊
-                                    </button>
-                                    <br>
-                                    ${escapeFlashcardHTML(item.jyutping)}<br>
-                                    ${escapeFlashcardHTML(item.english)}
-                                </p>
-                            `).join("")}
+                                <h3>Common combinations</h3>
 
-                            <h3>Grammar and word order</h3>
-                            <p>${escapeFlashcardHTML(word.grammar)}</p>
+                                ${(word.combinations || []).map(item => `
+                                    <p>
+                                        <strong>${escapeFlashcardHTML(item.chinese)}</strong>
 
-                            <h3>Common mistake</h3>
-                            <p>${escapeFlashcardHTML(word.mistakes)}</p>
+                                        <button onclick="playFlashcardAudio('${escapeFlashcardHTML(item.chinese)}')">
+                                            🔊
+                                        </button>
 
-                        </div>
+                                        <br>
+                                        ${escapeFlashcardHTML(item.jyutping)}<br>
+                                        ${escapeFlashcardHTML(item.english)}
+                                    </p>
+                                `).join("")}
 
-                    </details>
+                                <h3>Example sentences</h3>
 
-                `).join("")}
+                                ${(word.examples || []).map(item => `
+                                    <p>
+                                        <strong>${escapeFlashcardHTML(item.chinese)}</strong>
 
-            </div>
+                                        <button onclick="playFlashcardAudio('${escapeFlashcardHTML(item.chinese)}')">
+                                            🔊
+                                        </button>
 
-        </details>
+                                        <br>
+                                        ${escapeFlashcardHTML(item.jyutping)}<br>
+                                        ${escapeFlashcardHTML(item.english)}
+                                    </p>
+                                `).join("")}
 
-    `;
+                                <h3>Grammar and word order</h3>
+                                <p>${escapeFlashcardHTML(word.grammar)}</p>
+
+                                <h3>Common mistake</h3>
+                                <p>${escapeFlashcardHTML(word.mistakes)}</p>
+
+                            </div>
+
+                        </details>
+
+                    `).join("") : `
+
+                        <p style="padding:10px; color:#777;">
+                            Word Usage content coming soon!
+                        </p>
+
+                    `}
+
+                </div>
+
+            </details>
+
+        `;
+
+    }).join("");
+
 }
 
 </script>
