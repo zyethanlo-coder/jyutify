@@ -5580,6 +5580,8 @@ function markFlashcard(correct) {
 }
 /* WORD USAGE */
 
+/* WORD USAGE */
+
 function renderWordUsage() {
 
     const container = document.getElementById("wordUsageTopics");
@@ -5592,51 +5594,132 @@ function renderWordUsage() {
     }
 
     const lessons = window.wordUsageData.lessons;
+    const words = Object.values(lessons);
 
     container.innerHTML = `
-        <h3>${escapeFlashcardHTML(window.wordUsageData.topic)}</h3>
 
-        ${Object.values(lessons).map(word => `
-            <div class="panel" style="margin-bottom:20px;">
+        <details class="panel" style="margin-bottom:20px;">
 
-                <h2>${escapeFlashcardHTML(word.title)}</h2>
+            <summary style="
+                cursor:pointer;
+                font-size:20px;
+                font-weight:bold;
+                padding:10px;
+            ">
 
-                <p><strong>${escapeFlashcardHTML(word.jyutping)}</strong></p>
+                ${escapeFlashcardHTML(window.wordUsageData.topic)}
+                (${words.length} words)
 
-                <p>${escapeFlashcardHTML(word.meaning)}</p>
+            </summary>
 
-                <h3>How to use it</h3>
-                <p>${escapeFlashcardHTML(word.usage)}</p>
+            <div style="margin-top:15px;">
 
-                <h3>Common combinations</h3>
+                ${words.map(word => `
 
-                ${(word.combinations || []).map(item => `
-                    <p>
-                        <strong>${escapeFlashcardHTML(item.chinese)}</strong><br>
-                        ${escapeFlashcardHTML(item.jyutping)}<br>
-                        ${escapeFlashcardHTML(item.english)}
-                    </p>
+                    <details class="panel" style="margin-bottom:12px;">
+
+                        <summary style="
+                            cursor:pointer;
+                            font-size:17px;
+                            font-weight:bold;
+                            padding:8px;
+                        ">
+
+                            ${escapeFlashcardHTML(word.title)}
+                            <span style="font-weight:normal;">
+                                – ${escapeFlashcardHTML(word.meaning)}
+                            </span>
+
+                        </summary>
+
+                        <div style="padding:10px;">
+
+                            <p><strong>${escapeFlashcardHTML(word.jyutping)}</strong></p>
+
+                            <h3>How to use it</h3>
+                            <p>${escapeFlashcardHTML(word.usage)}</p>
+
+                            <h3>Common combinations</h3>
+
+                            ${(word.combinations || []).map(item => `
+                                <p>
+                                    <strong>${escapeFlashcardHTML(item.chinese)}</strong><br>
+                                    ${escapeFlashcardHTML(item.jyutping)}<br>
+                                    ${escapeFlashcardHTML(item.english)}
+                                </p>
+                            `).join("")}
+
+                            <h3>Example sentences</h3>
+
+                            ${(word.examples || []).map(item => `
+                                <p>
+                                    <strong>${escapeFlashcardHTML(item.chinese)}</strong><br>
+                                    ${escapeFlashcardHTML(item.jyutping)}<br>
+                                    ${escapeFlashcardHTML(item.english)}
+                                </p>
+                            `).join("")}
+
+                            <h3>Grammar and word order</h3>
+                            <p>${escapeFlashcardHTML(word.grammar)}</p>
+
+                            <h3>Common mistake</h3>
+                            <p>${escapeFlashcardHTML(word.mistakes)}</p>
+
+                        </div>
+
+                    </details>
+
                 `).join("")}
-
-                <h3>Example sentences</h3>
-
-                ${(word.examples || []).map(item => `
-                    <p>
-                        <strong>${escapeFlashcardHTML(item.chinese)}</strong><br>
-                        ${escapeFlashcardHTML(item.jyutping)}<br>
-                        ${escapeFlashcardHTML(item.english)}
-                    </p>
-                `).join("")}
-
-                <h3>Grammar and word order</h3>
-                <p>${escapeFlashcardHTML(word.grammar)}</p>
-
-                <h3>Common mistake</h3>
-                <p>${escapeFlashcardHTML(word.mistakes)}</p>
 
             </div>
-        `).join("")}
+
+        </details>
+
     `;
+}
+/* WORD USAGE COLLAPSIBLE SECTIONS */
+
+#wordUsageTopics details {
+    border-radius: 12px;
+}
+
+#wordUsageTopics summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#wordUsageTopics summary::-webkit-details-marker {
+    display: none;
+}
+
+#wordUsageTopics summary::before {
+    content: "▶";
+    color: #16834a;
+    font-size: 12px;
+    transition: transform 0.2s ease;
+}
+
+#wordUsageTopics details[open] > summary::before {
+    transform: rotate(90deg);
+}
+
+#wordUsageTopics > details > summary {
+    color: #16834a;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#wordUsageTopics details details {
+    border-bottom: 1px solid #e5e7eb;
+    border-radius: 0;
+    padding-bottom: 8px;
+}
+
+#wordUsageTopics details details:last-child {
+    border-bottom: none;
 }
 </script>
 
