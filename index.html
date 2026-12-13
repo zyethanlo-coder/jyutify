@@ -1245,6 +1245,10 @@ body.auth-ready {
                 📚 Learn
             </button>
         
+            <button class="tab" onclick="showTab('wordUsage', this)">
+                📖 Word Usage
+            </button>
+        
             <button class="tab" onclick="showTab('sentences', this)">
                 🧩 Sentences
             </button>
@@ -1262,7 +1266,6 @@ body.auth-ready {
             </button>
         
         </div>
-
         <!-- CUSTOM TOPICS BUTTON -->
 
         <div style="margin-top: -12px; margin-bottom: 24px;">
@@ -1309,6 +1312,24 @@ body.auth-ready {
                 </div>
             </div>
 
+        </div>
+        <!-- WORD USAGE TAB -->
+
+        <div id="wordUsageTab" class="hidden">
+        
+            <h2 class="section-title">Word Usage 📖</h2>
+        
+            <div class="panel">
+                <h3>Learn how to use Cantonese naturally</h3>
+                <p>
+                    Knowing what a word means is only the beginning.
+                    Learn how to use vocabulary in real conversations,
+                    understand common word combinations and avoid mistakes.
+                </p>
+            </div>
+        
+            <div id="wordUsageTopics"></div>
+        
         </div>
 
         <!-- SENTENCES TAB -->
@@ -3296,8 +3317,9 @@ function toggleSidebarMenu() {
 
 function showTab(tab, button) {
 
-   const tabs = [
+    const tabs = [
         "learn",
+        "wordUsage",
         "sentences",
         "revision",
         "flashcards",
@@ -3337,6 +3359,7 @@ function showTab(tab, button) {
     if (tab === "podcasts") {
         updatePodcastEpisodeAccess();
     }
+
     if (tab === "flashcards") renderFlashcards();
     if (tab === "leaderboard") renderLeaderboard();
     if (tab === "hardItems") renderHardItems();
