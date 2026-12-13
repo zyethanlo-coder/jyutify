@@ -86,6 +86,52 @@ header {
 .header-right {
     font-size: 14px;
 }
+.search-results {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    right: 0;
+    background: white;
+    color: #333;
+    border-radius: 10px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+    max-height: 400px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.header-search {
+    position: relative;
+}
+
+.search-result {
+    padding: 12px 15px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+    color: #333;
+}
+
+.search-result:last-child {
+    border-bottom: none;
+}
+
+.search-result:hover {
+    background: #f0f8f2;
+}
+
+.search-result strong {
+    color: #16834a;
+}
+
+.search-result small {
+    display: block;
+    color: #777;
+    margin-top: 3px;
+}
+
+.search-results:empty {
+    display: none;
+}
 
 .welcome { margin-bottom: 22px; }
 .welcome h2 { font-size: 27px; margin-bottom: 7px; }
@@ -1237,15 +1283,20 @@ body.auth-ready {
         </div>
 
         <div class="search-container header-search">
-            <input
-                type="text"
-                id="siteSearch"
-                placeholder="Search topics, lessons and Cantonese words..."
-                onkeydown="if(event.key === 'Enter') runSearchCommand()"
-            >
-            <button onclick="runSearchCommand()">Search</button>
-            <p id="searchMessage"></p>
-        </div>
+        <input
+            type="text"
+            id="siteSearch"
+            placeholder="Search topics, lessons and Cantonese words..."
+            oninput="handleSiteSearch()"
+            onkeydown="if(event.key === 'Enter') runSearchCommand()"
+        >
+    
+        <button onclick="runSearchCommand()">Search</button>
+    
+        <p id="searchMessage"></p>
+    
+        <div id="searchResults" class="search-results hidden"></div>
+    </div>
 
     </div>
 </header>
@@ -3079,7 +3130,7 @@ function renderTopics() {
             const locked = !topicUnlocked;
 
             return `
-                <div class="unit ${locked ? "locked" : ""}">
+                <div class="unit ${locked ? "locked" : ""}" data-lesson-id="${lesson.id}">
                     <div class="unit-info">
                         <h4>${lesson.title}</h4>
                         <p>${lesson.description}</p>
@@ -3146,7 +3197,7 @@ function renderTopics() {
         }).join("");
 
         return `
-            <div class="topic">
+            <div class="topic" data-topic-id="${topic.id}" data-topic-number="${topic.number}">
                 <button
                     class="topic-heading"
                     onclick="toggleTopic('${topic.id}', this)"
@@ -3385,6 +3436,26 @@ function toggleTopic(topicId, button) {
     } else {
         content.classList.remove("collapsed");
         button.setAttribute("aria-expanded", "true");
+    }
+}
+function openSearchTopic(topicId) {
+
+    const topicContent = document.getElementById(topicId);
+
+    if (!topicContent) return;
+
+    // Expand Section 1 if it is collapsed
+    const sectionContent = topicContent.closest(".section-content");
+
+    if (sectionContent && sectionContent.classList.contains("collapsed")) {
+        const sectionButton = sectionContent.previousElementSibling;
+        toggleSection(sectionButton);
+    }
+
+    // Expand the selected topic if it is collapsed
+    if (topicContent.classList.contains("collapsed")) {
+        const topicButton = topicContent.previousElementSibling;
+        toggleTopic(topicId, topicButton);
     }
 }
 
@@ -3714,7 +3785,333 @@ function updateHomepage() {
     renderProgress();
 }
 
+/* GLOBAL SEARCH INDEX */
 
+let globalSearchIndex = [];
+let globalSearchIndexReady = false;
+let globalSearchIndexLoading = false;
+
+async function buildGlobalSearchIndex() {
+
+    if (globalSearchIndexReady || globalSearchIndexLoading) return;
+
+    globalSearchIndexLoading = true;
+
+    const index = [];
+
+    try {
+
+        // Add topics and lessons first
+        topics.forEach(topic => {
+
+            index.push({
+                type: "topic",
+                title: topic.title,
+                searchText: `topic ${topic.number} ${topic.title}`,
+                topicId: topic.id,
+                topicNumber: topic.number
+            });
+
+            topic.lessons.forEach(lesson => {
+
+                index.push({
+                    type: "lesson",
+                    title: lesson.title,
+                    searchText: `${lesson.title} ${lesson.description} unit ${lesson.id}`,
+                    lessonId: lesson.id,
+                    topicId: topic.id,
+                    topicNumber: topic.number
+                });
+
+            });
+
+        });
+
+        // Load vocabulary from every topic
+        for (const topic of topics) {
+
+            const words = await loadWordUsageTopic(topic);
+
+            words.forEach(word => {
+
+                const chinese = word.title || word.chinese || "";
+                const english = word.meaning || word.english || "";
+                const jyutping = word.jyutping || "";
+
+                index.push({
+                    type: "word",
+                    title: chinese,
+                    searchText: `${chinese} ${english} ${jyutping}`,
+                    chinese,
+                    english,
+                    jyutping,
+                    topicId: topic.id,
+                    topicNumber: topic.number
+                });
+
+            });
+
+        }
+
+        globalSearchIndex = index;
+        globalSearchIndexReady = true;
+
+        console.log("Global search index ready:", index.length, "items");
+
+    } catch (error) {
+
+        console.error("Global search index error:", error);
+
+    } finally {
+
+        globalSearchIndexLoading = false;
+
+    }
+
+}
+/* SEARCH TEXT NORMALISATION */
+
+function normaliseSearchText(text) {
+
+    return String(text || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[0-9]/g, "")
+        .replace(/[^\p{L}\p{N}]/gu, "");
+}
+/* FUZZY SEARCH MATCHING */
+
+function getSearchSimilarity(first, second) {
+
+    const a = normaliseSearchText(first);
+    const b = normaliseSearchText(second);
+
+    if (!a || !b) return 0;
+
+    if (a === b) return 100;
+
+    if (a.includes(b) || b.includes(a)) return 90;
+
+    const matrix = Array.from(
+        { length: a.length + 1 },
+        () => []
+    );
+
+    for (let i = 0; i <= a.length; i++) matrix[i][0] = i;
+    for (let j = 0; j <= b.length; j++) matrix[0][j] = j;
+
+    for (let i = 1; i <= a.length; i++) {
+
+        for (let j = 1; j <= b.length; j++) {
+
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+
+            matrix[i][j] = Math.min(
+                matrix[i - 1][j] + 1,
+                matrix[i][j - 1] + 1,
+                matrix[i - 1][j - 1] + cost
+            );
+
+        }
+
+    }
+
+    const distance = matrix[a.length][b.length];
+    const longest = Math.max(a.length, b.length);
+
+    return Math.round((1 - distance / longest) * 100);
+}
+/* GLOBAL SEARCH RESULTS */
+
+let currentSearchResults = [];
+let searchDebounceTimer;
+
+function handleSiteSearch() {
+
+    clearTimeout(searchDebounceTimer);
+
+    const input = document.getElementById("siteSearch");
+    const resultsContainer = document.getElementById("searchResults");
+    const message = document.getElementById("searchMessage");
+
+    const query = input.value.trim();
+
+    message.textContent = "";
+    resultsContainer.innerHTML = "";
+
+    if (!query) {
+        resultsContainer.classList.add("hidden");
+        return;
+    }
+
+    resultsContainer.classList.remove("hidden");
+    resultsContainer.innerHTML = "<div class='search-result'>Preparing search...</div>";
+
+    searchDebounceTimer = setTimeout(async () => {
+
+        if (!globalSearchIndexReady) {
+
+            await buildGlobalSearchIndex();
+
+        }
+
+        if (!globalSearchIndexReady) {
+            resultsContainer.innerHTML =
+                "<div class='search-result'>Search could not be loaded. Please try again.</div>";
+            return;
+        }
+
+        const normalisedQuery = normaliseSearchText(query);
+
+        const matches = globalSearchIndex.map(item => {
+
+            const score = getSearchSimilarity(
+                item.searchText,
+                normalisedQuery
+            );
+
+            const titleScore = getSearchSimilarity(
+                item.title,
+                normalisedQuery
+            );
+
+            return {
+                ...item,
+                score: Math.max(score, titleScore)
+            };
+
+        })
+        .filter(item => item.score >= 45)
+        .sort((a, b) => {
+
+            if (b.score !== a.score) {
+                return b.score - a.score;
+            }
+
+            const priority = {
+                topic: 1,
+                lesson: 2,
+                word: 3
+            };
+
+            return priority[a.type] - priority[b.type];
+
+        })
+        .slice(0, 8);
+
+        currentSearchResults = matches;
+
+        if (matches.length === 0) {
+
+            resultsContainer.innerHTML =
+                "<div class='search-result'>No matches found. Try another spelling.</div>";
+
+            return;
+
+        }
+
+        resultsContainer.innerHTML = matches.map((item, index) => {
+
+            const labels = {
+                topic: "📚 Topic",
+                lesson: "📖 Lesson",
+                word: "🈶 Vocabulary"
+            };
+
+            const subtitle = item.type === "word"
+                ? `${item.jyutping} – ${item.english}`
+                : item.type === "lesson"
+                    ? `Topic ${item.topicNumber}`
+                    : `Topic ${item.topicNumber}`;
+
+            return `
+                <div class="search-result" onclick="selectSearchResult(${index})">
+
+                    <strong>${escapeFlashcardHTML(item.title)}</strong>
+
+                    <small>
+                        ${labels[item.type]} · ${escapeFlashcardHTML(subtitle)}
+                    </small>
+
+                </div>
+            `;
+
+        }).join("");
+
+    }, 300);
+
+}
+/* OPEN GLOBAL SEARCH RESULTS */
+
+async function selectSearchResult(index) {
+
+    const item = currentSearchResults[index];
+
+    if (!item) return;
+
+    const resultsContainer = document.getElementById("searchResults");
+    const input = document.getElementById("siteSearch");
+
+    resultsContainer.classList.add("hidden");
+    input.value = item.title;
+
+    if (item.type === "lesson") {
+
+        openLesson(item.lessonId);
+        return;
+
+    }
+
+    if (item.type === "topic") {
+
+        const learnButton = [...document.querySelectorAll(".tab")]
+            .find(button => button.getAttribute("onclick")?.includes("showTab('learn'"));
+
+        showTab("learn", learnButton);
+
+        openSearchTopic(item.topicId);
+        return;
+
+    }
+
+    if (item.type === "word") {
+
+        const wordUsageButton = [...document.querySelectorAll(".tab")]
+            .find(button => button.getAttribute("onclick")?.includes("showTab('wordUsage'"));
+
+        showTab("wordUsage", wordUsageButton);
+
+        const topicDetails = document.querySelector(
+            `.word-usage-topic[data-topic="${item.topicNumber}"]`
+        );
+
+        if (!topicDetails) return;
+
+        topicDetails.open = true;
+
+        // Wait for the vocabulary to finish loading
+        for (let attempt = 0; attempt < 50; attempt++) {
+
+            const wordCard = [...topicDetails.querySelectorAll(".word-usage-card")]
+                .find(card => card.dataset.word === item.chinese);
+
+            if (wordCard) {
+                wordCard.open = true;
+                wordCard.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+                return;
+            }
+
+            await new Promise(resolve => setTimeout(resolve, 100));
+
+        }
+
+    }
+
+}
 /* SEARCH COMMANDS */
 
 function runSearchCommand() {
@@ -3731,6 +4128,16 @@ function runSearchCommand() {
 
         message.textContent = "✓ Tester mode activated! All lessons unlocked.";
 
+        input.value = "";
+
+        updateHomepage();
+
+        if (!document.getElementById("revisionTab").classList.contains("hidden")) {
+            renderRevision();
+        }
+
+        return;
+
     } else if (command === "JYUTIFY-LOCK") {
 
         testerMode = false;
@@ -3738,22 +4145,30 @@ function runSearchCommand() {
 
         message.textContent = "🔒 Tester mode disabled. Normal lesson locks restored.";
 
-    } else {
+        input.value = "";
 
-        message.textContent = "Command not recognised: " + command;
+        updateHomepage();
+
+        if (!document.getElementById("revisionTab").classList.contains("hidden")) {
+            renderRevision();
+        }
+
         return;
 
     }
 
-    input.value = "";
+    // Normal search
+    if (currentSearchResults.length > 0) {
 
-    updateHomepage();
+        selectSearchResult(0);
 
-    if (!document.getElementById("revisionTab").classList.contains("hidden")) {
-        renderRevision();
+    } else {
+
+        handleSiteSearch();
+
     }
-}
 
+}
 
 /* RESET */
 
@@ -5848,7 +6263,11 @@ function renderWordUsage() {
 
                     return `
 
-                        <details class="panel" style="margin-bottom:12px;">
+                        <details
+                            class="panel word-usage-card"
+                            data-word="${escapeFlashcardHTML(chinese)}"
+                            style="margin-bottom:12px;"
+                        >
 
                             <summary style="
                                 cursor:pointer;
