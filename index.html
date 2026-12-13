@@ -1120,6 +1120,50 @@ body.auth-ready {
         transform: scale(1.2);
     }
 }
+/* WORD USAGE COLLAPSIBLE SECTIONS */
+
+#wordUsageTopics details {
+    border-radius: 12px;
+}
+
+#wordUsageTopics summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#wordUsageTopics summary::-webkit-details-marker {
+    display: none;
+}
+
+#wordUsageTopics summary::before {
+    content: "▶";
+    color: #16834a;
+    font-size: 12px;
+    transition: transform 0.2s ease;
+}
+
+#wordUsageTopics details[open] > summary::before {
+    transform: rotate(90deg);
+}
+
+#wordUsageTopics > details > summary {
+    color: #16834a;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#wordUsageTopics details details {
+    border-bottom: 1px solid #e5e7eb;
+    border-radius: 0;
+    padding-bottom: 8px;
+}
+
+#wordUsageTopics details details:last-child {
+    border-bottom: none;
+}
 </style>
 </head>
 
@@ -5677,50 +5721,7 @@ function renderWordUsage() {
 
     `;
 }
-/* WORD USAGE COLLAPSIBLE SECTIONS */
 
-#wordUsageTopics details {
-    border-radius: 12px;
-}
-
-#wordUsageTopics summary {
-    cursor: pointer;
-    list-style: none;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-#wordUsageTopics summary::-webkit-details-marker {
-    display: none;
-}
-
-#wordUsageTopics summary::before {
-    content: "▶";
-    color: #16834a;
-    font-size: 12px;
-    transition: transform 0.2s ease;
-}
-
-#wordUsageTopics details[open] > summary::before {
-    transform: rotate(90deg);
-}
-
-#wordUsageTopics > details > summary {
-    color: #16834a;
-    font-size: 20px;
-    font-weight: bold;
-}
-
-#wordUsageTopics details details {
-    border-bottom: 1px solid #e5e7eb;
-    border-radius: 0;
-    padding-bottom: 8px;
-}
-
-#wordUsageTopics details details:last-child {
-    border-bottom: none;
-}
 </script>
 
 </body>
