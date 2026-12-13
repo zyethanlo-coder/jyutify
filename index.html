@@ -5622,8 +5622,58 @@ function markFlashcard(correct) {
 
     flashcardIsRetryRound = false;
 }
-/* WORD USAGE */
 
+/* WORD USAGE LESSON LOADER */
+
+window.wordUsageLessonCache = {};
+window.wordUsageLessonLoadQueue = Promise.resolve();
+
+function loadWordUsageLesson(lessonId) {
+
+    if (window.wordUsageLessonCache[lessonId]) {
+        return window.wordUsageLessonCache[lessonId];
+    }
+
+    const loading = window.wordUsageLessonLoadQueue.then(() => {
+
+        return new Promise((resolve, reject) => {
+
+            const script = document.createElement("script");
+
+            script.src = "lessons/" + lessonId + ".js";
+
+            script.onload = function() {
+
+                if (
+                    window.lessonData &&
+                    Array.isArray(window.lessonData.vocabulary)
+                ) {
+                    resolve(window.lessonData.vocabulary);
+                } else {
+                    reject(new Error("No vocabulary found in " + lessonId));
+                }
+
+                script.remove();
+            };
+
+            script.onerror = function() {
+                script.remove();
+                reject(new Error("Could not load " + lessonId));
+            };
+
+            document.head.appendChild(script);
+
+        });
+
+    });
+
+    window.wordUsageLessonCache[lessonId] = loading;
+
+    window.wordUsageLessonLoadQueue = loading.catch(() => {});
+
+    return loading;
+}
+    
 /* WORD USAGE */
 
 function renderWordUsage() {
