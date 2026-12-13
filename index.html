@@ -1675,7 +1675,7 @@ body.auth-ready {
 </div>
 
 <footer>Jyutify · Learn Cantonese step by step 🇭🇰</footer>
-
+<script src="word_usage/topic1.js"></script>
 <script>
 
 // ===================================
@@ -3363,6 +3363,7 @@ function showTab(tab, button) {
     if (tab === "flashcards") renderFlashcards();
     if (tab === "leaderboard") renderLeaderboard();
     if (tab === "hardItems") renderHardItems();
+    if (tab === "wordUsage") renderWordUsage();
 }
 
 function comingSoon(section) {
@@ -5576,6 +5577,66 @@ function markFlashcard(correct) {
     `;
 
     flashcardIsRetryRound = false;
+}
+/* WORD USAGE */
+
+function renderWordUsage() {
+
+    const container = document.getElementById("wordUsageTopics");
+
+    if (!container) return;
+
+    if (!window.wordUsageData || !window.wordUsageData.lessons) {
+        container.innerHTML = "<p>Word Usage data could not be loaded.</p>";
+        return;
+    }
+
+    const lessons = window.wordUsageData.lessons;
+
+    container.innerHTML = `
+        <h3>${escapeFlashcardHTML(window.wordUsageData.topic)}</h3>
+
+        ${Object.values(lessons).map(word => `
+            <div class="panel" style="margin-bottom:20px;">
+
+                <h2>${escapeFlashcardHTML(word.title)}</h2>
+
+                <p><strong>${escapeFlashcardHTML(word.jyutping)}</strong></p>
+
+                <p>${escapeFlashcardHTML(word.meaning)}</p>
+
+                <h3>How to use it</h3>
+                <p>${escapeFlashcardHTML(word.usage)}</p>
+
+                <h3>Common combinations</h3>
+
+                ${(word.combinations || []).map(item => `
+                    <p>
+                        <strong>${escapeFlashcardHTML(item.chinese)}</strong><br>
+                        ${escapeFlashcardHTML(item.jyutping)}<br>
+                        ${escapeFlashcardHTML(item.english)}
+                    </p>
+                `).join("")}
+
+                <h3>Example sentences</h3>
+
+                ${(word.examples || []).map(item => `
+                    <p>
+                        <strong>${escapeFlashcardHTML(item.chinese)}</strong><br>
+                        ${escapeFlashcardHTML(item.jyutping)}<br>
+                        ${escapeFlashcardHTML(item.english)}
+                    </p>
+                `).join("")}
+
+                <h3>Grammar and word order</h3>
+                <p>${escapeFlashcardHTML(word.grammar)}</p>
+
+                <h3>Common mistake</h3>
+                <p>${escapeFlashcardHTML(word.mistakes)}</p>
+
+            </div>
+        `).join("")}
+    `;
 }
 </script>
 
