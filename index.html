@@ -33,6 +33,50 @@ header {
     align-items: center;
     height: 36px;
 }
+.header-inner {
+    max-width: 850px;
+    margin: auto;
+}
+
+.header-search {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0 0;
+}
+
+.header-search input {
+    flex: 1;
+    min-width: 180px;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+}
+
+.header-search input:focus {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+.header-search button {
+    background: white;
+    color: #16834a;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 9px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.header-search button:hover {
+    background: #eaf5ed;
+}
+
+.header-search #searchMessage {
+    color: white;
+    margin: 3px 0 0;
+}
 
 .logo {
     font-size: 26px;
@@ -1170,24 +1214,39 @@ body.auth-ready {
 <body class="auth-checking">
 
 <header>
-    <div class="header-content">
-        <div class="logo">Jyutify</div>
+    <div class="header-inner">
 
-        <div style="display:flex; align-items:center; gap:15px;">
-            <span id="loggedInUser" style="font-size:13px;">Loading...</span>
+        <div class="header-content">
+            <div class="logo">Jyutify</div>
 
-            <button onclick="logout()" style="
-                background:white;
-                color:#16834a;
-                border:none;
-                padding:9px 13px;
-                border-radius:8px;
-                font-weight:bold;
-                cursor:pointer;
-            ">
-                Log out
-            </button>
+            <div style="display:flex; align-items:center; gap:15px;">
+                <span id="loggedInUser" style="font-size:13px;">Loading...</span>
+
+                <button onclick="logout()" style="
+                    background:white;
+                    color:#16834a;
+                    border:none;
+                    padding:9px 13px;
+                    border-radius:8px;
+                    font-weight:bold;
+                    cursor:pointer;
+                ">
+                    Log out
+                </button>
+            </div>
         </div>
+
+        <div class="search-container header-search">
+            <input
+                type="text"
+                id="siteSearch"
+                placeholder="Search topics, lessons and Cantonese words..."
+                onkeydown="if(event.key === 'Enter') runSearchCommand()"
+            >
+            <button onclick="runSearchCommand()">Search</button>
+            <p id="searchMessage"></p>
+        </div>
+
     </div>
 </header>
 
@@ -1250,15 +1309,7 @@ body.auth-ready {
             <p>Keep building your Cantonese, one lesson at a time.</p>
         </div>
 
-        <div class="search-container">
-            <input
-                type="text"
-                id="siteSearch"
-                placeholder="Search or enter a command..."
-                onkeydown="if(event.key === 'Enter') runSearchCommand()"
-            >
-            <button onclick="runSearchCommand()">Search</button>
-            <p id="searchMessage"></p>
+        
         </div>
 
         <div class="stats">
