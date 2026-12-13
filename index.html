@@ -5678,7 +5678,12 @@ function renderWordUsage() {
 
                         <div style="padding:10px;">
 
-                            <p><strong>${escapeFlashcardHTML(word.jyutping)}</strong></p>
+                            <p>
+                                <strong>${escapeFlashcardHTML(word.jyutping)}</strong>
+                                <button onclick="playFlashcardAudio('${escapeFlashcardHTML(word.title)}')">
+                                    🔊
+                                </button>
+                            </p>
 
                             <h3>How to use it</h3>
                             <p>${escapeFlashcardHTML(word.usage)}</p>
@@ -5687,7 +5692,11 @@ function renderWordUsage() {
 
                             ${(word.combinations || []).map(item => `
                                 <p>
-                                    <strong>${escapeFlashcardHTML(item.chinese)}</strong><br>
+                                    <strong>${escapeFlashcardHTML(item.chinese)}</strong>
+                                    <button onclick="playFlashcardAudio('${escapeFlashcardHTML(item.chinese)}')">
+                                        🔊
+                                    </button>
+                                    <br>
                                     ${escapeFlashcardHTML(item.jyutping)}<br>
                                     ${escapeFlashcardHTML(item.english)}
                                 </p>
@@ -5697,7 +5706,11 @@ function renderWordUsage() {
 
                             ${(word.examples || []).map(item => `
                                 <p>
-                                    <strong>${escapeFlashcardHTML(item.chinese)}</strong><br>
+                                    <strong>${escapeFlashcardHTML(item.chinese)}</strong>
+                                    <button onclick="playFlashcardAudio('${escapeFlashcardHTML(item.chinese)}')">
+                                        🔊
+                                    </button>
+                                    <br>
                                     ${escapeFlashcardHTML(item.jyutping)}<br>
                                     ${escapeFlashcardHTML(item.english)}
                                 </p>
